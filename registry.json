@@ -1,0 +1,210 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "squash-ui",
+  "homepage": "https://squash-ui.vercel.app",
+  "items": [
+    {
+      "name": "springs",
+      "type": "registry:lib",
+      "title": "Springs",
+      "description": "Shared spring physics presets (snappy, playful, bouncy) for Squash UI.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/lib/springs.ts",
+          "type": "registry:lib",
+          "target": "lib/springs.ts"
+        }
+      ]
+    },
+    {
+      "name": "anticipation-toggle",
+      "type": "registry:ui",
+      "title": "AnticipationToggle",
+      "description": "A switch whose thumb pulls back in anticipation before snapping across with a mid-flight stretch and spring settle.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/anticipation-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/anticipation-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bouncy-text",
+      "type": "registry:ui",
+      "title": "BouncyText",
+      "description": "Per-character kinetic typography with gravity drop or pop entrances and interactive letter squash-and-hop physics.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/bouncy-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bouncy-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drop-badge",
+      "type": "registry:ui",
+      "title": "DropBadge",
+      "description": "A badge or status dot that drops in under gravity, squashes flat on impact, and wobbles to rest.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/drop-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drop-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "HoldButton",
+      "description": "A hold-to-confirm button with a monochrome progress fill, anticipation squash during press, and a crisp spring pop on completion.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/hold-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hop-tabs",
+      "type": "registry:ui",
+      "title": "HopTabs",
+      "description": "A segmented tab bar whose active pill hops in a subtle parabolic arc with takeoff and landing squash-and-stretch.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/hop-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hop-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pop-copy-button",
+      "type": "registry:ui",
+      "title": "PopCopyButton",
+      "description": "A clipboard copy button that morphs Copy into Check with a rotational spring overshoot and subtle press squash.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/pop-copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pop-copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "squash-button",
+      "type": "registry:ui",
+      "title": "SquashButton",
+      "description": "A tactile button primitive with bottom-anchored, volume-preserving squash-and-stretch spring physics.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/squash-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/squash-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "TiltCard",
+      "description": "A 3D cursor-tracking card container driven by motion values and springs with a subtle physical press thud.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/tilt-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tilt-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wash-text",
+      "type": "registry:ui",
+      "title": "WashText",
+      "description": "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/wash-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wash-text.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ const REGISTRY_DIR = path.join(ROOT, "src", "registry");
 const LIB_SPRINGS_PATH = path.join(REGISTRY_DIR, "lib", "springs.ts");
 const COMPONENTS_DIR = path.join(REGISTRY_DIR, "components");
 const OUTPUT_DIR = path.join(ROOT, "public", "r");
+const ROOT_REGISTRY_PATH = path.join(ROOT, "registry.json");
 
 const FORBIDDEN_IMPORT_PATTERNS = [
   /from\s+["']@\/components\//,
@@ -178,11 +179,30 @@ function validateGeneratedItem(item) {
   }
 }
 
+function toRootRegistryItem(item) {
+  return {
+    name: item.name,
+    type: item.type,
+    title: item.title,
+    description: item.description,
+    dependencies: item.dependencies,
+    ...(item.registryDependencies && item.registryDependencies.length > 0
+      ? { registryDependencies: item.registryDependencies }
+      : {}),
+    files: item.files.map(({ path: filePath, type, target }) => ({
+      path: filePath,
+      type,
+      ...(target ? { target } : {}),
+    })),
+  };
+}
+
 function buildRegistryArtifacts() {
   validateRegistryIsolation();
 
-  const generated = new Map();
+  const publicFiles = new Map();
   const indexItems = [];
+  const rootRegistryItems = [];
 
   const springsContent =
     rewriteRegistryAliases(readNormalized(LIB_SPRINGS_PATH).trimEnd()) + "\n";
@@ -205,13 +225,14 @@ function buildRegistryArtifacts() {
   };
 
   validateGeneratedItem(springsItem);
-  generated.set("springs.json", `${JSON.stringify(springsItem, null, 2)}\n`);
+  publicFiles.set("springs.json", `${JSON.stringify(springsItem, null, 2)}\n`);
   indexItems.push({
     name: springsItem.name,
     type: springsItem.type,
     title: springsItem.title,
     description: springsItem.description,
   });
+  rootRegistryItems.push(toRootRegistryItem(springsItem));
 
   const componentFiles = fs
     .readdirSync(COMPONENTS_DIR)
@@ -254,13 +275,14 @@ function buildRegistryArtifacts() {
     };
 
     validateGeneratedItem(item);
-    generated.set(`${slug}.json`, `${JSON.stringify(item, null, 2)}\n`);
+    publicFiles.set(`${slug}.json`, `${JSON.stringify(item, null, 2)}\n`);
     indexItems.push({
       name: item.name,
       type: item.type,
       title: item.title,
       description: item.description,
     });
+    rootRegistryItems.push(toRootRegistryItem(item));
   }
 
   const registryIndex = {
@@ -270,47 +292,60 @@ function buildRegistryArtifacts() {
     items: indexItems,
   };
 
-  generated.set(
+  publicFiles.set(
     "registry.json",
     `${JSON.stringify(registryIndex, null, 2)}\n`
   );
 
-  return generated;
+  const rootRegistry = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "squash-ui",
+    homepage: SITE_URL,
+    items: rootRegistryItems,
+  };
+
+  const rootRegistryContent = `${JSON.stringify(rootRegistry, null, 2)}\n`;
+
+  return { publicFiles, rootRegistryContent };
 }
 
 function main() {
   const isCheck = process.argv.includes("--check");
-  const generated = buildRegistryArtifacts();
+  const { publicFiles, rootRegistryContent } = buildRegistryArtifacts();
 
   if (isCheck) {
-    if (!fs.existsSync(OUTPUT_DIR)) {
-      console.error(
-        'Registry output directory "public/r" does not exist. Run "npm run build:registry".'
-      );
-      process.exit(1);
-    }
-
     const errors = [];
-    const existingFiles = new Set(
-      fs.readdirSync(OUTPUT_DIR).filter((file) => file.endsWith(".json"))
-    );
 
-    for (const [fileName, expectedContent] of generated.entries()) {
-      const targetPath = path.join(OUTPUT_DIR, fileName);
-      if (!fs.existsSync(targetPath)) {
-        errors.push(`Missing registry file: public/r/${fileName}`);
-        continue;
-      }
-
-      const actualContent = readNormalized(targetPath);
-      if (actualContent !== expectedContent) {
-        errors.push(`Stale registry file: public/r/${fileName}`);
-      }
-      existingFiles.delete(fileName);
+    if (!fs.existsSync(ROOT_REGISTRY_PATH)) {
+      errors.push("Missing root registry file: registry.json");
+    } else if (readNormalized(ROOT_REGISTRY_PATH) !== rootRegistryContent) {
+      errors.push("Stale root registry file: registry.json");
     }
 
-    for (const staleFile of existingFiles) {
-      errors.push(`Unexpected stale registry file: public/r/${staleFile}`);
+    if (!fs.existsSync(OUTPUT_DIR)) {
+      errors.push('Missing registry output directory: "public/r"');
+    } else {
+      const existingFiles = new Set(
+        fs.readdirSync(OUTPUT_DIR).filter((file) => file.endsWith(".json"))
+      );
+
+      for (const [fileName, expectedContent] of publicFiles.entries()) {
+        const targetPath = path.join(OUTPUT_DIR, fileName);
+        if (!fs.existsSync(targetPath)) {
+          errors.push(`Missing registry file: public/r/${fileName}`);
+          continue;
+        }
+
+        const actualContent = readNormalized(targetPath);
+        if (actualContent !== expectedContent) {
+          errors.push(`Stale registry file: public/r/${fileName}`);
+        }
+        existingFiles.delete(fileName);
+      }
+
+      for (const staleFile of existingFiles) {
+        errors.push(`Unexpected stale registry file: public/r/${staleFile}`);
+      }
     }
 
     if (errors.length > 0) {
@@ -323,7 +358,7 @@ function main() {
     }
 
     console.log(
-      `Registry check passed (${generated.size} files verified in public/r/).`
+      `Registry check passed (registry.json + ${publicFiles.size} files verified in public/r/).`
     );
     return;
   }
@@ -332,16 +367,20 @@ function main() {
 
   // Remove any stale JSON files no longer in the registry
   for (const existing of fs.readdirSync(OUTPUT_DIR)) {
-    if (existing.endsWith(".json") && !generated.has(existing)) {
+    if (existing.endsWith(".json") && !publicFiles.has(existing)) {
       fs.unlinkSync(path.join(OUTPUT_DIR, existing));
     }
   }
 
-  for (const [fileName, content] of generated.entries()) {
+  for (const [fileName, content] of publicFiles.entries()) {
     fs.writeFileSync(path.join(OUTPUT_DIR, fileName), content, "utf8");
   }
 
-  console.log(`Built ${generated.size} registry files into public/r/.`);
+  fs.writeFileSync(ROOT_REGISTRY_PATH, rootRegistryContent, "utf8");
+
+  console.log(
+    `Built registry.json and ${publicFiles.size} registry files into public/r/.`
+  );
 }
 
 main();
