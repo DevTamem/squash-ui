@@ -188,6 +188,27 @@
       ]
     },
     {
+      "name": "morph-stepper",
+      "type": "registry:ui",
+      "title": "MorphStepper",
+      "description": "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/morph-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morph-stepper.tsx"
+        }
+      ]
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",

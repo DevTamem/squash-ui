@@ -91,6 +91,11 @@ const COMPONENT_METADATA = {
     description:
       "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color.",
   },
+  "morph-stepper": {
+    title: "MorphStepper",
+    description:
+      "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition.",
+  },
 };
 
 function readNormalized(filePath) {
