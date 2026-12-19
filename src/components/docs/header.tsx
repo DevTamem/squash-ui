@@ -9,7 +9,11 @@ import { CommandMenu } from "@/components/docs/command-menu";
 import { MobileNav } from "@/components/docs/mobile-nav";
 import { GITHUB_URL, SITE_NAME } from "@/lib/site";
 
-export function Header() {
+export interface HeaderProps {
+  showSearch?: boolean;
+}
+
+export function Header({ showSearch = true }: HeaderProps) {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = React.useState<string | null>(null);
   const [commandOpen, setCommandOpen] = React.useState(false);
@@ -56,20 +60,22 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              aria-label="Search documentation"
-              className="inline-flex h-8 items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 cursor-pointer sm:w-48 sm:justify-between"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Search className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Search...</span>
-              </span>
-              <kbd className="hidden rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline">
-                ⌘K
-              </kbd>
-            </button>
+            {showSearch ? (
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                aria-label="Search documentation"
+                className="inline-flex h-8 items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 cursor-pointer sm:w-48 sm:justify-between"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Search...</span>
+                </span>
+                <kbd className="hidden rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline">
+                  ⌘K
+                </kbd>
+              </button>
+            ) : null}
 
             <a
               href={GITHUB_URL}
@@ -92,7 +98,9 @@ export function Header() {
       </header>
 
       <MobileNav open={mobileMenuOpen} onClose={() => setOpenForPath(null)} />
-      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+      {showSearch ? (
+        <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+      ) : null}
     </>
   );
 }

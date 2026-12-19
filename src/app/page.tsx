@@ -35,7 +35,7 @@ const PHILOSOPHY_ITEMS = [
 export default function Home() {
   return (
     <div className="flex min-h-full flex-1 flex-col bg-zinc-950 text-zinc-100">
-      <Header />
+      <Header showSearch={false} />
 
       <main className="flex-1">
         {/* Hero */}
