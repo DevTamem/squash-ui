@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { SquashButton } from "@/registry/components/squash-button";
 
 export default function Home() {
@@ -6,7 +8,7 @@ export default function Home() {
       <div className="flex flex-col items-center gap-10 text-center">
         <header className="flex flex-col items-center gap-2">
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
-            squash-ui
+            Squash UI
           </h1>
           <p className="text-sm text-zinc-400">
             Volume-preserving squash-and-stretch primitives for React.
@@ -29,6 +31,13 @@ export default function Home() {
             </SquashButton>
           </div>
         </div>
+
+        <Link
+          href="/docs"
+          className="inline-flex h-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-700 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+        >
+          Read Documentation
+        </Link>
       </div>
     </main>
   );

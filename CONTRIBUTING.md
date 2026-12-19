@@ -1,6 +1,6 @@
-# Contributing to squash-ui
+# Contributing to Squash UI
 
-Thank you for your interest in contributing to **squash-ui**! This guide covers local development, git conventions, and component standards.
+Thank you for your interest in contributing to **Squash UI**! This guide covers local development, git conventions, and component standards.
 
 ## Local Setup
 

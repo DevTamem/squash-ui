@@ -1,5 +1,5 @@
 name: Component Request
-description: Propose a new physics-based component for squash-ui
+description: Propose a new physics-based component for Squash UI
 title: "[Component]: "
 labels: ["enhancement"]
 body:

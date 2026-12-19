@@ -1,4 +1,4 @@
-# squash-ui
+# Squash UI
 
 Copy-paste React components with playful, physics-based animations built with Tailwind CSS and Motion.
 
