@@ -28,6 +28,10 @@ export const DOCS_NAVIGATION: NavSection[] = [
         href: "/docs/components/anticipation-toggle",
       },
       { title: "DropBadge", href: "/docs/components/drop-badge" },
+      { title: "HoldButton", href: "/docs/components/hold-button" },
+      { title: "BouncyText", href: "/docs/components/bouncy-text" },
+      { title: "TiltCard", href: "/docs/components/tilt-card" },
+      { title: "PopCopyButton", href: "/docs/components/pop-copy-button" },
     ],
   },
 ];
