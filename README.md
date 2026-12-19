@@ -6,7 +6,7 @@ Copy-paste React components with playful, physics-based animations built with Ta
 
 ## Quick Install (shadcn CLI)
 
-Install any component directly into your project (shared spring presets and dependencies are installed automatically):
+Add any component directly to your project using `DevTamem/squash-ui/<component>`—required spring presets and npm dependencies are installed automatically. For example, to add `SquashButton`:
 
 ```bash
 npx shadcn@latest add DevTamem/squash-ui/squash-button

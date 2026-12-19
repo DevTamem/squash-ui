@@ -8,11 +8,13 @@ export default function DocsLayout({
 }) {
   return (
     <div className="flex min-h-full flex-1 flex-col bg-zinc-950 text-zinc-100">
-      <Header />
-      <div className="mx-auto flex w-full max-w-6xl flex-1 px-4 sm:px-6">
+      <Header fullWidth />
+      <div className="flex w-full flex-1">
         <Sidebar />
-        <main className="min-w-0 flex-1 py-10 md:border-l md:border-zinc-800 md:pl-10">
-          <div className="mx-auto max-w-3xl">{children}</div>
+        <main className="min-w-0 flex-1">
+          <div className="mx-auto max-w-3xl px-6 py-10 md:px-10">
+            {children}
+          </div>
         </main>
       </div>
     </div>

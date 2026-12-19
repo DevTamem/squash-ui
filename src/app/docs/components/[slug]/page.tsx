@@ -219,7 +219,7 @@ async function ComponentDocContent({
     <article className="space-y-12">
       <header className="space-y-3 border-b border-zinc-800 pb-8">
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
-          Components / {component.category}
+          Components · {component.category}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
           {component.title}

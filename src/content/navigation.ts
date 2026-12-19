@@ -1,3 +1,5 @@
+import { getComponentsByCategory } from "@/content/components";
+
 export interface NavItem {
   title: string;
   href: string;
@@ -5,12 +7,14 @@ export interface NavItem {
 
 export interface NavSection {
   title: string;
+  kind: "guide" | "component";
   items: NavItem[];
 }
 
 export const DOCS_NAVIGATION: NavSection[] = [
   {
     title: "Getting Started",
+    kind: "guide",
     items: [
       { title: "Introduction", href: "/docs/introduction" },
       { title: "Installation", href: "/docs/installation" },
@@ -18,23 +22,14 @@ export const DOCS_NAVIGATION: NavSection[] = [
       { title: "Accessibility", href: "/docs/accessibility" },
     ],
   },
-  {
-    title: "Components",
-    items: [
-      { title: "SquashButton", href: "/docs/components/squash-button" },
-      { title: "HopTabs", href: "/docs/components/hop-tabs" },
-      {
-        title: "AnticipationToggle",
-        href: "/docs/components/anticipation-toggle",
-      },
-      { title: "DropBadge", href: "/docs/components/drop-badge" },
-      { title: "HoldButton", href: "/docs/components/hold-button" },
-      { title: "BouncyText", href: "/docs/components/bouncy-text" },
-      { title: "TiltCard", href: "/docs/components/tilt-card" },
-      { title: "PopCopyButton", href: "/docs/components/pop-copy-button" },
-      { title: "WashText", href: "/docs/components/wash-text" },
-    ],
-  },
+  ...getComponentsByCategory().map(({ category, components }) => ({
+    title: category,
+    kind: "component" as const,
+    items: components.map((component) => ({
+      title: component.title,
+      href: `/docs/components/${component.slug}`,
+    })),
+  })),
 ];
 
 const FLATTENED_NAV: NavItem[] = DOCS_NAVIGATION.flatMap(
