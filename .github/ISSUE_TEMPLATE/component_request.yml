@@ -1,0 +1,37 @@
+name: Component Request
+description: Propose a new physics-based component for squash-ui
+title: "[Component]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: component-name
+    attributes:
+      label: Component Name
+      description: Proposed name for the component.
+      placeholder: e.g. SquashToggle, SquashTabs, SquashModal
+    validations:
+      required: true
+
+  - type: textarea
+    id: animation-feel
+    attributes:
+      label: Animation Principle & Feel
+      description: Describe the squash-and-stretch, spring behavior, or micro-interaction feel (e.g., snappy, playful, bouncy).
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use Case
+      description: Where and why would developers use this component?
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Visual References & Notes
+      description: Optional links, sketches, accessibility notes, or reduced-motion considerations.
+    validations:
+      required: false
