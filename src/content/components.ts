@@ -272,6 +272,290 @@ export const COMPONENTS: ComponentDoc[] = [
       "5. Preserve `origin-bottom` and `useReducedMotion()` so impact squash stays anchored and accessible.",
     ].join("\n"),
   },
+  {
+    slug: "hold-button",
+    title: "HoldButton",
+    description:
+      "A hold-to-confirm button with a monochrome progress fill, anticipation squash during press, and a crisp spring pop on completion.",
+    category: "Actions",
+    filePath: "src/registry/components/hold-button.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "duration",
+        type: "number",
+        defaultValue: "1000",
+        description:
+          "Hold duration in milliseconds required to reach 100% and fire onComplete.",
+      },
+      {
+        name: "onComplete",
+        type: "() => void",
+        defaultValue: "undefined",
+        description: "Callback invoked once when the hold completes.",
+      },
+      {
+        name: "completedLabel",
+        type: "React.ReactNode",
+        defaultValue: "undefined",
+        description:
+          "Optional confirmation label shown briefly immediately after completion.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Controls hold anticipation squash depth and completion vertical spring pop.",
+      },
+      {
+        name: "variant",
+        type: '"primary" | "secondary"',
+        defaultValue: '"primary"',
+        description:
+          "Selects the monochrome surface and inverted high-contrast progress fill.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        defaultValue: '"md"',
+        description: "Sets button height, horizontal padding, and font size.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Disables pointer and keyboard hold interactions and dims opacity.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the button with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate HoldButton from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/hold-button.tsx` unchanged.",
+      "3. Render `<HoldButton duration={1000} completedLabel=\"Confirmed\" onComplete={...}>Hold to confirm</HoldButton>` with `feel`, `variant` (`primary` | `secondary`), and `size` (`sm` | `md` | `lg`).",
+      "4. Preserve the monochrome zinc aesthetic, `isolate` + inverted progress fill contrast, and clean focus-visible rings—do NOT add purple/neon gradients or heavy shadows.",
+      "5. Keep pointer and Space/Enter keyboard hold handling, rAF/timer cleanup, and `useReducedMotion()` intact.",
+    ].join("\n"),
+  },
+  {
+    slug: "bouncy-text",
+    title: "BouncyText",
+    description:
+      "Per-character kinetic typography with gravity drop or pop entrances and interactive letter squash-and-hop physics.",
+    category: "Typography",
+    filePath: "src/registry/components/bouncy-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: "required",
+        description:
+          "Plain text string tokenized into words and per-character animated spans.",
+      },
+      {
+        name: "as",
+        type: '"h1" | "h2" | "h3" | "p" | "span"',
+        defaultValue: '"span"',
+        description: "Semantic HTML tag rendered as the outer wrapper element.",
+      },
+      {
+        name: "entrance",
+        type: '"drop" | "pop" | "none"',
+        defaultValue: '"drop"',
+        description:
+          "Selects baseline gravity drop-and-squash, spring scale pop, or no entrance motion.",
+      },
+      {
+        name: "interactive",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables per-letter hover hop and tap squash interactions.",
+      },
+      {
+        name: "stagger",
+        type: "number",
+        defaultValue: "0.035",
+        description:
+          "Delay interval in seconds between consecutive character entrances.",
+      },
+      {
+        name: "delay",
+        type: "number",
+        defaultValue: "0",
+        description:
+          "Initial delay in seconds before the first character begins entering.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Scales drop height, impact squash, hover hop height, and spring settle.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography and layout classes merged onto the outer wrapper with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate BouncyText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/bouncy-text.tsx` unchanged.",
+      "3. Render `<BouncyText as=\"h1\" text=\"Squash UI\" feel=\"playful\" />` and control `entrance` (`drop` | `pop` | `none`), `interactive`, `stagger`, and `delay`.",
+      "4. Keep typography monochrome zinc with no gradient text fills or endless idle wobble loops.",
+      "5. Preserve `aria-label={text}` on the outer wrapper, `aria-hidden=\"true\"` on letter spans, word-safe wrapping, and `useReducedMotion()` fallback.",
+    ].join("\n"),
+  },
+  {
+    slug: "tilt-card",
+    title: "TiltCard",
+    description:
+      "A 3D cursor-tracking card container driven by motion values and springs with a subtle physical press thud.",
+    category: "Surfaces",
+    filePath: "src/registry/components/tilt-card.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Sets spring tracking dynamics, default max tilt angle (5 / 8 / 12 deg), and press thud scale.",
+      },
+      {
+        name: "maxTilt",
+        type: "number",
+        defaultValue: "5 | 8 | 12 (by feel)",
+        description:
+          "Overrides the maximum X/Y 3D tilt angle in degrees.",
+      },
+      {
+        name: "pressable",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables a subtle physical scale-down thud on pointer press.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the monochrome card container with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate TiltCard from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/tilt-card.tsx` unchanged.",
+      "3. Wrap card content in `<TiltCard feel=\"playful\" className=\"p-6\">...</TiltCard>` with optional `maxTilt` and `pressable` props.",
+      "4. Keep the monochrome zinc surface (`border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/80`)—do NOT add neon glow borders, purple gradients, or heavy drop shadows.",
+      "5. Preserve `useMotionValue` + `useSpring` pointer tracking (zero React re-renders on move) and `useReducedMotion()` support.",
+    ].join("\n"),
+  },
+  {
+    slug: "pop-copy-button",
+    title: "PopCopyButton",
+    description:
+      "A clipboard copy button that morphs Copy into Check with a rotational spring overshoot and subtle press squash.",
+    category: "Actions",
+    filePath: "src/registry/components/pop-copy-button.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "value",
+        type: "string",
+        defaultValue: "required",
+        description: "Text string written to the clipboard when activated.",
+      },
+      {
+        name: "timeout",
+        type: "number",
+        defaultValue: "1800",
+        description:
+          "Milliseconds before the button reverts from Check back to Copy.",
+      },
+      {
+        name: "onCopied",
+        type: "() => void",
+        defaultValue: "undefined",
+        description: "Callback invoked after copying succeeds.",
+      },
+      {
+        name: "label",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Optional visible text label; omit to render as a compact square icon button.",
+      },
+      {
+        name: "copiedLabel",
+        type: "string",
+        defaultValue: '"Copied"',
+        description:
+          "Visible and accessible label used while in the copied state.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Controls icon rotational overshoot, spring pop, and press squash.",
+      },
+      {
+        name: "variant",
+        type: '"primary" | "secondary" | "ghost"',
+        defaultValue: '"secondary"',
+        description:
+          "Monochrome zinc surface style with light and dark mode support.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        defaultValue: '"md"',
+        description: "Sets button height, width/padding, and icon size.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Disables interaction, lowers opacity, and turns off tap squash.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the button with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate PopCopyButton from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, `tailwind-merge`, and `lucide-react` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/pop-copy-button.tsx` unchanged.",
+      "3. Render `<PopCopyButton value={text} />` for a compact icon button, or pass `label` and `copiedLabel` for a labeled trigger alongside `feel`, `variant`, and `size`.",
+      "4. Keep the monochrome zinc aesthetic with dark: support and clean focus-visible rings—do NOT add neon colors or decorative shadows.",
+      "5. Preserve dynamic `aria-label`, timer cleanup, and `useReducedMotion()` opacity-only swap.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentBySlug(slug: string): ComponentDoc | undefined {

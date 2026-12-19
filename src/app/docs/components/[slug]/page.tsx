@@ -5,12 +5,20 @@ import * as React from "react";
 
 import { AnticipationToggleDemo } from "@/components/demos/anticipation-toggle-demo";
 import { AnticipationToggleSizesDemo } from "@/components/demos/anticipation-toggle-sizes-demo";
+import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
+import { BouncyTextVariantsDemo } from "@/components/demos/bouncy-text-variants-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { DropBadgeVariantsDemo } from "@/components/demos/drop-badge-variants-demo";
+import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
+import { HoldButtonVariantsDemo } from "@/components/demos/hold-button-variants-demo";
 import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
 import { HopTabsSizesDemo } from "@/components/demos/hop-tabs-sizes-demo";
+import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
+import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
+import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
+import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsPager } from "@/components/docs/docs-pager";
@@ -67,6 +75,46 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "drop-badge-variants-demo.tsx",
       description:
         "Monochrome default, secondary, outline, and compact dot variants.",
+    },
+  },
+  "hold-button": {
+    main: HoldButtonDemo,
+    example: {
+      component: HoldButtonVariantsDemo,
+      filePath: "src/components/demos/hold-button-variants-demo.tsx",
+      filename: "hold-button-variants-demo.tsx",
+      description:
+        "Primary, secondary, shorter 600ms hold duration, and disabled states.",
+    },
+  },
+  "bouncy-text": {
+    main: BouncyTextDemo,
+    example: {
+      component: BouncyTextVariantsDemo,
+      filePath: "src/components/demos/bouncy-text-variants-demo.tsx",
+      filename: "bouncy-text-variants-demo.tsx",
+      description:
+        "Pop entrance choreography and a non-interactive static subtitle.",
+    },
+  },
+  "tilt-card": {
+    main: TiltCardDemo,
+    example: {
+      component: TiltCardVariantsDemo,
+      filePath: "src/components/demos/tilt-card-variants-demo.tsx",
+      filename: "tilt-card-variants-demo.tsx",
+      description:
+        "Side-by-side comparison of default feel tilt vs. clamped maxTilt with pressable disabled.",
+    },
+  },
+  "pop-copy-button": {
+    main: PopCopyButtonDemo,
+    example: {
+      component: PopCopyButtonVariantsDemo,
+      filePath: "src/components/demos/pop-copy-button-variants-demo.tsx",
+      filename: "pop-copy-button-variants-demo.tsx",
+      description:
+        "Primary, secondary, and ghost variants across small, medium, and large sizes.",
     },
   },
 };
