@@ -5,8 +5,8 @@ import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { FadeIn } from "@/components/landing/fade-in";
 import { HeroActions } from "@/components/landing/hero-actions";
-import { HeroBackground } from "@/components/landing/hero-background";
 import { LandingPlayground } from "@/components/landing/playground";
+import { ReactiveDotGrid } from "@/components/reactive-dot-grid";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
 import { WashText } from "@/registry/components/wash-text";
@@ -40,12 +40,12 @@ export default function Home() {
       <main className="flex-1">
         {/* Hero */}
         <section className="relative isolate overflow-hidden border-b border-zinc-800/80">
-          <HeroBackground />
+          <ReactiveDotGrid className="-z-10" />
           <div
             aria-hidden="true"
-            className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent"
           />
-          <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
+          <div className="relative z-0 mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
             <BouncyText
               as="h1"
               text={SITE_NAME}
