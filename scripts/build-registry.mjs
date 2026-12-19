@@ -71,6 +71,11 @@ const COMPONENT_METADATA = {
     description:
       "An inline rotating-word pill that cycles through words with a bottom-anchored vertical squash-and-stretch transition and smooth spring width sizing.",
   },
+  "dot-menu": {
+    title: "DotMenu",
+    description:
+      "A vertical three-dot menu trigger whose dots physically drop into a column and stretch horizontally into rounded action pills.",
+  },
 };
 
 function readNormalized(filePath) {

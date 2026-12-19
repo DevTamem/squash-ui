@@ -7,6 +7,8 @@ import { AnticipationToggleDemo } from "@/components/demos/anticipation-toggle-d
 import { AnticipationToggleSizesDemo } from "@/components/demos/anticipation-toggle-sizes-demo";
 import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
 import { BouncyTextVariantsDemo } from "@/components/demos/bouncy-text-variants-demo";
+import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
+import { DotMenuVariantsDemo } from "@/components/demos/dot-menu-variants-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { DropBadgeVariantsDemo } from "@/components/demos/drop-badge-variants-demo";
 import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
@@ -142,6 +144,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "squash-swap-variants-demo.tsx",
       description:
         "Custom subtle bordered pill styling with a faster interval and a static single-word pill.",
+    },
+  },
+  "dot-menu": {
+    main: DotMenuDemo,
+    example: {
+      component: DotMenuVariantsDemo,
+      filePath: "src/components/demos/dot-menu-variants-demo.tsx",
+      filename: "dot-menu-variants-demo.tsx",
+      description:
+        "Controlled left-expanding menu inside a card row with a disabled action item.",
     },
   },
 };

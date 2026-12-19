@@ -62,6 +62,27 @@
       ]
     },
     {
+      "name": "dot-menu",
+      "type": "registry:ui",
+      "title": "DotMenu",
+      "description": "A vertical three-dot menu trigger whose dots physically drop into a column and stretch horizontally into rounded action pills.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/dot-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dot-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "drop-badge",
       "type": "registry:ui",
       "title": "DropBadge",
