@@ -16,6 +16,7 @@ npm run dev
 Before opening a pull request, verify everything passes locally:
 
 ```bash
+npm run check:registry
 npx next typegen
 npx tsc --noEmit
 npm run lint
@@ -43,4 +44,13 @@ Every component under `src/registry/` is designed to be copied directly into use
 6. **Self-Contained Imports**: Files in `src/registry/` may only import from `react`, `motion/react`, `@/lib/utils`, `lucide-react` (when needed), and `@/registry/*`. Never import from `src/app/` or docs-only modules.
 7. **Styling**: Stick to the minimalist monochrome `zinc` palette with `dark:` support—avoid decorative gradients or heavy shadows.
 
-> **Note:** A registry build script (`scripts/build-registry.ts`) is planned for an upcoming release and does not exist yet. For now, add component source files directly under `src/registry/components/`.
+## Rebuilding the Registry
+
+After adding or editing any file under `src/registry/`, regenerate the shadcn-compatible manifests in `public/r/` and verify they are up to date before committing:
+
+```bash
+npm run build:registry
+npm run check:registry
+```
+
+CI runs `npm run check:registry` on every pull request to verify registry isolation (no imports from docs/app code) and ensure `public/r/*.json` stays in sync with `src/registry/`.

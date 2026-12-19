@@ -39,5 +39,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check registry
+        run: npm run check:registry
+
       - name: Build
         run: npm run build

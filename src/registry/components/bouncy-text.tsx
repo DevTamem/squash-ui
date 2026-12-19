@@ -25,6 +25,14 @@ export interface BouncyTextProps
   delay?: number;
   /** Spring preset controlling drop weight, squash impact, and letter hop. */
   feel?: SpringFeel;
+  /** Optional color stops swept across each letter in a staggered wave before settling to base text color. */
+  washColors?: string[];
+  /** Duration in seconds for each letter's color wave sweep. */
+  washDuration?: number;
+  /** Initial delay in seconds before the color wave begins (defaults to `delay`). */
+  washDelay?: number;
+  /** Optional CSS color the wash wave starts and settles on (defaults to zinc-950 in light / white in dark). */
+  washBaseColor?: string;
 }
 
 interface BouncyPhysics {
@@ -81,6 +89,13 @@ interface BouncyLetterProps {
   interactive: boolean;
   charDelay: number;
   feel: SpringFeel;
+  washColors?: string[];
+  washDuration: number;
+  washCharDelay: number;
+  washBaseColor?: string;
+  washDone: boolean;
+  isLastChar: boolean;
+  onWashComplete?: () => void;
 }
 
 function BouncyLetter({
@@ -89,8 +104,16 @@ function BouncyLetter({
   interactive,
   charDelay,
   feel,
+  washColors,
+  washDuration,
+  washCharDelay,
+  washBaseColor,
+  washDone,
+  isLastChar,
+  onWashComplete,
 }: BouncyLetterProps) {
   const [dropScope, animateDrop] = useAnimate<HTMLSpanElement>();
+  const [colorScope, animateColor] = useAnimate<HTMLSpanElement>();
   const physics = BOUNCY_PHYSICS[feel];
 
   React.useEffect(() => {
@@ -133,11 +156,7 @@ function BouncyLetter({
 
       if (cancelled) return;
 
-      await animateDrop(
-        el,
-        { scaleX: 1, scaleY: 1 },
-        SPRINGS[feel]
-      );
+      await animateDrop(el, { scaleX: 1, scaleY: 1 }, SPRINGS[feel]);
     }
 
     void runDrop();
@@ -157,8 +176,63 @@ function BouncyLetter({
     physics.impactScaleY,
   ]);
 
+  React.useEffect(() => {
+    const el = colorScope.current;
+    if (!el) return;
+
+    if (!washColors || washColors.length === 0 || washDone) {
+      el.style.removeProperty("color");
+      return;
+    }
+
+    let cancelled = false;
+    const computedColor = getComputedStyle(el).color;
+    const base =
+      washBaseColor && !washBaseColor.startsWith("var(")
+        ? washBaseColor
+        : computedColor;
+
+    async function runColorWash() {
+      if (!el || !washColors) return;
+
+      await animateColor(
+        el,
+        { color: [base, ...washColors, base] },
+        {
+          duration: washDuration,
+          delay: washCharDelay,
+          ease: [0.22, 1, 0.36, 1],
+        }
+      );
+
+      if (cancelled) return;
+      el.style.removeProperty("color");
+
+      if (isLastChar) {
+        onWashComplete?.();
+      }
+    }
+
+    void runColorWash();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    animateColor,
+    colorScope,
+    isLastChar,
+    onWashComplete,
+    washBaseColor,
+    washCharDelay,
+    washColors,
+    washDone,
+    washDuration,
+  ]);
+
   const interactiveSpan = (
     <motion.span
+      ref={colorScope}
       whileHover={
         interactive
           ? {
@@ -231,10 +305,14 @@ interface WordToken {
   isSpace: boolean;
 }
 
-function tokenizeText(text: string): WordToken[] {
+function tokenizeText(text: string): {
+  tokens: WordToken[];
+  lastNonSpaceIndex: number;
+} {
   const parts = text.split(/(\s+)/);
   const tokens: WordToken[] = [];
   let charIndex = 0;
+  let lastNonSpaceIndex = -1;
 
   for (const part of parts) {
     if (!part) continue;
@@ -244,13 +322,16 @@ function tokenizeText(text: string): WordToken[] {
         char: isSpace ? "\u00A0" : rawChar,
         index: charIndex,
       };
+      if (!isSpace) {
+        lastNonSpaceIndex = charIndex;
+      }
       charIndex += 1;
       return entry;
     });
     tokens.push({ chars, isSpace });
   }
 
-  return tokens;
+  return { tokens, lastNonSpaceIndex };
 }
 
 export const BouncyText = React.forwardRef<HTMLElement, BouncyTextProps>(
@@ -263,20 +344,44 @@ export const BouncyText = React.forwardRef<HTMLElement, BouncyTextProps>(
       stagger = 0.035,
       delay = 0,
       feel = "playful",
+      washColors,
+      washDuration = 0.9,
+      washDelay,
+      washBaseColor,
       className,
+      style,
       ...props
     },
     ref
   ) => {
     const prefersReducedMotion = useReducedMotion();
-    const tokens = React.useMemo(() => tokenizeText(text), [text]);
+    const { tokens, lastNonSpaceIndex } = React.useMemo(
+      () => tokenizeText(text),
+      [text]
+    );
+    const [washDone, setWashDone] = React.useState(false);
+
+    const handleWashComplete = React.useCallback(() => {
+      setWashDone(true);
+    }, []);
+
     const Tag = as as React.ElementType;
+    const resolvedWashDelay = washDelay ?? delay;
+    const hasWash = Boolean(washColors && washColors.length > 0);
+
+    const wrapperStyle:
+      | (React.CSSProperties & { "--wash-base"?: string })
+      | undefined =
+      hasWash && washBaseColor
+        ? { "--wash-base": washBaseColor, ...style }
+        : style;
 
     if (prefersReducedMotion) {
       return (
         <Tag
           ref={ref}
           aria-label={text}
+          style={wrapperStyle}
           className={cn("inline-flex flex-wrap items-baseline", className)}
           {...props}
         >
@@ -299,7 +404,14 @@ export const BouncyText = React.forwardRef<HTMLElement, BouncyTextProps>(
       <Tag
         ref={ref}
         aria-label={text}
-        className={cn("inline-flex flex-wrap items-baseline", className)}
+        style={wrapperStyle}
+        className={cn(
+          "inline-flex flex-wrap items-baseline",
+          hasWash &&
+            !washBaseColor &&
+            "[--wash-base:var(--color-zinc-950)] dark:[--wash-base:var(--color-white)]",
+          className
+        )}
         {...props}
       >
         {tokens.map((token, tokenIndex) =>
@@ -325,6 +437,13 @@ export const BouncyText = React.forwardRef<HTMLElement, BouncyTextProps>(
                   interactive={interactive}
                   charDelay={delay + item.index * stagger}
                   feel={feel}
+                  washColors={washColors}
+                  washDuration={washDuration}
+                  washCharDelay={resolvedWashDelay + item.index * stagger}
+                  washBaseColor={washBaseColor}
+                  washDone={washDone}
+                  isLastChar={item.index === lastNonSpaceIndex}
+                  onWashComplete={handleWashComplete}
                 />
               ))}
             </span>
