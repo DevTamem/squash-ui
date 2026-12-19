@@ -28,6 +28,12 @@
       "description": "Per-character kinetic typography with gravity drop or pop entrances and interactive letter squash-and-hop physics."
     },
     {
+      "name": "chase-text",
+      "type": "registry:ui",
+      "title": "ChaseText",
+      "description": "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color."
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",

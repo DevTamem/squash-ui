@@ -86,6 +86,11 @@ const COMPONENT_METADATA = {
     description:
       "A state-driven organic liquid blob preloader that continuously morphs while loading, pinches inward on completion, and explodes full-screen to reveal page content.",
   },
+  "chase-text": {
+    title: "ChaseText",
+    description:
+      "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color.",
+  },
 };
 
 function readNormalized(filePath) {

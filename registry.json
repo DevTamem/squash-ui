@@ -83,6 +83,27 @@
       ]
     },
     {
+      "name": "chase-text",
+      "type": "registry:ui",
+      "title": "ChaseText",
+      "description": "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/chase-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chase-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",

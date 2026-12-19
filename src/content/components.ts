@@ -1010,6 +1010,88 @@ export const COMPONENTS: ComponentDoc[] = [
       "5. Preserve the two-layer width/squash separation, hidden ResizeObserver sizer, `origin-bottom` anchor, visibility pause, and `useReducedMotion()` opacity crossfade.",
     ].join("\n"),
   },
+  {
+    slug: "chase-text",
+    title: "ChaseText",
+    description:
+      "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color.",
+    category: "Text",
+    filePath: "src/registry/components/chase-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: "required",
+        description:
+          "Plain text string split safely by words and Unicode characters (`Array.from`) with running non-space indexing.",
+      },
+      {
+        name: "color",
+        type: "string | string[]",
+        defaultValue: '"#D4AF37"',
+        description:
+          "Highlight trail color (warm gold by default). Pass a `string[]` to cycle per visible non-space character; empty arrays safely fall back to `#D4AF37`.",
+      },
+      {
+        name: "stagger",
+        type: "number",
+        defaultValue: "0.055",
+        description:
+          "Stagger interval in seconds between consecutive non-space characters.",
+      },
+      {
+        name: "delay",
+        type: "number",
+        defaultValue: "0",
+        description:
+          "Initial delay in seconds before the first character begins revealing.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Selects the restrained spring preset derived from `SPRINGS[feel]` for the per-letter pop.",
+      },
+      {
+        name: "loop",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "When `true`, smoothly re-runs the traveling color highlight and micro-pop while scrolled into view.",
+      },
+      {
+        name: "loopDelay",
+        type: "number",
+        defaultValue: "1800",
+        description:
+          "Pause duration in milliseconds between completed sweep cycles when `loop` is enabled.",
+      },
+      {
+        name: "as",
+        type: '"span" | "p" | "h1" | "h2" | "h3" | "h4" | "div"',
+        defaultValue: '"span"',
+        description: "Semantic HTML element rendered as the root wrapper.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography and color classes merged onto the root wrapper with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate ChaseText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/chase-text.tsx` unchanged.",
+      "3. Render `<ChaseText as=\"h1\" text=\"Squash UI\" color=\"#D4AF37\" />` for a single-color gold chase, or pass a `string[]` palette (e.g. `color={[\"#EAB308\", \"#3B82F6\", \"#10B981\", \"#F43F5E\"]}`) with optional `loop` and `feel`.",
+      "4. Preserve base text color inheritance via `currentColor` and the overlaid highlight span (zero `currentColor` interpolation glitches).",
+      "5. Keep `<span className=\"sr-only\">{text}</span>`, `aria-hidden=\"true\"` on animated characters, word-safe wrapping, `useInView` triggering, and `useReducedMotion()` plain-text fallback.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentsByCategory(): ComponentCategoryGroup[] {
