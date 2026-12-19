@@ -13,10 +13,13 @@ import { SPRINGS } from "@/registry/lib/springs";
 interface CommandEntry {
   title: string;
   href: string;
-  group: "Getting Started" | "Components";
+  group: string;
+  kind: "guide" | "component";
   category?: string;
   description: string;
 }
+
+const GROUP_ORDER = DOCS_NAVIGATION.map((section) => section.title);
 
 const GUIDE_DESCRIPTIONS: Record<string, string> = {
   "/docs/introduction":
@@ -37,15 +40,13 @@ const ALL_ENTRIES: CommandEntry[] = (() => {
   const entries: CommandEntry[] = [];
 
   for (const section of DOCS_NAVIGATION) {
-    const group: CommandEntry["group"] =
-      section.title === "Components" ? "Components" : "Getting Started";
-
     for (const item of section.items) {
       const comp = componentMap.get(item.href);
       entries.push({
         title: comp?.title ?? item.title,
         href: item.href,
-        group,
+        group: section.title,
+        kind: section.kind,
         category: comp?.category,
         description:
           comp?.description ?? GUIDE_DESCRIPTIONS[item.href] ?? section.title,
@@ -120,18 +121,17 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
   }, [query]);
 
   const grouped = React.useMemo(() => {
-    const gettingStarted = filtered.filter(
-      (item) => item.group === "Getting Started"
-    );
-    const components = filtered.filter((item) => item.group === "Components");
-    return [
-      { title: "Getting Started" as const, items: gettingStarted },
-      { title: "Components" as const, items: components },
-    ].filter((group) => group.items.length > 0);
+    let nextIndex = 0;
+    return GROUP_ORDER.map((title) => {
+      const items = filtered
+        .filter((item) => item.group === title)
+        .map((item) => ({ item, index: nextIndex++ }));
+      return { title, items };
+    }).filter((group) => group.items.length > 0);
   }, [filtered]);
 
   const flatResults = React.useMemo(
-    () => grouped.flatMap((group) => group.items),
+    () => grouped.flatMap((group) => group.items.map(({ item }) => item)),
     [grouped]
   );
 
@@ -170,8 +170,6 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
       }
     }
   }
-
-  let runningIndex = -1;
 
   return (
     <AnimatePresence>
@@ -250,9 +248,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                         {group.title}
                       </p>
                       <ul role="listbox" className="space-y-0.5">
-                        {group.items.map((item) => {
-                          runningIndex += 1;
-                          const itemIndex = runningIndex;
+                        {group.items.map(({ item, index: itemIndex }) => {
                           const isSelected = itemIndex === clampedIndex;
 
                           return (
@@ -269,7 +265,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                                 )}
                               >
                                 <div className="flex min-w-0 items-start gap-2.5">
-                                  {item.group === "Components" ? (
+                                  {item.kind === "component" ? (
                                     <Sparkles
                                       className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500"
                                       aria-hidden="true"
@@ -281,16 +277,9 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                                     />
                                   )}
                                   <div className="min-w-0">
-                                    <div className="flex items-center gap-2">
-                                      <span className="truncate text-sm font-medium text-zinc-100">
-                                        {item.title}
-                                      </span>
-                                      {item.category ? (
-                                        <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
-                                          {item.category}
-                                        </span>
-                                      ) : null}
-                                    </div>
+                                    <span className="block truncate text-sm font-medium text-zinc-100">
+                                      {item.title}
+                                    </span>
                                     <p className="truncate text-xs text-zinc-500">
                                       {item.description}
                                     </p>
