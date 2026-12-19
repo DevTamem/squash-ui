@@ -22,6 +22,12 @@
       "description": "Per-character kinetic typography with gravity drop or pop entrances and interactive letter squash-and-hop physics."
     },
     {
+      "name": "dot-menu",
+      "type": "registry:ui",
+      "title": "DotMenu",
+      "description": "A vertical three-dot menu trigger whose dots physically drop into a column and stretch horizontally into rounded action pills."
+    },
+    {
       "name": "drop-badge",
       "type": "registry:ui",
       "title": "DropBadge",

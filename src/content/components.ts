@@ -386,6 +386,80 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "dot-menu",
+    title: "DotMenu",
+    description:
+      "A vertical three-dot menu trigger whose dots physically drop into a column and stretch horizontally into rounded action pills.",
+    category: "Controls",
+    filePath: "src/registry/components/dot-menu.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "items",
+        type: "DotMenuItem[]",
+        defaultValue: "required",
+        description:
+          "Ordered action items (`{ id?, label, icon?, onSelect?, href?, disabled?, destructive? }`). Drops one dot per item while keeping 3 dots in the trigger.",
+      },
+      {
+        name: "side",
+        type: '"right" | "left"',
+        defaultValue: '"right"',
+        description:
+          "Controls which direction the dropped dots stretch horizontally into pills.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the spring preset driving both the vertical drop and horizontal pill stretch.",
+      },
+      {
+        name: "open",
+        type: "boolean",
+        defaultValue: "undefined",
+        description: "Controlled open state of the menu.",
+      },
+      {
+        name: "onOpenChange",
+        type: "(open: boolean) => void",
+        defaultValue: "undefined",
+        description: "Callback invoked when the menu opens or closes.",
+      },
+      {
+        name: "label",
+        type: "string",
+        defaultValue: '"Open menu"',
+        description:
+          "Accessible name for the trigger when closed (switches to 'Close menu' while open).",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the outer wrapper with cn().",
+      },
+      {
+        name: "triggerClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the circular trigger button with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate DotMenu from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/dot-menu.tsx` unchanged.",
+      "3. Pass `items` (`{ id?, label, icon?, onSelect?, href?, disabled?, destructive? }[]`), `side` (`right` | `left`), `feel` (`snappy` | `playful` | `bouncy`), and optional controlled `open`/`onOpenChange`.",
+      "4. Keep the empty recessed trigger state when open (do NOT morph the dots into an X) and preserve the monochrome zinc surface with subtle red tint only for `destructive` items.",
+      "5. Preserve width/height pill stretching (not `scaleX`), ARIA menu/menuitem semantics, Arrow/Home/End/Escape navigation, outside pointerdown dismissal, and `useReducedMotion()` opacity fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "tilt-card",
     title: "TiltCard",
     description:
