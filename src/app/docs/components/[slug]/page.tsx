@@ -9,6 +9,8 @@ import { BlobLoaderDemo } from "@/components/demos/blob-loader-demo";
 import { BlobLoaderVariantsDemo } from "@/components/demos/blob-loader-variants-demo";
 import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
 import { BouncyTextVariantsDemo } from "@/components/demos/bouncy-text-variants-demo";
+import { ChaseTextDemo } from "@/components/demos/chase-text-demo";
+import { ChaseTextVariantsDemo } from "@/components/demos/chase-text-variants-demo";
 import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
 import { DotMenuVariantsDemo } from "@/components/demos/dot-menu-variants-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
@@ -158,6 +160,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "squash-swap-variants-demo.tsx",
       description:
         "Custom subtle bordered pill styling with a faster interval and a static single-word pill.",
+    },
+  },
+  "chase-text": {
+    main: ChaseTextDemo,
+    example: {
+      component: ChaseTextVariantsDemo,
+      filePath: "src/components/demos/chase-text-variants-demo.tsx",
+      filename: "chase-text-variants-demo.tsx",
+      description:
+        "Single-color gold heading reveal and looping multi-color spectrum subtitle.",
     },
   },
   "dot-menu": {
