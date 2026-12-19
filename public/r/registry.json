@@ -16,6 +16,12 @@
       "description": "A switch whose thumb pulls back in anticipation before snapping across with a mid-flight stretch and spring settle."
     },
     {
+      "name": "blob-loader",
+      "type": "registry:ui",
+      "title": "BlobLoader",
+      "description": "A state-driven organic liquid blob preloader that continuously morphs while loading, pinches inward on completion, and explodes full-screen to reveal page content."
+    },
+    {
       "name": "bouncy-text",
       "type": "registry:ui",
       "title": "BouncyText",

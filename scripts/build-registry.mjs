@@ -81,6 +81,11 @@ const COMPONENT_METADATA = {
     description:
       "An editorial two-layer curtain drawer that drops from the top like a waterfall and sweeps full-screen horizontally in the selected item's color to reveal the new view.",
   },
+  "blob-loader": {
+    title: "BlobLoader",
+    description:
+      "A state-driven organic liquid blob preloader that continuously morphs while loading, pinches inward on completion, and explodes full-screen to reveal page content.",
+  },
 };
 
 function readNormalized(filePath) {
