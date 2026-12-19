@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import * as React from "react";
 
+import { AnticipationToggleDemo } from "@/components/demos/anticipation-toggle-demo";
+import { AnticipationToggleSizesDemo } from "@/components/demos/anticipation-toggle-sizes-demo";
+import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
+import { DropBadgeVariantsDemo } from "@/components/demos/drop-badge-variants-demo";
+import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
+import { HopTabsSizesDemo } from "@/components/demos/hop-tabs-sizes-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
 import { CodeBlock } from "@/components/docs/code-block";
@@ -10,6 +17,59 @@ import { DocsPager } from "@/components/docs/docs-pager";
 import { PropsTable } from "@/components/docs/props-table";
 import { COMPONENTS, getComponentBySlug } from "@/content/components";
 import { readSourceFile } from "@/lib/registry";
+
+interface DemoEntry {
+  main: React.ComponentType;
+  example?: {
+    component: React.ComponentType;
+    filePath: string;
+    filename: string;
+    description: string;
+  };
+}
+
+const DEMO_REGISTRY: Record<string, DemoEntry> = {
+  "squash-button": {
+    main: SquashButtonDemo,
+    example: {
+      component: SquashButtonSizesDemo,
+      filePath: "src/components/demos/squash-button-sizes-demo.tsx",
+      filename: "squash-button-sizes-demo.tsx",
+      description:
+        "Size presets (sm, md, lg) and the non-interactive disabled state.",
+    },
+  },
+  "hop-tabs": {
+    main: HopTabsDemo,
+    example: {
+      component: HopTabsSizesDemo,
+      filePath: "src/components/demos/hop-tabs-sizes-demo.tsx",
+      filename: "hop-tabs-sizes-demo.tsx",
+      description:
+        "Size presets (sm, md) and a tab bar with a disabled item skipped by keyboard navigation.",
+    },
+  },
+  "anticipation-toggle": {
+    main: AnticipationToggleDemo,
+    example: {
+      component: AnticipationToggleSizesDemo,
+      filePath: "src/components/demos/anticipation-toggle-sizes-demo.tsx",
+      filename: "anticipation-toggle-sizes-demo.tsx",
+      description:
+        "Explicitly sized sm, md, and lg switches alongside the disabled state.",
+    },
+  },
+  "drop-badge": {
+    main: DropBadgeDemo,
+    example: {
+      component: DropBadgeVariantsDemo,
+      filePath: "src/components/demos/drop-badge-variants-demo.tsx",
+      filename: "drop-badge-variants-demo.tsx",
+      description:
+        "Monochrome default, secondary, outline, and compact dot variants.",
+    },
+  },
+};
 
 export function generateStaticParams() {
   return COMPONENTS.map((component) => ({
@@ -37,7 +97,41 @@ export async function generateMetadata({
   };
 }
 
-export default async function ComponentDocPage({
+export default function ComponentDocPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <React.Suspense fallback={<ComponentDocSkeleton />}>
+      <ComponentDocContent params={params} />
+    </React.Suspense>
+  );
+}
+
+function ComponentDocSkeleton() {
+  return (
+    <article className="space-y-12" aria-busy="true" aria-label="Loading component documentation">
+      <header className="space-y-3 border-b border-zinc-800 pb-8">
+        <div className="h-3.5 w-32 rounded bg-zinc-900" />
+        <div className="h-9 w-56 rounded-md bg-zinc-900" />
+        <div className="h-5 w-full max-w-lg rounded bg-zinc-900" />
+      </header>
+
+      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="h-12 border-b border-zinc-800 bg-zinc-900/40" />
+        <div className="bg-grid min-h-[260px] w-full bg-zinc-950" />
+      </div>
+
+      <div className="space-y-3">
+        <div className="h-7 w-44 rounded bg-zinc-900" />
+        <div className="h-24 w-full rounded-xl border border-zinc-800 bg-zinc-900/40" />
+      </div>
+    </article>
+  );
+}
+
+async function ComponentDocContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -49,11 +143,14 @@ export default async function ComponentDocPage({
     notFound();
   }
 
+  const demoEntry = DEMO_REGISTRY[component.slug];
+  const MainDemo = demoEntry?.main;
+  const ExampleDemo = demoEntry?.example?.component;
+
   const componentSource = readSourceFile(component.filePath);
-  const sizesDemoSource =
-    component.slug === "squash-button"
-      ? readSourceFile("src/components/demos/squash-button-sizes-demo.tsx")
-      : null;
+  const exampleSource = demoEntry?.example
+    ? readSourceFile(demoEntry.example.filePath)
+    : null;
 
   return (
     <article className="space-y-12">
@@ -80,7 +177,7 @@ export default async function ComponentDocPage({
             />
           }
         >
-          {component.slug === "squash-button" ? <SquashButtonDemo /> : null}
+          {MainDemo ? <MainDemo /> : null}
         </ComponentPreview>
       </section>
 
@@ -130,31 +227,26 @@ export default async function ComponentDocPage({
         </p>
       </section>
 
-      {component.slug === "squash-button" && sizesDemoSource ? (
+      {ExampleDemo && demoEntry?.example && exampleSource ? (
         <section className="space-y-4">
           <div className="space-y-1">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-100">
               Examples
             </h2>
             <p className="text-sm text-zinc-400">
-              Size presets (<code className="font-mono text-xs text-zinc-300">sm</code>,{" "}
-              <code className="font-mono text-xs text-zinc-300">md</code>,{" "}
-              <code className="font-mono text-xs text-zinc-300">lg</code>) and
-              the non-interactive{" "}
-              <code className="font-mono text-xs text-zinc-300">disabled</code>{" "}
-              state.
+              {demoEntry.example.description}
             </p>
           </div>
           <ComponentPreview
             codeNode={
               <CodeBlock
-                code={sizesDemoSource}
+                code={exampleSource}
                 lang="tsx"
-                filename="squash-button-sizes-demo.tsx"
+                filename={demoEntry.example.filename}
               />
             }
           >
-            <SquashButtonSizesDemo />
+            <ExampleDemo />
           </ComponentPreview>
         </section>
       ) : null}

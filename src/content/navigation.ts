@@ -22,6 +22,12 @@ export const DOCS_NAVIGATION: NavSection[] = [
     title: "Components",
     items: [
       { title: "SquashButton", href: "/docs/components/squash-button" },
+      { title: "HopTabs", href: "/docs/components/hop-tabs" },
+      {
+        title: "AnticipationToggle",
+        href: "/docs/components/anticipation-toggle",
+      },
+      { title: "DropBadge", href: "/docs/components/drop-badge" },
     ],
   },
 ];
