@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { CodeBlock } from "@/components/docs/code-block";
 import { DocsPager } from "@/components/docs/docs-pager";
+import { SITE_WASH_COLORS } from "@/lib/site";
+import { WashText } from "@/registry/components/wash-text";
 import { SPRINGS, type SpringFeel } from "@/registry/lib/springs";
 
 export const metadata: Metadata = {
@@ -46,9 +48,15 @@ export default function PhysicsPage() {
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           Getting Started
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
+        <WashText
+          as="h1"
+          trigger="mount"
+          colors={SITE_WASH_COLORS}
+          duration={1.1}
+          className="text-3xl font-semibold tracking-tight text-zinc-100"
+        >
           Physics &amp; Feel
-        </h1>
+        </WashText>
         <p className="text-base leading-relaxed text-zinc-400">
           Every interactive component in{" "}
           <span className="font-medium text-zinc-200">Squash UI</span> accepts a{" "}

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bell, RotateCcw } from "lucide-react";
 
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_WASH_COLORS } from "@/lib/site";
 import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
 import { DropBadge } from "@/registry/components/drop-badge";
 import { HoldButton } from "@/registry/components/hold-button";
@@ -65,6 +65,7 @@ export function LandingPlayground() {
             as="h2"
             id="playground-heading"
             trigger="inView"
+            colors={SITE_WASH_COLORS}
             className="text-2xl font-semibold tracking-tight text-zinc-100"
           >
             Feel the springs right here

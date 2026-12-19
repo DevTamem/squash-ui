@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { SITE_WASH_COLORS } from "@/lib/site";
+import { WashText } from "@/registry/components/wash-text";
+
 export default function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center bg-zinc-950 px-6 py-24 text-zinc-100">
@@ -8,9 +11,13 @@ export default function NotFound() {
           404
         </span>
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-100">
+          <WashText
+            as="h1"
+            colors={SITE_WASH_COLORS}
+            className="text-2xl font-semibold tracking-tight text-zinc-100"
+          >
             Page not found
-          </h1>
+          </WashText>
           <p className="text-sm leading-relaxed text-zinc-400">
             The page or component you are looking for does not exist or has been
             moved.

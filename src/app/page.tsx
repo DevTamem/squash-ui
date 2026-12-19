@@ -5,7 +5,7 @@ import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
-import { GITHUB_URL, SITE_NAME } from "@/lib/site";
+import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
 import { WashText } from "@/registry/components/wash-text";
 
@@ -54,19 +54,14 @@ export default function Home() {
               interactive
               delay={0}
               feel="playful"
+              washColors={SITE_WASH_COLORS}
               className="justify-center text-5xl font-semibold tracking-tight text-zinc-100 sm:text-7xl"
             />
 
-            <WashText
-              as="p"
-              delay={0.2}
-              baseColor="#a1a1aa"
-              colors={["#fafafa", "#d4d4d8", "#71717a"]}
-              className="mt-6 max-w-xl text-base leading-relaxed sm:text-lg"
-            >
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               Copy-paste React components with playful, physics-based motion—built
               to rescue interfaces from looking flat and generically vibe-coded.
-            </WashText>
+            </p>
 
             <div className="mt-10">
               <HeroActions />
@@ -91,6 +86,7 @@ export default function Home() {
                 as="h2"
                 id="philosophy-heading"
                 trigger="inView"
+                colors={SITE_WASH_COLORS}
                 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
               >
                 Real animation principles, not generic ease-in-out
@@ -122,9 +118,14 @@ export default function Home() {
         <section className="border-t border-zinc-800/80">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6">
             <div className="space-y-1">
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">
+              <WashText
+                as="h2"
+                trigger="inView"
+                colors={SITE_WASH_COLORS}
+                className="text-xl font-semibold tracking-tight text-zinc-100"
+              >
                 Copy directly or install via shadcn CLI
-              </h2>
+              </WashText>
               <p className="text-sm text-zinc-400">
                 Zero lock-in. Monochrome zinc components you own in your own
                 codebase.

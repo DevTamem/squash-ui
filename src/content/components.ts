@@ -405,6 +405,34 @@ export const COMPONENTS: ComponentDoc[] = [
           "Scales drop height, impact squash, hover hop height, and spring settle.",
       },
       {
+        name: "washColors",
+        type: "string[]",
+        defaultValue: "undefined",
+        description:
+          "Optional color stops swept across each letter in a staggered wave before settling back to native text color.",
+      },
+      {
+        name: "washDuration",
+        type: "number",
+        defaultValue: "0.9",
+        description:
+          "Duration in seconds for each letter's color wave sweep when washColors is provided.",
+      },
+      {
+        name: "washDelay",
+        type: "number",
+        defaultValue: "delay",
+        description:
+          "Initial delay in seconds before the staggered color wave starts.",
+      },
+      {
+        name: "washBaseColor",
+        type: "string",
+        defaultValue: "zinc-950 / white",
+        description:
+          "Optional CSS start and end color for the wash wave (defaults to zinc-950 in light mode and white in dark mode).",
+      },
+      {
         name: "className",
         type: "string",
         defaultValue: "undefined",
