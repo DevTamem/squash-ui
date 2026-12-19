@@ -25,6 +25,8 @@ import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
 import { WashTextDemo } from "@/components/demos/wash-text-demo";
 import { WashTextVariantsDemo } from "@/components/demos/wash-text-variants-demo";
+import { WipeMenuDemo } from "@/components/demos/wipe-menu-demo";
+import { WipeMenuVariantsDemo } from "@/components/demos/wipe-menu-variants-demo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsPager } from "@/components/docs/docs-pager";
@@ -154,6 +156,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "dot-menu-variants-demo.tsx",
       description:
         "Controlled left-expanding menu inside a card row with a disabled action item.",
+    },
+  },
+  "wipe-menu": {
+    main: WipeMenuDemo,
+    example: {
+      component: WipeMenuVariantsDemo,
+      filePath: "src/components/demos/wipe-menu-variants-demo.tsx",
+      filename: "wipe-menu-variants-demo.tsx",
+      description:
+        "Right-aligned drawer with custom SquashButton trigger, rose accent color, item descriptions, and contained={true} scoping (omit contained for full-screen fixed navigation).",
     },
   },
 };

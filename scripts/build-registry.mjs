@@ -76,6 +76,11 @@ const COMPONENT_METADATA = {
     description:
       "A vertical three-dot menu trigger whose dots physically drop into a column and stretch horizontally into rounded action pills.",
   },
+  "wipe-menu": {
+    title: "WipeMenu",
+    description:
+      "An editorial two-layer curtain drawer that drops from the top like a waterfall and sweeps full-screen horizontally in the selected item's color to reveal the new view.",
+  },
 };
 
 function readNormalized(filePath) {

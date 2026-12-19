@@ -74,6 +74,12 @@
       "type": "registry:ui",
       "title": "WashText",
       "description": "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text."
+    },
+    {
+      "name": "wipe-menu",
+      "type": "registry:ui",
+      "title": "WipeMenu",
+      "description": "An editorial two-layer curtain drawer that drops from the top like a waterfall and sweeps full-screen horizontally in the selected item's color to reveal the new view."
     }
   ]
 }
