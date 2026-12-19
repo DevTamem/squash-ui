@@ -665,6 +665,102 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "blob-loader",
+    title: "BlobLoader",
+    description:
+      "A state-driven organic liquid blob preloader that continuously morphs while loading, pinches inward on completion, and explodes full-screen to reveal page content.",
+    category: "Display",
+    filePath: "src/registry/components/blob-loader.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "isLoading",
+        type: "boolean",
+        defaultValue: "required",
+        description:
+          "State-driven loading trigger. Flipping from `true` to `false` plays the pinch → full-screen flood → fade reveal; flipping back to `true` cleanly resets into loading.",
+      },
+      {
+        name: "label",
+        type: "string | string[]",
+        defaultValue: "undefined",
+        description:
+          "Optional status text below the blob. Pass a single `string` to reflect live fetch stages, or a `string[]` to auto-cycle through messages in order.",
+      },
+      {
+        name: "labelInterval",
+        type: "number",
+        defaultValue: "1800",
+        description:
+          "Interval in milliseconds between array messages when `label` is a `string[]` with 2 or more entries.",
+      },
+      {
+        name: "color",
+        type: "string",
+        defaultValue: "zinc-950 / zinc-100",
+        description:
+          "Optional custom CSS color for the blob and flood reveal. Defaults to high-contrast monochrome zinc (`bg-zinc-950 dark:bg-zinc-100`) when omitted.",
+      },
+      {
+        name: "size",
+        type: "number",
+        defaultValue: "88",
+        description: "Base diameter of the organic blob in pixels while loading.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Controls the liquid spring feel driving the organic morphing while loading.",
+      },
+      {
+        name: "minDuration",
+        type: "number",
+        defaultValue: "600",
+        description:
+          "Minimum loading duration in milliseconds before starting the exit explosion, preventing awkward flashes on fast loads. Set to `0` to disable.",
+      },
+      {
+        name: "onComplete",
+        type: "() => void",
+        defaultValue: "undefined",
+        description:
+          "Callback invoked once after the full-screen flood and fade reveal finish.",
+      },
+      {
+        name: "contained",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "When `false` (default), renders full-screen with `fixed inset-0 z-50` and locks body scroll. Set `true` inside a `relative overflow-hidden` container to scope the loader to a card or panel.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the outer overlay wrapper with cn().",
+      },
+      {
+        name: "labelClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Optional Tailwind classes applied to the status label container.",
+      },
+    ],
+    agentPrompt: [
+      "Integrate BlobLoader from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/blob-loader.tsx` unchanged.",
+      "3. Render `<BlobLoader isLoading={isLoading} label={[\"Your data is on its way...\", \"Almost there...\", \"Final touches...\"]} />` for auto-rotating status copy, or pass a dynamic single `string` for live fetch stages. Use `contained={true}` inside a `relative overflow-hidden` frame, or omit it for full-screen `fixed inset-0` preloading.",
+      "4. Keep the high-contrast monochrome zinc default (`bg-zinc-950 dark:bg-zinc-100`) or pass an explicit brand `color` prop—do NOT add gradients or blur shadows.",
+      "5. Preserve the deterministic initial SSR shape, 5-phase state machine (`loading` | `pinching` | `exploding` | `fading` | `done`), measured corner-covering `coverScale`, body scroll lock when `!contained`, `role=\"status\"` accessibility, and `useReducedMotion()` fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:

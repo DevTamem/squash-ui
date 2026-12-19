@@ -5,6 +5,8 @@ import * as React from "react";
 
 import { AnticipationToggleDemo } from "@/components/demos/anticipation-toggle-demo";
 import { AnticipationToggleSizesDemo } from "@/components/demos/anticipation-toggle-sizes-demo";
+import { BlobLoaderDemo } from "@/components/demos/blob-loader-demo";
+import { BlobLoaderVariantsDemo } from "@/components/demos/blob-loader-variants-demo";
 import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
 import { BouncyTextVariantsDemo } from "@/components/demos/bouncy-text-variants-demo";
 import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
@@ -85,6 +87,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "drop-badge-variants-demo.tsx",
       description:
         "Monochrome default, secondary, outline, and compact dot variants.",
+    },
+  },
+  "blob-loader": {
+    main: BlobLoaderDemo,
+    example: {
+      component: BlobLoaderVariantsDemo,
+      filePath: "src/components/demos/blob-loader-variants-demo.tsx",
+      filename: "blob-loader-variants-demo.tsx",
+      description:
+        "Dynamic single-string label driven by live fetch stages with minDuration and onComplete callback (omit contained for full-screen fixed preloading).",
     },
   },
   "hold-button": {

@@ -41,6 +41,27 @@
       ]
     },
     {
+      "name": "blob-loader",
+      "type": "registry:ui",
+      "title": "BlobLoader",
+      "description": "A state-driven organic liquid blob preloader that continuously morphs while loading, pinches inward on completion, and explodes full-screen to reveal page content.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/blob-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/blob-loader.tsx"
+        }
+      ]
+    },
+    {
       "name": "bouncy-text",
       "type": "registry:ui",
       "title": "BouncyText",
