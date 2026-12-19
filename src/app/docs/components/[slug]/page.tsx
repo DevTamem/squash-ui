@@ -28,7 +28,6 @@ import { InstallTabs } from "@/components/docs/install-tabs";
 import { PropsTable } from "@/components/docs/props-table";
 import { COMPONENTS, getComponentBySlug } from "@/content/components";
 import { readSourceFile } from "@/lib/registry";
-import { SITE_URL } from "@/lib/site";
 
 interface DemoEntry {
   main: React.ComponentType;
@@ -255,18 +254,19 @@ async function ComponentDocContent({
           cliNode={
             <div className="space-y-3">
               <CodeBlock
-                code={`npx shadcn@latest add ${SITE_URL}/r/${component.slug}.json`}
+                code={`npx shadcn@latest add DevTamem/squash-ui/${component.slug}`}
                 lang="bash"
                 filename="Terminal"
               />
               {component.registryDependencies.includes("springs") ? (
                 <p className="text-xs leading-relaxed text-zinc-500">
-                  Requires{" "}
-                  <code className="font-mono text-zinc-300">springs.ts</code> (
+                  Automatically installs{" "}
+                  <code className="font-mono text-zinc-300">lib/springs.ts</code>{" "}
+                  (
                   <code className="font-mono text-zinc-300">
-                    npx shadcn@latest add {SITE_URL}/r/springs.json
+                    DevTamem/squash-ui/springs
                   </code>
-                  ).
+                  ) and required npm dependencies.
                 </p>
               ) : null}
             </div>

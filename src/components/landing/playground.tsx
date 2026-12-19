@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Bell, RotateCcw } from "lucide-react";
 
 import { FadeIn } from "@/components/landing/fade-in";
-import { SITE_URL, SITE_WASH_COLORS } from "@/lib/site";
+import { SITE_WASH_COLORS } from "@/lib/site";
 import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
 import { DropBadge } from "@/registry/components/drop-badge";
 import { HoldButton } from "@/registry/components/hold-button";
@@ -212,11 +212,11 @@ export function LandingPlayground() {
           />
           <div className="flex flex-1 flex-wrap items-center justify-center gap-3 py-6">
             <PopCopyButton
-              value={`npx shadcn@latest add ${SITE_URL}/r/squash-button.json`}
+              value="npx shadcn@latest add DevTamem/squash-ui/squash-button"
               feel={feel}
             />
             <PopCopyButton
-              value={`npx shadcn@latest add ${SITE_URL}/r/squash-button.json`}
+              value="npx shadcn@latest add DevTamem/squash-ui/squash-button"
               label="Copy CLI"
               copiedLabel="Copied"
               feel={feel}
