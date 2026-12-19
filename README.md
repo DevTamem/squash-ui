@@ -28,6 +28,7 @@ Open `http://localhost:3000` to view the local playground.
 ### Verification Commands
 
 ```bash
+npx next typegen
 npx tsc --noEmit
 npm run lint
 npm run build

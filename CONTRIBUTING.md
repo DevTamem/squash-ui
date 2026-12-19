@@ -16,6 +16,7 @@ npm run dev
 Before opening a pull request, verify everything passes locally:
 
 ```bash
+npx next typegen
 npx tsc --noEmit
 npm run lint
 npm run build
