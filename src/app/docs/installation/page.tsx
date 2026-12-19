@@ -36,15 +36,17 @@ export default function InstallationPage() {
           <div className="space-y-6">
             <section className="space-y-3">
               <h2 className="text-lg font-semibold tracking-tight text-zinc-100">
-                1. Add shared spring presets
+                1. Add any component
               </h2>
               <p className="text-sm leading-7 text-zinc-400">
-                Install the shared{" "}
-                <code className="font-mono text-xs text-zinc-200">springs</code>{" "}
-                preset file first (or let component installs reference it):
+                Install directly with the GitHub shorthand—shared{" "}
+                <code className="font-mono text-xs text-zinc-200">
+                  lib/springs.ts
+                </code>{" "}
+                presets and npm dependencies are added automatically:
               </p>
               <CodeBlock
-                code={`npx shadcn@latest add ${SITE_URL}/r/springs.json`}
+                code="npx shadcn@latest add DevTamem/squash-ui/squash-button"
                 lang="bash"
                 filename="Terminal"
               />
@@ -52,20 +54,25 @@ export default function InstallationPage() {
 
             <section className="space-y-3">
               <h2 className="text-lg font-semibold tracking-tight text-zinc-100">
-                2. Add any component
+                2. Or install spring presets standalone
               </h2>
               <p className="text-sm leading-7 text-zinc-400">
-                Point{" "}
-                <code className="font-mono text-xs text-zinc-200">
-                  shadcn@latest add
-                </code>{" "}
-                at any component registry manifest:
+                If you only want the shared{" "}
+                <code className="font-mono text-xs text-zinc-200">springs</code>{" "}
+                presets first:
               </p>
               <CodeBlock
-                code={`npx shadcn@latest add ${SITE_URL}/r/squash-button.json`}
+                code="npx shadcn@latest add DevTamem/squash-ui/springs"
                 lang="bash"
                 filename="Terminal"
               />
+              <p className="text-xs leading-relaxed text-zinc-500">
+                Direct JSON URLs (
+                <code className="font-mono text-zinc-300">
+                  {SITE_URL}/r/&lt;name&gt;.json
+                </code>
+                ) also remain available as a fallback.
+              </p>
             </section>
           </div>
         }
