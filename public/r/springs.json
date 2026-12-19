@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "springs",
+  "type": "registry:lib",
+  "title": "Springs",
+  "description": "Shared spring physics presets (snappy, playful, bouncy) for Squash UI.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/springs.ts",
+      "type": "registry:lib",
+      "target": "lib/springs.ts",
+      "content": "import type { Transition } from \"motion/react\";\n\nexport type SpringFeel = \"snappy\" | \"playful\" | \"bouncy\";\n\nexport const SPRINGS: Record<SpringFeel, Transition> = {\n  snappy: { type: \"spring\", stiffness: 600, damping: 32, mass: 0.7 },\n  playful: { type: \"spring\", stiffness: 450, damping: 18, mass: 0.8 },\n  bouncy: { type: \"spring\", stiffness: 380, damping: 11, mass: 0.9 },\n};\n"
+    }
+  ]
+}

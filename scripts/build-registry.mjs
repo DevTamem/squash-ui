@@ -1,0 +1,287 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const REGISTRY_DIR = path.join(ROOT, "src", "registry");
+const LIB_SPRINGS_PATH = path.join(REGISTRY_DIR, "lib", "springs.ts");
+const COMPONENTS_DIR = path.join(REGISTRY_DIR, "components");
+const OUTPUT_DIR = path.join(ROOT, "public", "r");
+
+const FORBIDDEN_IMPORT_PATTERNS = [
+  /from\s+["']@\/components\//,
+  /from\s+["']@\/app\//,
+  /from\s+["']@\/content\//,
+  /import\(["']@\/components\//,
+  /import\(["']@\/app\//,
+  /import\(["']@\/content\//,
+];
+
+const COMPONENT_METADATA = {
+  "squash-button": {
+    title: "SquashButton",
+    description:
+      "A tactile button primitive with bottom-anchored, volume-preserving squash-and-stretch spring physics.",
+  },
+  "hop-tabs": {
+    title: "HopTabs",
+    description:
+      "A segmented tab bar whose active pill hops in a subtle parabolic arc with takeoff and landing squash-and-stretch.",
+  },
+  "anticipation-toggle": {
+    title: "AnticipationToggle",
+    description:
+      "A switch whose thumb pulls back in anticipation before snapping across with a mid-flight stretch and spring settle.",
+  },
+  "drop-badge": {
+    title: "DropBadge",
+    description:
+      "A badge or status dot that drops in under gravity, squashes flat on impact, and wobbles to rest.",
+  },
+  "hold-button": {
+    title: "HoldButton",
+    description:
+      "A hold-to-confirm button with a monochrome progress fill, anticipation squash during press, and a crisp spring pop on completion.",
+  },
+  "bouncy-text": {
+    title: "BouncyText",
+    description:
+      "Per-character kinetic typography with gravity drop or pop entrances and interactive letter squash-and-hop physics.",
+  },
+  "tilt-card": {
+    title: "TiltCard",
+    description:
+      "A 3D cursor-tracking card container driven by motion values and springs with a subtle physical press thud.",
+  },
+  "pop-copy-button": {
+    title: "PopCopyButton",
+    description:
+      "A clipboard copy button that morphs Copy into Check with a rotational spring overshoot and subtle press squash.",
+  },
+};
+
+function readNormalized(filePath) {
+  return fs.readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
+}
+
+function collectRegistryFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectRegistryFiles(fullPath));
+    } else if (entry.isFile() && /\.(ts|tsx)$/.test(entry.name)) {
+      results.push(fullPath);
+    }
+  }
+  return results.sort();
+}
+
+function validateRegistryIsolation() {
+  const files = collectRegistryFiles(REGISTRY_DIR);
+  const violations = [];
+
+  for (const filePath of files) {
+    const content = readNormalized(filePath);
+    const relative = path.relative(ROOT, filePath).replace(/\\/g, "/");
+    for (const pattern of FORBIDDEN_IMPORT_PATTERNS) {
+      if (pattern.test(content)) {
+        violations.push(`${relative} matches forbidden import ${pattern}`);
+      }
+    }
+  }
+
+  if (violations.length > 0) {
+    console.error("Registry isolation check failed:");
+    for (const violation of violations) {
+      console.error(`  - ${violation}`);
+    }
+    process.exit(1);
+  }
+}
+
+function inferDependencies(content) {
+  const deps = new Set();
+  if (/from\s+["']motion\/react["']/.test(content)) {
+    deps.add("motion");
+  }
+  if (/from\s+["']@\/lib\/utils["']/.test(content)) {
+    deps.add("clsx");
+    deps.add("tailwind-merge");
+  }
+  if (/from\s+["']lucide-react["']/.test(content)) {
+    deps.add("lucide-react");
+  }
+  return Array.from(deps);
+}
+
+function inferRegistryDependencies(content) {
+  const regDeps = [];
+  if (/from\s+["']@\/registry\/lib\/springs["']/.test(content)) {
+    regDeps.push("springs");
+  }
+  return regDeps;
+}
+
+function buildRegistryArtifacts() {
+  validateRegistryIsolation();
+
+  const generated = new Map();
+  const indexItems = [];
+
+  const springsContent = readNormalized(LIB_SPRINGS_PATH).trimEnd() + "\n";
+  const springsItem = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "springs",
+    type: "registry:lib",
+    title: "Springs",
+    description:
+      "Shared spring physics presets (snappy, playful, bouncy) for Squash UI.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "src/registry/lib/springs.ts",
+        type: "registry:lib",
+        target: "lib/springs.ts",
+        content: springsContent,
+      },
+    ],
+  };
+
+  generated.set("springs.json", `${JSON.stringify(springsItem, null, 2)}\n`);
+  indexItems.push({
+    name: springsItem.name,
+    type: springsItem.type,
+    title: springsItem.title,
+    description: springsItem.description,
+  });
+
+  const componentFiles = fs
+    .readdirSync(COMPONENTS_DIR)
+    .filter((file) => file.endsWith(".tsx"))
+    .sort();
+
+  for (const fileName of componentFiles) {
+    const slug = fileName.replace(/\.tsx$/, "");
+    const meta = COMPONENT_METADATA[slug];
+
+    if (!meta) {
+      console.error(
+        `Missing metadata in scripts/build-registry.mjs for component "${slug}".`
+      );
+      process.exit(1);
+    }
+
+    const fullPath = path.join(COMPONENTS_DIR, fileName);
+    const content = readNormalized(fullPath).trimEnd() + "\n";
+    const dependencies = inferDependencies(content);
+    const registryDependencies = inferRegistryDependencies(content);
+
+    const item = {
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: slug,
+      type: "registry:ui",
+      title: meta.title,
+      description: meta.description,
+      dependencies,
+      ...(registryDependencies.length > 0 ? { registryDependencies } : {}),
+      files: [
+        {
+          path: `src/registry/components/${fileName}`,
+          type: "registry:ui",
+          target: `components/ui/${fileName}`,
+          content,
+        },
+      ],
+    };
+
+    generated.set(`${slug}.json`, `${JSON.stringify(item, null, 2)}\n`);
+    indexItems.push({
+      name: item.name,
+      type: item.type,
+      title: item.title,
+      description: item.description,
+    });
+  }
+
+  const registryIndex = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "squash-ui",
+    homepage: "https://squash-ui.vercel.app",
+    items: indexItems,
+  };
+
+  generated.set(
+    "registry.json",
+    `${JSON.stringify(registryIndex, null, 2)}\n`
+  );
+
+  return generated;
+}
+
+function main() {
+  const isCheck = process.argv.includes("--check");
+  const generated = buildRegistryArtifacts();
+
+  if (isCheck) {
+    if (!fs.existsSync(OUTPUT_DIR)) {
+      console.error(
+        'Registry output directory "public/r" does not exist. Run "npm run build:registry".'
+      );
+      process.exit(1);
+    }
+
+    const errors = [];
+    const existingFiles = new Set(
+      fs.readdirSync(OUTPUT_DIR).filter((file) => file.endsWith(".json"))
+    );
+
+    for (const [fileName, expectedContent] of generated.entries()) {
+      const targetPath = path.join(OUTPUT_DIR, fileName);
+      if (!fs.existsSync(targetPath)) {
+        errors.push(`Missing registry file: public/r/${fileName}`);
+        continue;
+      }
+
+      const actualContent = readNormalized(targetPath);
+      if (actualContent !== expectedContent) {
+        errors.push(`Stale registry file: public/r/${fileName}`);
+      }
+      existingFiles.delete(fileName);
+    }
+
+    for (const staleFile of existingFiles) {
+      errors.push(`Unexpected stale registry file: public/r/${staleFile}`);
+    }
+
+    if (errors.length > 0) {
+      console.error("Registry check failed:");
+      for (const err of errors) {
+        console.error(`  - ${err}`);
+      }
+      console.error('Run "npm run build:registry" and commit the updated files.');
+      process.exit(1);
+    }
+
+    console.log(
+      `Registry check passed (${generated.size} files verified in public/r/).`
+    );
+    return;
+  }
+
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+  // Remove any stale JSON files no longer in the registry
+  for (const existing of fs.readdirSync(OUTPUT_DIR)) {
+    if (existing.endsWith(".json") && !generated.has(existing)) {
+      fs.unlinkSync(path.join(OUTPUT_DIR, existing));
+    }
+  }
+
+  for (const [fileName, content] of generated.entries()) {
+    fs.writeFileSync(path.join(OUTPUT_DIR, fileName), content, "utf8");
+  }
+
+  console.log(`Built ${generated.size} registry files into public/r/.`);
+}
+
+main();

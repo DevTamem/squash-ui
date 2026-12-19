@@ -22,9 +22,11 @@ import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo
 import { CodeBlock } from "@/components/docs/code-block";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsPager } from "@/components/docs/docs-pager";
+import { InstallTabs } from "@/components/docs/install-tabs";
 import { PropsTable } from "@/components/docs/props-table";
 import { COMPONENTS, getComponentBySlug } from "@/content/components";
 import { readSourceFile } from "@/lib/registry";
+import { SITE_URL } from "@/lib/site";
 
 interface DemoEntry {
   main: React.ComponentType;
@@ -231,48 +233,71 @@ async function ComponentDocContent({
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight text-zinc-100">
-          Manual Installation
+          Installation
         </h2>
 
-        <div className="space-y-3">
-          <p className="text-sm leading-7 text-zinc-400">
-            1. Install the required dependencies:
-          </p>
-          <CodeBlock
-            code={`npm install ${component.dependencies.join(" ")}`}
-            lang="bash"
-            filename="Terminal"
-          />
-        </div>
+        <InstallTabs
+          cliNode={
+            <div className="space-y-3">
+              <CodeBlock
+                code={`npx shadcn@latest add ${SITE_URL}/r/${component.slug}.json`}
+                lang="bash"
+                filename="Terminal"
+              />
+              <p className="text-xs leading-relaxed text-zinc-500">
+                Requires{" "}
+                <code className="font-mono text-zinc-300">springs.ts</code> (
+                <code className="font-mono text-zinc-300">
+                  npx shadcn@latest add {SITE_URL}/r/springs.json
+                </code>
+                ).
+              </p>
+            </div>
+          }
+          manualNode={
+            <div className="space-y-4">
+              <div className="space-y-3">
+                <p className="text-sm leading-7 text-zinc-400">
+                  1. Install the required dependencies:
+                </p>
+                <CodeBlock
+                  code={`npm install ${component.dependencies.join(" ")}`}
+                  lang="bash"
+                  filename="Terminal"
+                />
+              </div>
 
-        <p className="text-sm leading-7 text-zinc-400">
-          2. Make sure you have{" "}
-          <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-            src/lib/utils.ts
-          </code>{" "}
-          and{" "}
-          <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-            src/registry/lib/springs.ts
-          </code>{" "}
-          from the{" "}
-          <Link
-            href="/docs/installation"
-            className="font-medium text-zinc-100 underline decoration-zinc-700 underline-offset-4 transition-colors hover:decoration-zinc-400"
-          >
-            Installation guide
-          </Link>
-          .
-        </p>
+              <p className="text-sm leading-7 text-zinc-400">
+                2. Make sure you have{" "}
+                <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+                  src/lib/utils.ts
+                </code>{" "}
+                and{" "}
+                <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+                  src/registry/lib/springs.ts
+                </code>{" "}
+                from the{" "}
+                <Link
+                  href="/docs/installation"
+                  className="font-medium text-zinc-100 underline decoration-zinc-700 underline-offset-4 transition-colors hover:decoration-zinc-400"
+                >
+                  Installation guide
+                </Link>
+                .
+              </p>
 
-        <p className="text-sm leading-7 text-zinc-400">
-          3. Copy the component source from the{" "}
-          <strong className="font-medium text-zinc-200">Code</strong> tab above
-          into{" "}
-          <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-            {component.filePath}
-          </code>
-          .
-        </p>
+              <p className="text-sm leading-7 text-zinc-400">
+                3. Copy the component source from the{" "}
+                <strong className="font-medium text-zinc-200">Code</strong> tab
+                above into{" "}
+                <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+                  {component.filePath}
+                </code>
+                .
+              </p>
+            </div>
+          }
+        />
       </section>
 
       {ExampleDemo && demoEntry?.example && exampleSource ? (

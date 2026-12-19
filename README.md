@@ -2,7 +2,27 @@
 
 Copy-paste React components with playful, physics-based animations built with Tailwind CSS and Motion.
 
-> **Status:** Early development (`v0.1` in progress). APIs, component props, and registry tooling are actively evolving.
+**Live site:** [https://squash-ui.vercel.app](https://squash-ui.vercel.app)
+
+## Quick Install (shadcn CLI)
+
+Install the shared spring presets and any component directly into your project:
+
+```bash
+npx shadcn@latest add https://squash-ui.vercel.app/r/springs.json
+npx shadcn@latest add https://squash-ui.vercel.app/r/squash-button.json
+```
+
+## Components (v1)
+
+- **SquashButton** — Bottom-anchored button with volume-preserving squash-and-stretch spring physics.
+- **HopTabs** — Segmented tab bar whose active pill arcs in a parabola with takeoff and landing squash.
+- **AnticipationToggle** — Switch with opposite-direction pullback anticipation, mid-flight stretch, and spring settle.
+- **DropBadge** — Gravity drop-in badge and compact status dot with baseline impact squash and wobble.
+- **HoldButton** — Hold-to-confirm button with monochrome progress fill, anticipation squash, and completion pop.
+- **BouncyText** — Per-character kinetic typography with drop/pop entrances and interactive letter hop.
+- **TiltCard** — Spring-smoothed 3D cursor-tracking card with subtle physical press thud.
+- **PopCopyButton** — Clipboard button morphing Copy to Check with rotational spring overshoot.
 
 ## Tech Stack
 
@@ -12,7 +32,7 @@ Copy-paste React components with playful, physics-based animations built with Ta
 - **Animation:** Motion (`motion/react`)
 - **Icons:** Lucide React
 
-## Local Setup
+## Local Development
 
 Requires Node.js 22+ and npm.
 
@@ -23,11 +43,13 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` to view the local playground.
+Open `http://localhost:3000` to view the landing page, live playground, and docs.
 
-### Verification Commands
+### Registry & Verification Commands
 
 ```bash
+npm run build:registry
+npm run check:registry
 npx next typegen
 npx tsc --noEmit
 npm run lint
@@ -38,4 +60,5 @@ npm run build
 
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md)
+- [Security Policy](./SECURITY.md)
 - [License (MIT)](./LICENSE)

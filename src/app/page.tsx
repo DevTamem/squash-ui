@@ -1,44 +1,148 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { SquashButton } from "@/registry/components/squash-button";
+import { Footer } from "@/components/docs/footer";
+import { Header } from "@/components/docs/header";
+import { HeroActions } from "@/components/landing/hero-actions";
+import { LandingPlayground } from "@/components/landing/playground";
+import { GITHUB_URL, SITE_NAME } from "@/lib/site";
+import { BouncyText } from "@/registry/components/bouncy-text";
+
+const PHILOSOPHY_ITEMS = [
+  {
+    number: "01",
+    title: "Squash & Stretch",
+    description:
+      "Volume-preserving scale transforms anchored at origin-bottom give clicks real weight—replacing lifeless linear opacity fades.",
+  },
+  {
+    number: "02",
+    title: "Anticipation",
+    description:
+      "A brief opposite pullback before motion telegraphs direction and intent, so state transitions feel physical rather than teleported.",
+  },
+  {
+    number: "03",
+    title: "Overshoot & Settle",
+    description:
+      "Tuned spring physics (snappy, playful, bouncy) react exclusively to user intent and stay completely calm at rest—zero idle wobble.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-zinc-950 px-6 py-24 text-zinc-100">
-      <div className="flex flex-col items-center gap-10 text-center">
-        <header className="flex flex-col items-center gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
-            Squash UI
-          </h1>
-          <p className="text-sm text-zinc-400">
-            Volume-preserving squash-and-stretch primitives for React.
-          </p>
-        </header>
+    <div className="flex min-h-full flex-1 flex-col bg-zinc-950 text-zinc-100">
+      <Header />
 
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <SquashButton feel="snappy">Snappy</SquashButton>
-            <SquashButton feel="playful">Playful</SquashButton>
-            <SquashButton feel="bouncy">Bouncy</SquashButton>
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="relative overflow-hidden border-b border-zinc-800/80">
+          <div
+            aria-hidden="true"
+            className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+          />
+          <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
+            <span className="mb-6 inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-400">
+              React · Motion · Tailwind CSS
+            </span>
+
+            <BouncyText
+              as="h1"
+              text={SITE_NAME}
+              entrance="drop"
+              interactive
+              feel="playful"
+              className="justify-center text-5xl font-semibold tracking-tight text-zinc-100 sm:text-7xl"
+            />
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Copy-paste React components with playful, physics-based motion—built
+              to rescue interfaces from looking flat and generically vibe-coded.
+            </p>
+
+            <div className="mt-10">
+              <HeroActions />
+            </div>
           </div>
+        </section>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <SquashButton variant="secondary" feel="playful">
-              Secondary
-            </SquashButton>
-            <SquashButton variant="ghost" feel="bouncy">
-              Ghost
-            </SquashButton>
-          </div>
-        </div>
+        {/* Live Mini-Playground */}
+        <LandingPlayground />
 
-        <Link
-          href="/docs"
-          className="inline-flex h-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-700 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+        {/* Philosophy */}
+        <section
+          aria-labelledby="philosophy-heading"
+          className="border-t border-zinc-800/80"
         >
-          Read Documentation
-        </Link>
-      </div>
-    </main>
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <div className="mb-12 max-w-2xl space-y-2">
+              <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                Why {SITE_NAME}
+              </p>
+              <h2
+                id="philosophy-heading"
+                className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
+              >
+                Real animation principles, not generic ease-in-out
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {PHILOSOPHY_ITEMS.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
+                >
+                  <span className="font-mono text-xs text-zinc-500">
+                    {item.number}
+                  </span>
+                  <h3 className="text-base font-semibold tracking-tight text-zinc-100">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA Strip */}
+        <section className="border-t border-zinc-800/80">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6">
+            <div className="space-y-1">
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">
+                Copy directly or install via shadcn CLI
+              </h2>
+              <p className="text-sm text-zinc-400">
+                Zero lock-in. Monochrome zinc components you own in your own
+                codebase.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/docs/installation"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-100 px-4 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+              >
+                <span>Installation Guide</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-700 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+              >
+                Star on GitHub
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
