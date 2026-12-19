@@ -97,7 +97,41 @@ export async function generateMetadata({
   };
 }
 
-export default async function ComponentDocPage({
+export default function ComponentDocPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <React.Suspense fallback={<ComponentDocSkeleton />}>
+      <ComponentDocContent params={params} />
+    </React.Suspense>
+  );
+}
+
+function ComponentDocSkeleton() {
+  return (
+    <article className="space-y-12" aria-busy="true" aria-label="Loading component documentation">
+      <header className="space-y-3 border-b border-zinc-800 pb-8">
+        <div className="h-3.5 w-32 rounded bg-zinc-900" />
+        <div className="h-9 w-56 rounded-md bg-zinc-900" />
+        <div className="h-5 w-full max-w-lg rounded bg-zinc-900" />
+      </header>
+
+      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="h-12 border-b border-zinc-800 bg-zinc-900/40" />
+        <div className="bg-grid min-h-[260px] w-full bg-zinc-950" />
+      </div>
+
+      <div className="space-y-3">
+        <div className="h-7 w-44 rounded bg-zinc-900" />
+        <div className="h-24 w-full rounded-xl border border-zinc-800 bg-zinc-900/40" />
+      </div>
+    </article>
+  );
+}
+
+async function ComponentDocContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
