@@ -57,6 +57,11 @@ const COMPONENT_METADATA = {
     description:
       "A clipboard copy button that morphs Copy into Check with a rotational spring overshoot and subtle press squash.",
   },
+  "wash-text": {
+    title: "WashText",
+    description:
+      "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text.",
+  },
 };
 
 function readNormalized(filePath) {

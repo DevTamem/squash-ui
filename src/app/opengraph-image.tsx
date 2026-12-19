@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
             color: "#71717a",
           }}
         >
-          <span>8 copy-paste physics primitives</span>
+          <span>9 copy-paste physics primitives</span>
           <span>Snappy · Playful · Bouncy</span>
         </div>
       </div>

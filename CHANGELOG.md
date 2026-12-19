@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `BouncyText` component in `src/registry/components/bouncy-text.tsx` with per-character drop/pop entrances and interactive letter squash-and-hop physics.
 - `TiltCard` component in `src/registry/components/tilt-card.tsx` with spring-smoothed 3D pointer tilt and subtle press thud.
 - `PopCopyButton` component in `src/registry/components/pop-copy-button.tsx` with rotational spring Copy-to-Check icon morph and clipboard state handling.
+- `WashText` component in `src/registry/components/wash-text.tsx` with diagonal gradient wave clipped to text, `mount` / `inView` triggers, automatic solid-text settle, and landing page heading/subtitle integration.
 - Interactive landing page in `src/app/page.tsx` with `BouncyText` hero wordmark, live bento playground with global `HopTabs` feel control, philosophy section, and monochrome footer.
 - `Cmd+K` / `Ctrl+K` command palette (`src/components/docs/command-menu.tsx`) searching all guides and components with full keyboard navigation.
 - Zero-dependency shadcn-compatible registry builder (`scripts/build-registry.mjs`), generated `public/r/*.json` manifests, CI `check:registry` validation, and CLI / Manual install tabs across docs.

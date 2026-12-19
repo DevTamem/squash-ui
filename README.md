@@ -13,7 +13,7 @@ npx shadcn@latest add https://squash-ui.vercel.app/r/springs.json
 npx shadcn@latest add https://squash-ui.vercel.app/r/squash-button.json
 ```
 
-## Components (v1)
+## Components (9 Primitives)
 
 - **SquashButton** — Bottom-anchored button with volume-preserving squash-and-stretch spring physics.
 - **HopTabs** — Segmented tab bar whose active pill arcs in a parabola with takeoff and landing squash.
@@ -23,6 +23,7 @@ npx shadcn@latest add https://squash-ui.vercel.app/r/squash-button.json
 - **BouncyText** — Per-character kinetic typography with drop/pop entrances and interactive letter hop.
 - **TiltCard** — Spring-smoothed 3D cursor-tracking card with subtle physical press thud.
 - **PopCopyButton** — Clipboard button morphing Copy to Check with rotational spring overshoot.
+- **WashText** — Diagonal color-wave text animation clipped to typography that glides across once and settles into solid text.
 
 ## Tech Stack
 

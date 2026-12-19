@@ -12,6 +12,7 @@ import { HopTabs, type HopTabItem } from "@/registry/components/hop-tabs";
 import { PopCopyButton } from "@/registry/components/pop-copy-button";
 import { SquashButton } from "@/registry/components/squash-button";
 import { TiltCard } from "@/registry/components/tilt-card";
+import { WashText } from "@/registry/components/wash-text";
 import type { SpringFeel } from "@/registry/lib/springs";
 
 const FEEL_TABS: HopTabItem[] = [
@@ -60,12 +61,14 @@ export function LandingPlayground() {
           <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
             Interactive Playground
           </p>
-          <h2
+          <WashText
+            as="h2"
             id="playground-heading"
+            trigger="inView"
             className="text-2xl font-semibold tracking-tight text-zinc-100"
           >
             Feel the springs right here
-          </h2>
+          </WashText>
         </div>
 
         <div className="flex items-center gap-3">
@@ -153,7 +156,7 @@ export function LandingPlayground() {
               New v1
             </DropBadge>
             <DropBadge feel={feel} variant="secondary" delay={0.08}>
-              8 primitives
+              9 primitives
             </DropBadge>
             <div className="relative inline-flex">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">

@@ -556,6 +556,91 @@ export const COMPONENTS: ComponentDoc[] = [
       "5. Preserve dynamic `aria-label`, timer cleanup, and `useReducedMotion()` opacity-only swap.",
     ].join("\n"),
   },
+  {
+    slug: "wash-text",
+    title: "WashText",
+    description:
+      "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text.",
+    category: "Typography",
+    filePath: "src/registry/components/wash-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "as",
+        type: '"h1" | "h2" | "h3" | "p" | "span"',
+        defaultValue: '"span"',
+        description: "Semantic HTML element rendered as the wrapper.",
+      },
+      {
+        name: "colors",
+        type: "string[]",
+        defaultValue: '["#a1a1aa", "#52525b", "#d4d4d8"]',
+        description:
+          "Array of 2–4 CSS color stops forming the diagonal wave band.",
+      },
+      {
+        name: "baseColor",
+        type: "string",
+        defaultValue: "zinc-950 / white",
+        description:
+          "Optional CSS color the text starts and settles on. Automatically adapts via --wash-base to zinc-950 (light) and white (dark) when omitted.",
+      },
+      {
+        name: "angle",
+        type: "number",
+        defaultValue: "125",
+        description: "Diagonal linear-gradient sweep angle in degrees.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        defaultValue: "1.65",
+        description: "Duration in seconds for the color wave to glide across.",
+      },
+      {
+        name: "delay",
+        type: "number",
+        defaultValue: "0.05",
+        description: "Delay in seconds before the sweep starts.",
+      },
+      {
+        name: "trigger",
+        type: '"mount" | "inView"',
+        defaultValue: '"mount"',
+        description:
+          "Runs immediately on mount or once when scrolled into view via useInView.",
+      },
+      {
+        name: "onComplete",
+        type: "() => void",
+        defaultValue: "undefined",
+        description:
+          "Callback invoked once after the wave settles into native solid text.",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: "required",
+        description: "Single-line or multi-line text content to animate.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography and spacing classes merged onto the wrapper with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate WashText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/wash-text.tsx` unchanged (no `springs.ts` dependency required).",
+      "3. Wrap headlines or key copy with `<WashText as=\"h2\" trigger=\"inView\">...</WashText>` for below-the-fold scroll reveals, or keep the default `trigger=\"mount\"` for above-the-fold text.",
+      "4. Keep the monochrome zinc sheen by default, or pass a 2–4 stop `colors` array (and optional `baseColor`) for custom brand palettes—never loop the wave.",
+      "5. Preserve automatic settle to native solid text on completion, `pb-1` descender clearance, and `useReducedMotion()` immediate static fallback.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentBySlug(slug: string): ComponentDoc | undefined {

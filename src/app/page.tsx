@@ -7,6 +7,7 @@ import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
 import { GITHUB_URL, SITE_NAME } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
+import { WashText } from "@/registry/components/wash-text";
 
 const PHILOSOPHY_ITEMS = [
   {
@@ -51,14 +52,21 @@ export default function Home() {
               text={SITE_NAME}
               entrance="drop"
               interactive
+              delay={0}
               feel="playful"
               className="justify-center text-5xl font-semibold tracking-tight text-zinc-100 sm:text-7xl"
             />
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            <WashText
+              as="p"
+              delay={0.2}
+              baseColor="#a1a1aa"
+              colors={["#fafafa", "#d4d4d8", "#71717a"]}
+              className="mt-6 max-w-xl text-base leading-relaxed sm:text-lg"
+            >
               Copy-paste React components with playful, physics-based motion—built
               to rescue interfaces from looking flat and generically vibe-coded.
-            </p>
+            </WashText>
 
             <div className="mt-10">
               <HeroActions />
@@ -79,12 +87,14 @@ export default function Home() {
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
                 Why {SITE_NAME}
               </p>
-              <h2
+              <WashText
+                as="h2"
                 id="philosophy-heading"
+                trigger="inView"
                 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
               >
                 Real animation principles, not generic ease-in-out
-              </h2>
+              </WashText>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

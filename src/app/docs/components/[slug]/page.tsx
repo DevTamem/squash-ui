@@ -19,6 +19,8 @@ import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
 import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
+import { WashTextDemo } from "@/components/demos/wash-text-demo";
+import { WashTextVariantsDemo } from "@/components/demos/wash-text-variants-demo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsPager } from "@/components/docs/docs-pager";
@@ -30,6 +32,7 @@ import { SITE_URL } from "@/lib/site";
 
 interface DemoEntry {
   main: React.ComponentType;
+  showFeelToggle?: boolean;
   example?: {
     component: React.ComponentType;
     filePath: string;
@@ -117,6 +120,17 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "pop-copy-button-variants-demo.tsx",
       description:
         "Primary, secondary, and ghost variants across small, medium, and large sizes.",
+    },
+  },
+  "wash-text": {
+    main: WashTextDemo,
+    showFeelToggle: false,
+    example: {
+      component: WashTextVariantsDemo,
+      filePath: "src/components/demos/wash-text-variants-demo.tsx",
+      filename: "wash-text-variants-demo.tsx",
+      description:
+        "Custom multi-stop color palettes (Warm Sunset, Gold & Slate) and a slower monochrome sweep.",
     },
   },
 };
@@ -218,6 +232,7 @@ async function ComponentDocContent({
 
       <section aria-label="Interactive preview">
         <ComponentPreview
+          showFeelToggle={demoEntry?.showFeelToggle ?? true}
           codeNode={
             <CodeBlock
               code={componentSource}
@@ -244,14 +259,16 @@ async function ComponentDocContent({
                 lang="bash"
                 filename="Terminal"
               />
-              <p className="text-xs leading-relaxed text-zinc-500">
-                Requires{" "}
-                <code className="font-mono text-zinc-300">springs.ts</code> (
-                <code className="font-mono text-zinc-300">
-                  npx shadcn@latest add {SITE_URL}/r/springs.json
-                </code>
-                ).
-              </p>
+              {component.registryDependencies.includes("springs") ? (
+                <p className="text-xs leading-relaxed text-zinc-500">
+                  Requires{" "}
+                  <code className="font-mono text-zinc-300">springs.ts</code> (
+                  <code className="font-mono text-zinc-300">
+                    npx shadcn@latest add {SITE_URL}/r/springs.json
+                  </code>
+                  ).
+                </p>
+              ) : null}
             </div>
           }
           manualNode={
@@ -271,11 +288,16 @@ async function ComponentDocContent({
                 2. Make sure you have{" "}
                 <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
                   src/lib/utils.ts
-                </code>{" "}
-                and{" "}
-                <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                  src/registry/lib/springs.ts
-                </code>{" "}
+                </code>
+                {component.registryDependencies.includes("springs") ? (
+                  <>
+                    {" "}
+                    and{" "}
+                    <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+                      src/registry/lib/springs.ts
+                    </code>
+                  </>
+                ) : null}{" "}
                 from the{" "}
                 <Link
                   href="/docs/installation"
@@ -311,6 +333,7 @@ async function ComponentDocContent({
             </p>
           </div>
           <ComponentPreview
+            showFeelToggle={demoEntry?.showFeelToggle ?? true}
             codeNode={
               <CodeBlock
                 code={exampleSource}

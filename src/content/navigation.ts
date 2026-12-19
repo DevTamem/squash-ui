@@ -32,6 +32,7 @@ export const DOCS_NAVIGATION: NavSection[] = [
       { title: "BouncyText", href: "/docs/components/bouncy-text" },
       { title: "TiltCard", href: "/docs/components/tilt-card" },
       { title: "PopCopyButton", href: "/docs/components/pop-copy-button" },
+      { title: "WashText", href: "/docs/components/wash-text" },
     ],
   },
 ];

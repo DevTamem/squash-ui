@@ -56,6 +56,12 @@
       "type": "registry:ui",
       "title": "TiltCard",
       "description": "A 3D cursor-tracking card container driven by motion values and springs with a subtle physical press thud."
+    },
+    {
+      "name": "wash-text",
+      "type": "registry:ui",
+      "title": "WashText",
+      "description": "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text."
     }
   ]
 }
