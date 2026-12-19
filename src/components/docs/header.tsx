@@ -8,21 +8,56 @@ import { Menu, Search } from "lucide-react";
 import { CommandMenu } from "@/components/docs/command-menu";
 import { MobileNav } from "@/components/docs/mobile-nav";
 import { GITHUB_URL, SITE_NAME } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export interface HeaderProps {
   showSearch?: boolean;
+  fullWidth?: boolean;
 }
 
-export function Header({ showSearch = true }: HeaderProps) {
+const KEYCAP_CLASS =
+  "inline-flex h-5 min-w-5 items-center justify-center rounded-[5px] border border-zinc-700/60 bg-zinc-800/80 px-1.5 font-sans text-[11px] font-medium leading-none text-zinc-400";
+
+const subscribeNoop = () => () => {};
+
+function getIsMacServerSnapshot(): boolean {
+  return false;
+}
+
+function getIsMacSnapshot(): boolean {
+  const nav = navigator as Navigator & {
+    userAgentData?: { platform?: string };
+  };
+  const platform = nav.userAgentData?.platform ?? navigator.platform ?? "";
+  return (
+    /mac|iphone|ipad|ipod/i.test(platform) ||
+    /Mac OS X/i.test(navigator.userAgent)
+  );
+}
+
+export function Header({
+  showSearch = true,
+  fullWidth = false,
+}: HeaderProps) {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = React.useState<string | null>(null);
   const [commandOpen, setCommandOpen] = React.useState(false);
+  const isMac = React.useSyncExternalStore(
+    subscribeNoop,
+    getIsMacSnapshot,
+    getIsMacServerSnapshot
+  );
   const mobileMenuOpen = openForPath === pathname;
 
   return (
     <>
       <header className="sticky top-0 z-40 h-14 w-full border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div
+          className={cn(
+            "mx-auto flex h-full w-full items-center justify-between gap-4 px-4 sm:px-6",
+            fullWidth ? "max-w-none" : "max-w-6xl"
+          )}
+        >
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-3">
               <button
@@ -65,15 +100,19 @@ export function Header({ showSearch = true }: HeaderProps) {
                 type="button"
                 onClick={() => setCommandOpen(true)}
                 aria-label="Search documentation"
-                className="inline-flex h-8 items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 cursor-pointer sm:w-48 sm:justify-between"
+                className="inline-flex h-8 items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 cursor-pointer sm:w-52 sm:justify-between"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Search className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Search...</span>
                 </span>
-                <kbd className="hidden rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline">
-                  ⌘K
-                </kbd>
+                <span
+                  className="hidden sm:inline-flex items-center gap-1"
+                  aria-hidden="true"
+                >
+                  <kbd className={KEYCAP_CLASS}>{isMac ? "⌘" : "Ctrl"}</kbd>
+                  <kbd className={KEYCAP_CLASS}>K</kbd>
+                </span>
               </button>
             ) : null}
 

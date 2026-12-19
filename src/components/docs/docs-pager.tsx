@@ -17,41 +17,39 @@ export function DocsPager({ href }: DocsPagerProps) {
   return (
     <nav
       aria-label="Pagination"
-      className="mt-14 flex items-center justify-between gap-4 border-t border-zinc-800 pt-6"
+      className="mt-12 flex items-center justify-between gap-4 border-t border-zinc-800 pt-6"
     >
       {prev ? (
         <Link
           href={prev.href}
-          className="group flex flex-col gap-1 rounded-lg border border-zinc-800 px-4 py-3 text-left transition-colors hover:border-zinc-700 hover:bg-zinc-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
+          className="group inline-flex flex-col items-start gap-1 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
         >
-          <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Previous
-          </span>
-          <span className="text-sm font-medium text-zinc-200 group-hover:text-zinc-100">
+          <span className="text-xs text-zinc-500">Previous</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors group-hover:text-white">
+            <ChevronLeft
+              className="h-4 w-4 text-zinc-500 transition-[color,transform] group-hover:-translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            />
             {prev.title}
           </span>
         </Link>
-      ) : (
-        <div />
-      )}
+      ) : null}
 
       {next ? (
         <Link
           href={next.href}
-          className="group flex flex-col items-end gap-1 rounded-lg border border-zinc-800 px-4 py-3 text-right transition-colors hover:border-zinc-700 hover:bg-zinc-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
+          className="group ml-auto inline-flex flex-col items-end gap-1 rounded-sm text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
         >
-          <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
-            Next
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-medium text-zinc-200 group-hover:text-zinc-100">
+          <span className="text-xs text-zinc-500">Next</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors group-hover:text-white">
             {next.title}
+            <ChevronRight
+              className="h-4 w-4 text-zinc-500 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            />
           </span>
         </Link>
-      ) : (
-        <div />
-      )}
+      ) : null}
     </nav>
   );
 }

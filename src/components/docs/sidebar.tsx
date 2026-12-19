@@ -10,10 +10,10 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-56 shrink-0 md:block">
+    <aside className="hidden w-64 shrink-0 border-r border-zinc-800 md:block">
       <nav
         aria-label="Documentation"
-        className="sticky top-14 max-h-[calc(100vh-3.5rem)] space-y-6 overflow-y-auto py-8 pr-4"
+        className="sticky top-14 h-[calc(100vh-3.5rem)] space-y-6 overflow-y-auto px-4 py-8"
       >
         {DOCS_NAVIGATION.map((section) => (
           <div key={section.title} className="space-y-2">
