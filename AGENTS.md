@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## squash-ui Architecture Rules
+
+- **Keep `src/registry/` strictly self-contained**: Files under `src/registry/` may only import from `react`, `motion/react`, `@/lib/utils`, `lucide-react` (only when necessary), and `@/registry/*`. Never import from `src/app/` or docs-specific code.
+- **Minimalist monochrome zinc aesthetic**: Use Tailwind's `zinc` palette with `dark:` support and clean `focus-visible` rings. Do not add generic purple/neon gradients or heavy decorative shadows.
+- **Motion carries the personality**: Use shared spring presets (`SPRINGS` and `SpringFeel`) from `@/registry/lib/springs` for tactile physics, and always respect `useReducedMotion()` from `motion/react` (disable spring transforms and fall back to minimal transitions when reduced motion is enabled).
+- **Verification before finishing**: Always run `npx tsc --noEmit` and `npm run lint` before completing changes. Never leave dev servers (`npm run dev`) running in the background.
