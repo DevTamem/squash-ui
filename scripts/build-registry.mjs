@@ -66,6 +66,11 @@ const COMPONENT_METADATA = {
     description:
       "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text.",
   },
+  "squash-swap": {
+    title: "SquashSwap",
+    description:
+      "An inline rotating-word pill that cycles through words with a bottom-anchored vertical squash-and-stretch transition and smooth spring width sizing.",
+  },
 };
 
 function readNormalized(filePath) {

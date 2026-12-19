@@ -52,6 +52,12 @@
       "description": "A tactile button primitive with bottom-anchored, volume-preserving squash-and-stretch spring physics."
     },
     {
+      "name": "squash-swap",
+      "type": "registry:ui",
+      "title": "SquashSwap",
+      "description": "An inline rotating-word pill that cycles through words with a bottom-anchored vertical squash-and-stretch transition and smooth spring width sizing."
+    },
+    {
       "name": "tilt-card",
       "type": "registry:ui",
       "title": "TiltCard",

@@ -17,6 +17,8 @@ import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
+import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
+import { SquashSwapVariantsDemo } from "@/components/demos/squash-swap-variants-demo";
 import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
 import { WashTextDemo } from "@/components/demos/wash-text-demo";
@@ -130,6 +132,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "wash-text-variants-demo.tsx",
       description:
         "Custom multi-stop color palettes (Warm Sunset, Gold & Slate) and a slower monochrome sweep.",
+    },
+  },
+  "squash-swap": {
+    main: SquashSwapDemo,
+    example: {
+      component: SquashSwapVariantsDemo,
+      filePath: "src/components/demos/squash-swap-variants-demo.tsx",
+      filename: "squash-swap-variants-demo.tsx",
+      description:
+        "Custom subtle bordered pill styling with a faster interval and a static single-word pill.",
     },
   },
 };

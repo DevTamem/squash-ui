@@ -683,6 +683,68 @@ export const COMPONENTS: ComponentDoc[] = [
       "5. Preserve automatic settle to native solid text on completion, `pb-1` descender clearance, and `useReducedMotion()` immediate static fallback.",
     ].join("\n"),
   },
+  {
+    slug: "squash-swap",
+    title: "SquashSwap",
+    description:
+      "An inline rotating-word pill that cycles through words with a bottom-anchored vertical squash-and-stretch transition and smooth spring width sizing.",
+    category: "Text",
+    filePath: "src/registry/components/squash-swap.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "words",
+        type: "string[]",
+        defaultValue: "required",
+        description:
+          "Ordered list of words to cycle through. Returns null when empty and renders statically with no timer when given a single word.",
+      },
+      {
+        name: "interval",
+        type: "number",
+        defaultValue: "2500",
+        description:
+          "Duration in milliseconds between word swaps while visible and not paused.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the spring rebound preset and volume-preserving squeeze intensity.",
+      },
+      {
+        name: "pauseOnHover",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Pauses automatic cycling while the pointer hovers over the pill.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the rounded pill container with cn() for customizing padding, radius, or colors.",
+      },
+      {
+        name: "textClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Optional Tailwind classes applied directly to the rendered word span.",
+      },
+    ],
+    agentPrompt: [
+      "Integrate SquashSwap from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/squash-swap.tsx` unchanged.",
+      "3. Place `<SquashSwap words={[\"Components\", \"UI\", \"Motion\", \"Interfaces\"]} feel=\"playful\" />` inline inside a heading or sentence, and customize `interval`, `pauseOnHover`, `className`, or `textClassName`.",
+      "4. Keep the monochrome zinc pill palette with dark: support—do NOT add purple/neon gradients, heavy shadows, or `aria-live=\"polite\"` on the auto-cycling pill.",
+      "5. Preserve the two-layer width/squash separation, hidden ResizeObserver sizer, `origin-bottom` anchor, visibility pause, and `useReducedMotion()` opacity crossfade.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentsByCategory(): ComponentCategoryGroup[] {
