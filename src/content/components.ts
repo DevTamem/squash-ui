@@ -460,6 +460,101 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "wipe-menu",
+    title: "WipeMenu",
+    description:
+      "An editorial two-layer curtain drawer that drops from the top like a waterfall and sweeps full-screen horizontally in the selected item's color to reveal the new view.",
+    category: "Controls",
+    filePath: "src/registry/components/wipe-menu.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "items",
+        type: "WipeMenuItem[]",
+        defaultValue: "required",
+        description:
+          "Ordered editorial navigation items (`{ id?, label, color?, onSelect?, href?, disabled?, description? }`). Each item can define its own hover and wipe color.",
+      },
+      {
+        name: "side",
+        type: '"left" | "right"',
+        defaultValue: '"left"',
+        description:
+          "Controls which edge the curtain drawer drops along and the direction of the full-screen horizontal wipe.",
+      },
+      {
+        name: "accentColor",
+        type: "string",
+        defaultValue: '"#D4AF37"',
+        description:
+          "Initial accent curtain color (warm gold by default) used on open and as fallback when an item omits `color`.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Tunes curtain sweep cadence and selects the spring preset for menu item entrances and hover nudges.",
+      },
+      {
+        name: "drawerWidth",
+        type: "number | string",
+        defaultValue: "420",
+        description:
+          "Drawer width on desktop; numeric values clamp automatically via `min(<width>px, 100%)` so mobile viewports never overflow.",
+      },
+      {
+        name: "wipeHoldMs",
+        type: "number",
+        defaultValue: "100",
+        description:
+          "Brief hold duration in milliseconds at 100% curtain coverage while the view or route swaps before the cinema wipe-out begins.",
+      },
+      {
+        name: "contained",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "When `false` (default), renders full-screen with `fixed inset-0` and locks body scroll. Set `true` inside a `relative overflow-hidden` frame to scope the curtains to a container.",
+      },
+      {
+        name: "open",
+        type: "boolean",
+        defaultValue: "undefined",
+        description: "Controlled open state of the drawer.",
+      },
+      {
+        name: "onOpenChange",
+        type: "(open: boolean) => void",
+        defaultValue: "undefined",
+        description: "Callback invoked when the drawer opens or closes.",
+      },
+      {
+        name: "trigger",
+        type: "React.ReactNode",
+        defaultValue: "undefined",
+        description:
+          "Optional custom trigger element; defaults to a minimal monochrome Menu button when omitted.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the trigger button/wrapper with cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate WipeMenu from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/wipe-menu.tsx` unchanged.",
+      "3. Pass `items` with per-item `color` values (`{ label, color, onSelect, href?, description? }[]`), `side` (`left` | `right`), `accentColor`, and `feel`. Leave `contained={false}` (default) for full-screen `fixed inset-0` app navigation, or set `contained={true}` inside a `relative overflow-hidden` container for framed previews.",
+      "4. Keep the monochrome zinc drawer surface with dark: support—only the accent curtain and active item hover/focus text use editorial colors.",
+      "5. Preserve the 4-phase state machine (`closed` | `open` | `wiping-in` | `wiping-out`), opposite-edge `transformOrigin` flip on wipe-out, body scroll lock when `!contained`, timer cleanup, and `useReducedMotion()` direct fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "tilt-card",
     title: "TiltCard",
     description:
