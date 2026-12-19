@@ -1,0 +1,49 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { DOCS_NAVIGATION } from "@/content/navigation";
+import { cn } from "@/lib/utils";
+
+export function Sidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="hidden w-56 shrink-0 md:block">
+      <nav
+        aria-label="Documentation"
+        className="sticky top-14 max-h-[calc(100vh-3.5rem)] space-y-6 overflow-y-auto py-8 pr-4"
+      >
+        {DOCS_NAVIGATION.map((section) => (
+          <div key={section.title} className="space-y-2">
+            <p className="px-2.5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              {section.title}
+            </p>
+            <ul className="space-y-0.5">
+              {section.items.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "block rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
+                        isActive
+                          ? "bg-zinc-900 font-medium text-zinc-100"
+                          : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100"
+                      )}
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+  );
+}
