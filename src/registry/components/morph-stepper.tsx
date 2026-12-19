@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   AnimatePresence,
   motion,
+  useIsPresent,
   useReducedMotion,
   type Transition,
   type Variants,
@@ -41,11 +42,102 @@ export interface MorphStepperProps {
   hideFooter?: boolean;
 }
 
-const RACK_EASE = [0.22, 1, 0.36, 1] as const;
+const DISSOLVE_ENTER_EASE = [0.4, 0, 0.2, 1] as const;
+const DISSOLVE_EXIT_EASE = [0.4, 0, 1, 1] as const;
+
+const DISSOLVE_TIMING: Record<
+  SpringFeel,
+  { enter: number; exit: number; delay: number; height: number }
+> = {
+  snappy: { enter: 0.34, exit: 0.26, delay: 0.07, height: 0.34 },
+  playful: { enter: 0.38, exit: 0.28, delay: 0.08, height: 0.36 },
+  bouncy: { enter: 0.44, exit: 0.32, delay: 0.09, height: 0.4 },
+};
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 function clampStep(index: number, count: number): number {
   if (count <= 0) return 0;
   return Math.max(0, Math.min(index, count - 1));
+}
+
+interface MorphStepPanelProps {
+  step: MorphStepperStep;
+  direction: number;
+  variants: Variants;
+  prefersReducedMotion: boolean;
+  contentClassName?: string;
+  onMeasure: (height: number) => void;
+}
+
+function MorphStepPanel({
+  step,
+  direction,
+  variants,
+  prefersReducedMotion,
+  contentClassName,
+  onMeasure,
+}: MorphStepPanelProps) {
+  const isPresent = useIsPresent();
+  const innerRef = React.useRef<HTMLDivElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isPresent) return;
+    const node = innerRef.current;
+    if (!node) return;
+
+    const report = () => {
+      const nextHeight = Math.ceil(node.offsetHeight);
+      if (nextHeight > 0) {
+        onMeasure(nextHeight);
+      }
+    };
+
+    const observer = new ResizeObserver(report);
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isPresent, onMeasure]);
+
+  return (
+    <motion.div
+      custom={direction}
+      variants={variants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      style={
+        prefersReducedMotion
+          ? undefined
+          : { willChange: "transform, opacity, filter" }
+      }
+      className={cn(
+        "col-start-1 row-start-1 w-full",
+        !isPresent && "pointer-events-none"
+      )}
+    >
+      <div
+        ref={innerRef}
+        className={cn("space-y-4 p-6", contentClassName)}
+      >
+        <div className="space-y-1">
+          <h3 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
+            {step.title}
+          </h3>
+          {step.description ? (
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              {step.description}
+            </p>
+          ) : null}
+        </div>
+
+        <div>{step.content}</div>
+      </div>
+    </motion.div>
+  );
 }
 
 export function MorphStepper({
@@ -66,7 +158,6 @@ export function MorphStepper({
   hideFooter = false,
 }: MorphStepperProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const measureRef = React.useRef<HTMLDivElement>(null);
   const isValidatingRef = React.useRef(false);
   const isMountedRef = React.useRef(true);
   const hasMeasuredRef = React.useRef(false);
@@ -98,9 +189,9 @@ export function MorphStepper({
 
   const [isValidating, setIsValidating] = React.useState(false);
   const [heightState, setHeightState] = React.useState<{
-    value: number | null;
+    value: number | "auto";
     animate: boolean;
-  }>({ value: null, animate: false });
+  }>({ value: "auto", animate: false });
 
   React.useEffect(() => {
     isMountedRef.current = true;
@@ -109,32 +200,16 @@ export function MorphStepper({
     };
   }, []);
 
-  React.useEffect(() => {
-    if (stepCount === 0) return;
-    const node = measureRef.current;
-    if (!node) return;
+  const handleMeasure = React.useCallback((nextHeight: number) => {
+    const shouldAnimate = hasMeasuredRef.current;
+    hasMeasuredRef.current = true;
 
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      const nextHeight = Math.ceil(
-        entry?.borderBoxSize?.[0]?.blockSize ??
-          node.getBoundingClientRect().height
-      );
-      if (nextHeight <= 0) return;
-
-      const shouldAnimate = hasMeasuredRef.current;
-      hasMeasuredRef.current = true;
-
-      setHeightState((prev) =>
-        prev.value === nextHeight && prev.animate === shouldAnimate
-          ? prev
-          : { value: nextHeight, animate: shouldAnimate }
-      );
-    });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [stepCount]);
+    setHeightState((prev) =>
+      prev.value === nextHeight && prev.animate === shouldAnimate
+        ? prev
+        : { value: nextHeight, animate: shouldAnimate }
+    );
+  }, []);
 
   if (stepCount === 0) {
     return null;
@@ -144,23 +219,25 @@ export function MorphStepper({
   const isFirstStep = activeStep === 0;
   const isLastStep = activeStep === stepCount - 1;
   const spring = SPRINGS[feel];
+  const timing = DISSOLVE_TIMING[feel];
+
   const heightTransition: Transition =
     prefersReducedMotion || !heightState.animate
       ? { duration: 0 }
-      : { ...spring, restDelta: 0.5, restSpeed: 4 };
+      : { duration: timing.height, ease: DISSOLVE_ENTER_EASE };
 
   const stepVariants: Variants = prefersReducedMotion
     ? {
         enter: { opacity: 0 },
-        center: { opacity: 1, transition: { duration: 0.14 } },
-        exit: { opacity: 0, transition: { duration: 0.1 } },
+        center: { opacity: 1, transition: { duration: 0.15 } },
+        exit: { opacity: 0, transition: { duration: 0.15 } },
       }
     : {
         enter: (dir: number) => ({
           opacity: 0,
-          filter: "blur(8px)",
-          scale: dir > 0 ? 1.03 : 0.97,
-          y: dir > 0 ? 6 : -6,
+          filter: "blur(10px)",
+          scale: dir > 0 ? 1.03 : 0.96,
+          y: dir > 0 ? 10 : -10,
         }),
         center: {
           opacity: 1,
@@ -168,18 +245,24 @@ export function MorphStepper({
           scale: 1,
           y: 0,
           transition: {
-            opacity: { duration: 0.22, ease: RACK_EASE },
-            filter: { duration: 0.22, ease: RACK_EASE },
-            scale: { ...spring, restDelta: 0.001 },
-            y: { ...spring, restDelta: 0.2 },
+            duration: timing.enter,
+            delay: timing.delay,
+            ease: DISSOLVE_ENTER_EASE,
+          },
+          transitionEnd: {
+            filter: "none",
+            willChange: "auto",
           },
         },
         exit: (dir: number) => ({
           opacity: 0,
-          filter: "blur(8px)",
-          scale: dir > 0 ? 0.97 : 1.03,
-          y: dir > 0 ? -6 : 6,
-          transition: { duration: 0.18, ease: RACK_EASE },
+          filter: "blur(10px)",
+          scale: dir > 0 ? 0.96 : 1.03,
+          y: dir > 0 ? -8 : 8,
+          transition: {
+            duration: timing.exit,
+            ease: DISSOLVE_EXIT_EASE,
+          },
         }),
       };
 
@@ -427,46 +510,24 @@ export function MorphStepper({
         </div>
       </div>
 
-      {/* Smooth Height Wrapper + Optical Blur-Morph Step Body */}
+      {/* Smooth Height Wrapper + Overlapping Grid Optical Blur-Morph */}
       <motion.div
         initial={false}
-        animate={
-          prefersReducedMotion || heightState.value === null
-            ? undefined
-            : { height: heightState.value }
-        }
+        animate={prefersReducedMotion ? undefined : { height: heightState.value }}
         transition={heightTransition}
         className="overflow-hidden"
       >
-        <div ref={measureRef} className={cn("p-6", contentClassName)}>
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
+        <div className="grid grid-cols-1">
+          <AnimatePresence initial={false} custom={direction}>
+            <MorphStepPanel
               key={currentStep.id ?? activeStep}
-              custom={direction}
+              step={currentStep}
+              direction={direction}
               variants={stepVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { willChange: "transform, opacity, filter" }
-              }
-              className="space-y-4"
-            >
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
-                  {currentStep.title}
-                </h3>
-                {currentStep.description ? (
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                    {currentStep.description}
-                  </p>
-                ) : null}
-              </div>
-
-              <div>{currentStep.content}</div>
-            </motion.div>
+              prefersReducedMotion={prefersReducedMotion}
+              contentClassName={contentClassName}
+              onMeasure={handleMeasure}
+            />
           </AnimatePresence>
         </div>
       </motion.div>
