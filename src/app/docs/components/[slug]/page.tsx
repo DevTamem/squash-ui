@@ -28,8 +28,7 @@ import { InstallTabs } from "@/components/docs/install-tabs";
 import { PropsTable } from "@/components/docs/props-table";
 import { COMPONENTS, getComponentBySlug } from "@/content/components";
 import { readSourceFile } from "@/lib/registry";
-import { SITE_URL, SITE_WASH_COLORS } from "@/lib/site";
-import { WashText } from "@/registry/components/wash-text";
+import { SITE_URL } from "@/lib/site";
 
 interface DemoEntry {
   main: React.ComponentType;
@@ -223,16 +222,9 @@ async function ComponentDocContent({
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           Components / {component.category}
         </p>
-        <WashText
-          key={component.slug}
-          as="h1"
-          trigger="mount"
-          colors={SITE_WASH_COLORS}
-          duration={1.1}
-          className="text-3xl font-semibold tracking-tight text-zinc-100"
-        >
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
           {component.title}
-        </WashText>
+        </h1>
         <p className="text-base leading-relaxed text-zinc-400">
           {component.description}
         </p>

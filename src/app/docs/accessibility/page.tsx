@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 
 import { CodeBlock } from "@/components/docs/code-block";
 import { DocsPager } from "@/components/docs/docs-pager";
-import { SITE_WASH_COLORS } from "@/lib/site";
-import { WashText } from "@/registry/components/wash-text";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -27,15 +25,9 @@ export default function AccessibilityPage() {
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           Getting Started
         </p>
-        <WashText
-          as="h1"
-          trigger="mount"
-          colors={SITE_WASH_COLORS}
-          duration={1.1}
-          className="text-3xl font-semibold tracking-tight text-zinc-100"
-        >
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
           Accessibility
-        </WashText>
+        </h1>
         <p className="text-base leading-relaxed text-zinc-400">
           Playful motion should never come at the expense of comfort, keyboard
           navigation, or assistive technology support.

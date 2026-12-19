@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { DocsPager } from "@/components/docs/docs-pager";
-import { SITE_WASH_COLORS } from "@/lib/site";
-import { WashText } from "@/registry/components/wash-text";
 
 export const metadata: Metadata = {
   title: "Introduction",
@@ -18,15 +16,9 @@ export default function IntroductionPage() {
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           Getting Started
         </p>
-        <WashText
-          as="h1"
-          trigger="mount"
-          colors={SITE_WASH_COLORS}
-          duration={1.1}
-          className="text-3xl font-semibold tracking-tight text-zinc-100"
-        >
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
           Introduction
-        </WashText>
+        </h1>
         <p className="text-base leading-relaxed text-zinc-400">
           <strong className="font-medium text-zinc-200">Squash UI</strong> is a
           collection of copy-paste React components with playful, physics-based

@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bell, RotateCcw } from "lucide-react";
 
+import { FadeIn } from "@/components/landing/fade-in";
 import { SITE_URL, SITE_WASH_COLORS } from "@/lib/site";
 import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
 import { DropBadge } from "@/registry/components/drop-badge";
@@ -56,36 +57,39 @@ export function LandingPlayground() {
       aria-labelledby="playground-heading"
       className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-1.5">
-          <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
-            Interactive Playground
-          </p>
-          <WashText
-            as="h2"
-            id="playground-heading"
-            trigger="inView"
-            colors={SITE_WASH_COLORS}
-            className="text-2xl font-semibold tracking-tight text-zinc-100"
-          >
-            Feel the springs right here
-          </WashText>
-        </div>
+      <FadeIn delay={0}>
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-1.5">
+            <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+              Interactive Playground
+            </p>
+            <WashText
+              as="h2"
+              id="playground-heading"
+              trigger="inView"
+              colors={SITE_WASH_COLORS}
+              className="text-2xl font-semibold tracking-tight text-zinc-100"
+            >
+              Feel the springs right here
+            </WashText>
+          </div>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-zinc-500">Feel</span>
-          <HopTabs
-            tabs={FEEL_TABS}
-            value={feel}
-            onValueChange={(next) => setFeel(next as SpringFeel)}
-            feel={feel}
-            size="sm"
-            aria-label="Global spring feel"
-          />
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-zinc-500">Feel</span>
+            <HopTabs
+              tabs={FEEL_TABS}
+              value={feel}
+              onValueChange={(next) => setFeel(next as SpringFeel)}
+              feel={feel}
+              size="sm"
+              aria-label="Global spring feel"
+            />
+          </div>
         </div>
-      </div>
+      </FadeIn>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <FadeIn delay={0.08}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {/* SquashButton */}
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <TileHeader
@@ -241,7 +245,8 @@ export function LandingPlayground() {
             Cursor-tracked 3D tilt + press thud
           </p>
         </TiltCard>
-      </div>
+        </div>
+      </FadeIn>
     </section>
   );
 }
