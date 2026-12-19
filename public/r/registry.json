@@ -58,6 +58,12 @@
       "description": "A segmented tab bar whose active pill hops in a subtle parabolic arc with takeoff and landing squash-and-stretch."
     },
     {
+      "name": "morph-stepper",
+      "type": "registry:ui",
+      "title": "MorphStepper",
+      "description": "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition."
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",

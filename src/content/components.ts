@@ -555,6 +555,127 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "morph-stepper",
+    title: "MorphStepper",
+    description:
+      "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition.",
+    category: "Controls",
+    filePath: "src/registry/components/morph-stepper.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "steps",
+        type: "MorphStepperStep[]",
+        defaultValue: "required",
+        description:
+          "Ordered step definitions (`{ id?, title, description?, content }`). Returns `null` when empty.",
+      },
+      {
+        name: "step",
+        type: "number",
+        defaultValue: "undefined",
+        description:
+          "Controlled zero-based active step index (clamped to valid range).",
+      },
+      {
+        name: "onStepChange",
+        type: "(index: number) => void",
+        defaultValue: "undefined",
+        description: "Callback invoked when the active step changes.",
+      },
+      {
+        name: "initialStep",
+        type: "number",
+        defaultValue: "0",
+        description: "Initial active step index when used uncontrolled.",
+      },
+      {
+        name: "onBeforeNext",
+        type: "(currentStep: number) => boolean | void | Promise<boolean | void>",
+        defaultValue: "undefined",
+        description:
+          "Sync or async validation hook before advancing. Return `false` to block progression; shows a validating spinner and ignores duplicate clicks while a Promise is pending.",
+      },
+      {
+        name: "onComplete",
+        type: "() => void",
+        defaultValue: "undefined",
+        description:
+          "Callback fired when the final step's primary action is clicked and `onBeforeNext` passes.",
+      },
+      {
+        name: "indicator",
+        type: '"numbers" | "bar" | "dots"',
+        defaultValue: '"numbers"',
+        description:
+          "Selects numbered circular badges with animated checkmarks, a sliding progress bar, or expanding pill dots.",
+      },
+      {
+        name: "allowStepClick",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Allows clicking completed step badges or dots in the indicator to jump back to earlier steps.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Selects the spring preset for smooth container height resizing, indicator transitions, and step scale/offset.",
+      },
+      {
+        name: "backLabel",
+        type: "string",
+        defaultValue: '"Back"',
+        description: "Label for the secondary back button in the footer.",
+      },
+      {
+        name: "nextLabel",
+        type: "string",
+        defaultValue: '"Continue"',
+        description:
+          "Label for the primary button on all steps before the final step.",
+      },
+      {
+        name: "completeLabel",
+        type: "string",
+        defaultValue: '"Complete"',
+        description: "Label for the primary button on the final step.",
+      },
+      {
+        name: "hideFooter",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Hides the built-in Back/Continue footer for callers driving `step` with custom form controls.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the outer card wrapper with cn().",
+      },
+      {
+        name: "contentClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the inner step body container.",
+      },
+    ],
+    agentPrompt: [
+      "Integrate MorphStepper from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/morph-stepper.tsx` unchanged.",
+      "3. Pass `steps` (`{ id?, title, description?, content }[]`), optional `indicator` (`numbers` | `bar` | `dots`), `onBeforeNext` (return `false` or a `Promise<boolean>` to validate before advancing), `onComplete`, and `feel`.",
+      "4. Keep the anchored monochrome zinc card (`rounded-2xl border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950`)—do NOT add purple/neon gradients or heavy shadows.",
+      "5. Preserve the ResizeObserver height animation (no initial collapse flash), directional optical blur-morph (`blur(8px)` rack-focus), `type=\"button\"` controls, `aria-live=\"polite\"` announcements, and `useReducedMotion()` plain crossfade fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "tilt-card",
     title: "TiltCard",
     description:

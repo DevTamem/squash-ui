@@ -19,6 +19,8 @@ import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
 import { HoldButtonVariantsDemo } from "@/components/demos/hold-button-variants-demo";
 import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
 import { HopTabsSizesDemo } from "@/components/demos/hop-tabs-sizes-demo";
+import { MorphStepperDemo } from "@/components/demos/morph-stepper-demo";
+import { MorphStepperVariantsDemo } from "@/components/demos/morph-stepper-variants-demo";
 import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
@@ -190,6 +192,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "wipe-menu-variants-demo.tsx",
       description:
         "Right-aligned drawer with custom SquashButton trigger, rose accent color, item descriptions, and contained={true} scoping (omit contained for full-screen fixed navigation).",
+    },
+  },
+  "morph-stepper": {
+    main: MorphStepperDemo,
+    example: {
+      component: MorphStepperVariantsDemo,
+      filePath: "src/components/demos/morph-stepper-variants-demo.tsx",
+      filename: "morph-stepper-variants-demo.tsx",
+      description:
+        "Async onBeforeNext validation hook with progress bar indicator and pending spinner state.",
     },
   },
 };
