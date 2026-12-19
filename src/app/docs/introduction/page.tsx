@@ -6,7 +6,7 @@ import { DocsPager } from "@/components/docs/docs-pager";
 export const metadata: Metadata = {
   title: "Introduction",
   description:
-    "Overview of squash-ui: copy-paste React components with volume-preserving squash-and-stretch spring physics.",
+    "Overview of Squash UI: copy-paste React components with volume-preserving squash-and-stretch spring physics.",
 };
 
 export default function IntroductionPage() {
@@ -20,7 +20,7 @@ export default function IntroductionPage() {
           Introduction
         </h1>
         <p className="text-base leading-relaxed text-zinc-400">
-          <strong className="font-medium text-zinc-200">squash-ui</strong> is a
+          <strong className="font-medium text-zinc-200">Squash UI</strong> is a
           collection of copy-paste React components with playful, physics-based
           animations built on Motion and Tailwind CSS.
         </p>
@@ -33,7 +33,7 @@ export default function IntroductionPage() {
         <p className="text-sm leading-7 text-zinc-400">
           Traditional animation principles treat objects as physical mass rather
           than rigid rectangles. When you press a button in{" "}
-          <span className="font-mono text-zinc-200">squash-ui</span>, it
+          <span className="font-medium text-zinc-200">Squash UI</span>, it
           compresses vertically while expanding horizontally along a bottom
           anchor (<code className="font-mono text-zinc-200">origin-bottom</code>
           ), preserving perceived volume and rebounding with tuned spring

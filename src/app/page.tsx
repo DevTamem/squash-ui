@@ -8,7 +8,7 @@ export default function Home() {
       <div className="flex flex-col items-center gap-10 text-center">
         <header className="flex flex-col items-center gap-2">
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
-            squash-ui
+            Squash UI
           </h1>
           <p className="text-sm text-zinc-400">
             Volume-preserving squash-and-stretch primitives for React.

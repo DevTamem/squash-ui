@@ -6,7 +6,7 @@ import { DocsPager } from "@/components/docs/docs-pager";
 export const metadata: Metadata = {
   title: "Accessibility",
   description:
-    "Reduced-motion compliance, keyboard focus rings, and disabled-state handling in squash-ui.",
+    "Reduced-motion compliance, keyboard focus rings, and disabled-state handling in Squash UI.",
 };
 
 const REDUCED_MOTION_SNIPPET = `const prefersReducedMotion = useReducedMotion();
@@ -40,7 +40,7 @@ export default function AccessibilityPage() {
         </h2>
         <p className="text-sm leading-7 text-zinc-400">
           Every animated component in{" "}
-          <span className="font-mono text-zinc-200">squash-ui</span> reads the
+          <span className="font-medium text-zinc-200">Squash UI</span> reads the
           user&apos;s system preference with{" "}
           <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
             useReducedMotion()

@@ -7,7 +7,7 @@ import { SPRINGS, type SpringFeel } from "@/registry/lib/springs";
 export const metadata: Metadata = {
   title: "Physics & Feel",
   description:
-    "How squash-ui spring presets (snappy, playful, bouncy) shape tactile motion.",
+    "How Squash UI spring presets (snappy, playful, bouncy) shape tactile motion.",
 };
 
 interface SpringParams {
@@ -20,7 +20,7 @@ const PRESET_DESCRIPTIONS: Record<SpringFeel, string> = {
   snappy:
     "Crisp, minimal overshoot. Best for high-frequency productivity controls, toolbars, and navigation drawers.",
   playful:
-    "Balanced elasticity with noticeable squash-and-stretch rebound. The default feel across squash-ui.",
+    "Balanced elasticity with noticeable squash-and-stretch rebound. The default feel across Squash UI.",
   bouncy:
     "Expressive low-damping spring with deeper compression and lively settle. Ideal for hero actions and celebratory triggers.",
 };
@@ -51,7 +51,7 @@ export default function PhysicsPage() {
         </h1>
         <p className="text-base leading-relaxed text-zinc-400">
           Every interactive component in{" "}
-          <span className="font-mono text-zinc-200">squash-ui</span> accepts a{" "}
+          <span className="font-medium text-zinc-200">Squash UI</span> accepts a{" "}
           <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
             feel
           </code>{" "}

@@ -30,9 +30,9 @@ export function Header() {
 
               <Link
                 href="/"
-                className="font-mono text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 rounded-sm"
+                className="text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100 rounded-sm"
               >
-                squash-ui
+                Squash UI
               </Link>
             </div>
 

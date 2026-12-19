@@ -65,9 +65,9 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               <Link
                 href="/"
                 onClick={onClose}
-                className="font-mono text-sm font-semibold tracking-tight text-zinc-100"
+                className="text-sm font-semibold tracking-tight text-zinc-100"
               >
-                squash-ui
+                Squash UI
               </Link>
               <button
                 type="button"

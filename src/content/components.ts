@@ -71,7 +71,7 @@ export const COMPONENTS: ComponentDoc[] = [
       },
     ],
     agentPrompt: [
-      "Integrate SquashButton from squash-ui into this project:",
+      "Integrate SquashButton from Squash UI into this project:",
       "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
       "2. Add `src/lib/utils.ts` (cn helper), `src/registry/lib/springs.ts` (SPRINGS + SpringFeel), and `src/registry/components/squash-button.tsx` unchanged.",
       "3. Import `{ SquashButton }` from `@/registry/components/squash-button` and use `feel` (`snappy` | `playful` | `bouncy`), `variant` (`primary` | `secondary` | `ghost`), and `size` (`sm` | `md` | `lg`).",

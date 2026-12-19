@@ -7,7 +7,7 @@ import { readSourceFile } from "@/lib/registry";
 export const metadata: Metadata = {
   title: "Installation",
   description:
-    "Install dependencies and add the core utility and spring preset files for squash-ui.",
+    "Install dependencies and add the core utility and spring preset files for Squash UI.",
 };
 
 export default function InstallationPage() {
@@ -24,7 +24,7 @@ export default function InstallationPage() {
           Installation
         </h1>
         <p className="text-base leading-relaxed text-zinc-400">
-          Set up <span className="font-mono text-zinc-200">squash-ui</span>{" "}
+          Set up <span className="font-medium text-zinc-200">Squash UI</span>{" "}
           manually in any React + Tailwind CSS project.
         </p>
       </header>

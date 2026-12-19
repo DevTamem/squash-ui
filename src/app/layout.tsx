@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "squash-ui",
-    template: "%s — squash-ui",
+    default: "Squash UI",
+    template: "%s — Squash UI",
   },
   description:
     "Copy-paste React components with playful, physics-based animations built with Tailwind CSS and Motion.",
