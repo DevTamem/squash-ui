@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { HeroActions } from "@/components/landing/hero-actions";
+import { HeroBackground } from "@/components/landing/hero-background";
 import { LandingPlayground } from "@/components/landing/playground";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
@@ -37,10 +38,11 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-zinc-800/80">
+        <section className="relative isolate overflow-hidden border-b border-zinc-800/80">
+          <HeroBackground />
           <div
             aria-hidden="true"
-            className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+            className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
           />
           <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
             <span className="mb-6 inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-400">
