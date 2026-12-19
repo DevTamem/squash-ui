@@ -142,13 +142,16 @@ export function ComponentPreview({
         <PreviewContext.Provider value={feel}>
           <div
             className={cn(
-              "bg-grid flex min-h-[260px] w-full items-center justify-center p-8 transition-colors",
+              "bg-grid flex min-h-[360px] w-full items-center justify-center p-8 transition-colors sm:min-h-[400px] sm:p-12",
               stageTheme === "light"
                 ? "light bg-zinc-50 text-zinc-950"
                 : "dark bg-zinc-950 text-zinc-100"
             )}
           >
-            <div key={replayKey} className="flex items-center justify-center">
+            <div
+              key={replayKey}
+              className="flex w-full items-center justify-center"
+            >
               {children}
             </div>
           </div>

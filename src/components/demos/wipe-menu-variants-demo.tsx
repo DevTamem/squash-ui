@@ -46,7 +46,7 @@ export function WipeMenuVariantsDemo() {
   );
 
   return (
-    <div className="relative h-[340px] w-[min(calc(100vw-5rem),580px)] overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="relative h-[360px] w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
       <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800/80">
         <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
           Active: <strong className="text-zinc-900 dark:text-zinc-100">{selected}</strong>

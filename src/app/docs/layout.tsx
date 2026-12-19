@@ -12,7 +12,7 @@ export default function DocsLayout({
       <div className="flex w-full flex-1">
         <Sidebar />
         <main className="min-w-0 flex-1">
-          <div className="mx-auto max-w-3xl px-6 py-10 md:px-10">
+          <div className="mx-auto max-w-4xl px-6 py-10 md:px-10">
             {children}
           </div>
         </main>

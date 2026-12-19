@@ -83,7 +83,7 @@ export function WipeMenuDemo() {
   );
 
   return (
-    <div className="flex w-[min(calc(100vw-5rem),580px)] flex-col items-center gap-4">
+    <div className="flex w-full max-w-2xl flex-col items-center gap-4">
       <div
         role="group"
         aria-label="Drawer side"
@@ -108,7 +108,7 @@ export function WipeMenuDemo() {
       </div>
 
       {/* Framed mock viewport using contained={true} */}
-      <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="relative h-[440px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         <div
           className={cn(
             "flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800/80",

@@ -219,7 +219,7 @@ function ComponentDocSkeleton() {
 
       <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
         <div className="h-12 border-b border-zinc-800 bg-zinc-900/40" />
-        <div className="bg-grid min-h-[260px] w-full bg-zinc-950" />
+        <div className="bg-grid min-h-[360px] w-full bg-zinc-950 sm:min-h-[400px]" />
       </div>
 
       <div className="space-y-3">
