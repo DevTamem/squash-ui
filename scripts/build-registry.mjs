@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://squash-ui.vercel.app"
+).replace(/\/+$/, "");
 const REGISTRY_DIR = path.join(ROOT, "src", "registry");
 const LIB_SPRINGS_PATH = path.join(REGISTRY_DIR, "lib", "springs.ts");
 const COMPONENTS_DIR = path.join(REGISTRY_DIR, "components");
@@ -119,12 +122,60 @@ function inferDependencies(content) {
   return Array.from(deps);
 }
 
-function inferRegistryDependencies(content) {
-  const regDeps = [];
-  if (/from\s+["']@\/registry\/lib\/springs["']/.test(content)) {
-    regDeps.push("springs");
+function resolveRegistryDependency(dep) {
+  if (/^https?:\/\//.test(dep)) {
+    return dep;
   }
-  return regDeps;
+  return `${SITE_URL}/r/${dep}.json`;
+}
+
+function rewriteRegistryAliases(content) {
+  return content
+    .replaceAll("@/registry/lib/", "@/lib/")
+    .replaceAll("@/registry/components/", "@/components/ui/");
+}
+
+function inferRegistryDependencies(content) {
+  const regDeps = new Set();
+  if (/from\s+["']@\/registry\/lib\/springs["']/.test(content)) {
+    regDeps.add("springs");
+  }
+  const componentImportRegex =
+    /from\s+["']@\/registry\/components\/([^"']+)["']/g;
+  for (const match of content.matchAll(componentImportRegex)) {
+    if (match[1]) {
+      regDeps.add(match[1]);
+    }
+  }
+  return Array.from(regDeps).map(resolveRegistryDependency);
+}
+
+function validateGeneratedItem(item) {
+  const errors = [];
+
+  for (const file of item.files ?? []) {
+    if (file.content.includes("@/registry/")) {
+      errors.push(
+        `${item.name} (${file.path}) still contains unrewritten "@/registry/" import`
+      );
+    }
+  }
+
+  for (const dep of item.registryDependencies ?? []) {
+    if (!/^https?:\/\//.test(dep)) {
+      errors.push(
+        `${item.name} has bare non-URL registryDependency "${dep}"`
+      );
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error("Generated registry item validation failed:");
+    for (const err of errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
 }
 
 function buildRegistryArtifacts() {
@@ -133,7 +184,8 @@ function buildRegistryArtifacts() {
   const generated = new Map();
   const indexItems = [];
 
-  const springsContent = readNormalized(LIB_SPRINGS_PATH).trimEnd() + "\n";
+  const springsContent =
+    rewriteRegistryAliases(readNormalized(LIB_SPRINGS_PATH).trimEnd()) + "\n";
   const springsItem = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: "springs",
@@ -152,6 +204,7 @@ function buildRegistryArtifacts() {
     ],
   };
 
+  validateGeneratedItem(springsItem);
   generated.set("springs.json", `${JSON.stringify(springsItem, null, 2)}\n`);
   indexItems.push({
     name: springsItem.name,
@@ -177,9 +230,10 @@ function buildRegistryArtifacts() {
     }
 
     const fullPath = path.join(COMPONENTS_DIR, fileName);
-    const content = readNormalized(fullPath).trimEnd() + "\n";
-    const dependencies = inferDependencies(content);
-    const registryDependencies = inferRegistryDependencies(content);
+    const rawContent = readNormalized(fullPath).trimEnd() + "\n";
+    const dependencies = inferDependencies(rawContent);
+    const registryDependencies = inferRegistryDependencies(rawContent);
+    const emittedContent = rewriteRegistryAliases(rawContent);
 
     const item = {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -194,11 +248,12 @@ function buildRegistryArtifacts() {
           path: `src/registry/components/${fileName}`,
           type: "registry:ui",
           target: `components/ui/${fileName}`,
-          content,
+          content: emittedContent,
         },
       ],
     };
 
+    validateGeneratedItem(item);
     generated.set(`${slug}.json`, `${JSON.stringify(item, null, 2)}\n`);
     indexItems.push({
       name: item.name,
@@ -211,7 +266,7 @@ function buildRegistryArtifacts() {
   const registryIndex = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "squash-ui",
-    homepage: "https://squash-ui.vercel.app",
+    homepage: SITE_URL,
     items: indexItems,
   };
 
