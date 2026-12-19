@@ -168,6 +168,27 @@
       ]
     },
     {
+      "name": "squash-swap",
+      "type": "registry:ui",
+      "title": "SquashSwap",
+      "description": "An inline rotating-word pill that cycles through words with a bottom-anchored vertical squash-and-stretch transition and smooth spring width sizing.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/squash-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/squash-swap.tsx"
+        }
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:ui",
       "title": "TiltCard",
