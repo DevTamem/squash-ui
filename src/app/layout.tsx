@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Bebas_Neue,
   Fraunces,
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <React.Suspense fallback={null}>
           <ScreenWipeTransition />
+          <Analytics />
         </React.Suspense>
       </body>
     </html>
