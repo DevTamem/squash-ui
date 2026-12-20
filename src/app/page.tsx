@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { FadeIn } from "@/components/landing/fade-in";
-import { LandingGlassShowcase } from "@/components/landing/glass-showcase";
 import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
+import { LandingScrollPortal } from "@/components/landing/scroll-portal-showcase";
 import { WashHeading } from "@/components/landing/wash-heading";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
@@ -69,8 +69,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Glass & Color Interactive Showcase */}
-        <LandingGlassShowcase />
+        {/* Full-bleed ScrollPortal Showcase */}
+        <LandingScrollPortal />
 
         {/* Live Mini-Playground */}
         <LandingPlayground />
