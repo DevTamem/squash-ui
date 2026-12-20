@@ -24,6 +24,7 @@ export interface ComponentDoc {
   dependencies: string[];
   registryDependencies: string[];
   props: ComponentPropDoc[];
+  usage?: string;
   agentPrompt: string;
 }
 
@@ -1804,6 +1805,109 @@ export const COMPONENTS: ComponentDoc[] = [
       "2. Add `src/lib/utils.ts` and `src/registry/components/warp-grid.tsx` unchanged.",
       "3. For full-page backgrounds tracking `window.scrollY`, mount `<WarpGrid className=\"fixed inset-0 -z-10\" />`; for nested scrollable containers, pass `containerRef={scrollRef}` inside a sticky backdrop layer.",
       "4. Preserve DPR capping at 2, ResizeObserver, light/dark MutationObserver detection, `prefers-reduced-motion: reduce` static fallback, overscan rows, and the idle-sleep `requestAnimationFrame` loop.",
+    ].join("\n"),
+  },
+  {
+    slug: "domino-text",
+    title: "DominoText",
+    description:
+      "3D kinetic typography where letters smoothly topple into the next font like falling dominos across cycling 2D directions with zero horizontal layout jitter.",
+    category: "Text",
+    filePath: "src/registry/components/domino-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: "required",
+        description:
+          "Plain text string split by words and Unicode characters with per-character ghost locking.",
+      },
+      {
+        name: "fonts",
+        type: "Array<string | DominoFont>",
+        defaultValue: "4 CSS-safe stacks",
+        description:
+          "Contrasting font families (or `{ family, weight, style, scale }` objects) cycled across waves.",
+      },
+      {
+        name: "directions",
+        type: "DominoDirection[]",
+        defaultValue: '["ltr", "rtl", "bl-tr", "tr-bl", "tl-br", "br-tl"]',
+        description:
+          "Ordered 2D unit-vector wave directions cycled across consecutive transitions.",
+      },
+      {
+        name: "interval",
+        type: "number",
+        defaultValue: "2600",
+        description:
+          "Milliseconds between automatic domino waves when `trigger` is set to `'auto'`.",
+      },
+      {
+        name: "stagger",
+        type: "number",
+        defaultValue: "0.045",
+        description:
+          "Stagger delay in seconds between adjacent characters projected along the active wave vector.",
+      },
+      {
+        name: "trigger",
+        type: '"auto" | "hover" | "click"',
+        defaultValue: '"auto"',
+        description:
+          "Drives font waves automatically in view, on pointer hover, or on click.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Shared spring preset controlling the incoming domino upright settle and subtle squash.",
+      },
+      {
+        name: "as",
+        type: '"span" | "p" | "h1" | "h2" | "h3" | "h4" | "div"',
+        defaultValue: '"span"',
+        description: "Semantic HTML tag rendered as the root wrapper.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind typography and color utilities merged via cn().",
+      },
+    ],
+    usage: `import { DominoText, type DominoFont } from "@/components/ui/domino-text";
+
+const FONTS: DominoFont[] = [
+  { family: "var(--font-syne), sans-serif", weight: 800, scale: 0.96 },
+  { family: "var(--font-fraunces), Georgia, serif", style: "italic", weight: 600, scale: 1.04 },
+  { family: "var(--font-pixelify-sans), ui-monospace, monospace", weight: 700, scale: 1.02 },
+  { family: "var(--font-bebas-neue), Impact, sans-serif", weight: 400, scale: 1.16 },
+];
+
+export function DisplayHeadline() {
+  return (
+    <DominoText
+      as="h1"
+      text="Domino Effect"
+      fonts={FONTS}
+      interval={2600}
+      stagger={0.045}
+      feel="snappy"
+      className="text-6xl font-semibold tracking-tight"
+    />
+  );
+}`,
+    agentPrompt: [
+      "Integrate DominoText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/domino-text.tsx` unchanged.",
+      "3. Import `{ DominoText, type DominoFont }` from `@/registry/components/domino-text` and pass `text` plus an optional `fonts` array of strings or `{ family, weight, style, scale }` entries, `directions`, `interval`, `stagger`, `trigger`, and `feel`.",
+      "4. Preserve per-character invisible ghost spans (for zero layout jitter), `ResizeObserver` + `document.fonts.ready` center measurement, `AnimatePresence` `custom` wave vectors, `sr-only` text for screen readers, and `useReducedMotion()` static fallback.",
     ].join("\n"),
   },
 ];

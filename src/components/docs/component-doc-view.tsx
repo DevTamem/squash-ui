@@ -8,6 +8,7 @@ import { BlobLoaderDemo } from "@/components/demos/blob-loader-demo";
 import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
 import { ChaseTextDemo } from "@/components/demos/chase-text-demo";
 import { ChromaWallDemo } from "@/components/demos/chroma-wall-demo";
+import { DominoTextDemo } from "@/components/demos/domino-text-demo";
 import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { ElasticGridDemo } from "@/components/demos/elastic-grid-demo";
@@ -52,6 +53,7 @@ const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "morph-text": MorphTextDemo,
   "velocity-text": VelocityTextDemo,
   "peel-text": PeelTextDemo,
+  "domino-text": DominoTextDemo,
   "dot-menu": DotMenuDemo,
   "wipe-menu": WipeMenuDemo,
   "morph-stepper": MorphStepperDemo,
@@ -227,6 +229,19 @@ export async function ComponentDocView({
           }
         />
       </section>
+
+      {component.usage ? (
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold tracking-tight text-zinc-100">
+            Usage
+          </h2>
+          <CodeBlock
+            code={component.usage}
+            lang="tsx"
+            filename={`${component.slug}-usage.tsx`}
+          />
+        </section>
+      ) : null}
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight text-zinc-100">

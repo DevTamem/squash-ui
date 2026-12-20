@@ -1,6 +1,13 @@
 import * as React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Bebas_Neue,
+  Fraunces,
+  Geist,
+  Geist_Mono,
+  Pixelify_Sans,
+  Syne,
+} from "next/font/google";
 
 import { ScreenWipeTransition } from "@/components/screen-wipe-transition";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -13,6 +20,31 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const syne = Syne({
+  weight: ["700", "800"],
+  variable: "--font-syne",
+  subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  weight: ["500", "600"],
+  style: ["italic"],
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+});
+
+const pixelifySans = Pixelify_Sans({
+  weight: ["600", "700"],
+  variable: "--font-pixelify-sans",
+  subsets: ["latin"],
+});
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  variable: "--font-bebas-neue",
   subsets: ["latin"],
 });
 
@@ -41,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} ${fraunces.variable} ${pixelifySans.variable} ${bebasNeue.variable} dark h-full`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-zinc-800 selection:text-zinc-100">
         {children}

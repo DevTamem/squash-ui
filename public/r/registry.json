@@ -40,6 +40,12 @@
       "description": "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles."
     },
     {
+      "name": "domino-text",
+      "type": "registry:ui",
+      "title": "DominoText",
+      "description": "3D kinetic typography where letters smoothly topple into the next font like falling dominos across cycling 2D directions with zero horizontal layout jitter."
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",

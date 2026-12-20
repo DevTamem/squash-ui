@@ -125,6 +125,27 @@
       ]
     },
     {
+      "name": "domino-text",
+      "type": "registry:ui",
+      "title": "DominoText",
+      "description": "3D kinetic typography where letters smoothly topple into the next font like falling dominos across cycling 2D directions with zero horizontal layout jitter.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/domino-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/domino-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",

@@ -29,11 +29,13 @@ export interface ComponentsDirectoryProps {
 
 type CategoryFilter = "All" | ComponentCategory;
 
-// 4 wide showcase anchors + 19 standard tiles = 27 cells (exact 9x3 desktop packing).
+// 6 wide showcase anchors + 18 standard tiles = 30 cells (exact 10x3 desktop packing).
 const WIDE_SLUGS = new Set<string>([
   "scroll-portal",
+  "domino-text",
   "velocity-text",
   "chroma-wall",
+  "wipe-menu",
   "morph-stepper",
 ]);
 
@@ -43,6 +45,7 @@ const BENTO_ORDER: string[] = [
   "scroll-portal",
   "squash-button",
   "chase-text",
+  "domino-text",
   "dot-menu",
   "reactive-dot-grid",
   "peel-text",
