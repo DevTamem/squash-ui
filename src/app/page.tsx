@@ -5,12 +5,41 @@ import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { FadeIn } from "@/components/landing/fade-in";
 import { HeroActions } from "@/components/landing/hero-actions";
-import { LandingPlayground } from "@/components/landing/playground";
+import {
+  LandingPlayground,
+  type FeaturedBentoItem,
+} from "@/components/landing/playground";
 import { LandingScrollPortal } from "@/components/landing/scroll-portal-showcase";
 import { WashHeading } from "@/components/landing/wash-heading";
+import { getComponentBySlug } from "@/content/components";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
 import { ReactiveDotGrid } from "@/registry/components/reactive-dot-grid";
+
+const FEATURED_BENTO_SLUGS: ReadonlyArray<{ slug: string; wide: boolean }> = [
+  { slug: "chroma-wall", wide: true },
+  { slug: "morph-text", wide: false },
+  { slug: "blob-loader", wide: false },
+  { slug: "elastic-grid", wide: true },
+  { slug: "velocity-text", wide: true },
+  { slug: "peel-text", wide: false },
+];
+
+const FEATURED_BENTO_ITEMS: FeaturedBentoItem[] = FEATURED_BENTO_SLUGS.flatMap(
+  ({ slug, wide }) => {
+    const doc = getComponentBySlug(slug);
+    if (!doc) return [];
+    return [
+      {
+        slug: doc.slug,
+        title: doc.title,
+        description: doc.description,
+        category: doc.category,
+        wide,
+      },
+    ];
+  }
+);
 
 const PHILOSOPHY_ITEMS = [
   {
@@ -72,8 +101,8 @@ export default function Home() {
         {/* Full-bleed ScrollPortal Showcase */}
         <LandingScrollPortal />
 
-        {/* Live Mini-Playground */}
-        <LandingPlayground />
+        {/* Featured Hover-to-Wake Bento Grid */}
+        <LandingPlayground items={FEATURED_BENTO_ITEMS} />
 
         {/* Philosophy */}
         <section
