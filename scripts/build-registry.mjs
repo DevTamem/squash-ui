@@ -116,6 +116,11 @@ const COMPONENT_METADATA = {
     description:
       "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp.",
   },
+  "velocity-text": {
+    title: "VelocityText",
+    description:
+      "An infinite horizontal marquee that drifts calmly at rest, accelerates and skews smoothly with scroll velocity, and reverses direction when scrolling up.",
+  },
 };
 
 function readNormalized(filePath) {
