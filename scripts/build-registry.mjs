@@ -126,6 +126,11 @@ const COMPONENT_METADATA = {
     description:
       "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text.",
   },
+  "domino-text": {
+    title: "DominoText",
+    description:
+      "3D kinetic typography where letters smoothly topple into the next font like falling dominos across cycling 2D directions with zero horizontal layout jitter.",
+  },
   "scroll-portal": {
     title: "ScrollPortal",
     description:

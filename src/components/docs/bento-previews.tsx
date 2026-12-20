@@ -14,6 +14,10 @@ import {
   ChromaWall,
   type ChromaWallImage,
 } from "@/registry/components/chroma-wall";
+import {
+  DominoText,
+  type DominoFont,
+} from "@/registry/components/domino-text";
 import { DotMenu, type DotMenuItem } from "@/registry/components/dot-menu";
 import { DropBadge } from "@/registry/components/drop-badge";
 import { ElasticGrid } from "@/registry/components/elastic-grid";
@@ -42,6 +46,30 @@ export interface BentoPreviewProps {
   title: string;
   isLive: boolean;
 }
+
+const BENTO_DOMINO_FONTS: DominoFont[] = [
+  {
+    family: "var(--font-syne), sans-serif",
+    weight: 800,
+    scale: 0.96,
+  },
+  {
+    family: "var(--font-fraunces), Georgia, serif",
+    style: "italic",
+    weight: 600,
+    scale: 1.04,
+  },
+  {
+    family: "var(--font-pixelify-sans), ui-monospace, monospace",
+    weight: 700,
+    scale: 1.02,
+  },
+  {
+    family: "var(--font-bebas-neue), Impact, sans-serif",
+    weight: 400,
+    scale: 1.16,
+  },
+];
 
 const MINI_CHROMA_IMAGES: ChromaWallImage[] = [
   {
@@ -596,6 +624,45 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
       return isLive ? <LiveWarpGridPreview /> : <StaticBackgroundWarp />;
 
     /* -------------------------------- Text -------------------------------- */
+    case "domino-text":
+      return isLive ? (
+        <DominoText
+          as="p"
+          text="Domino"
+          fonts={BENTO_DOMINO_FONTS}
+          interval={1100}
+          stagger={0.045}
+          feel="snappy"
+          className="py-1 text-3xl font-bold leading-[1.15] tracking-tight text-zinc-100 sm:text-4xl"
+        />
+      ) : (
+        <p
+          className="text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl"
+          style={{ fontFamily: "var(--font-syne), sans-serif" }}
+        >
+          Do
+          <span
+            className="inline-block -rotate-6 font-semibold italic text-zinc-200"
+            style={{
+              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontSize: "1.06em",
+            }}
+          >
+            m
+          </span>
+          <span
+            className="inline-block font-bold text-zinc-300"
+            style={{
+              fontFamily: "var(--font-pixelify-sans), ui-monospace, monospace",
+              fontSize: "1.04em",
+            }}
+          >
+            i
+          </span>
+          no
+        </p>
+      );
+
     case "wash-text":
       return isLive ? (
         <WashText
