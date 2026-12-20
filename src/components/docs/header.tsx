@@ -81,13 +81,25 @@ export function Header({
             <nav aria-label="Primary" className="hidden items-center gap-5 md:flex">
               <Link
                 href="/docs/introduction"
-                className="rounded-sm text-sm text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
+                className={cn(
+                  "rounded-sm text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
+                  pathname.startsWith("/docs") &&
+                    !pathname.startsWith("/docs/components")
+                    ? "font-medium text-zinc-100"
+                    : "text-zinc-400 hover:text-zinc-100"
+                )}
               >
                 Docs
               </Link>
               <Link
-                href="/docs/components/squash-button"
-                className="rounded-sm text-sm text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100"
+                href="/components"
+                className={cn(
+                  "rounded-sm text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
+                  pathname.startsWith("/components") ||
+                    pathname.startsWith("/docs/components")
+                    ? "font-medium text-zinc-100"
+                    : "text-zinc-400 hover:text-zinc-100"
+                )}
               >
                 Components
               </Link>

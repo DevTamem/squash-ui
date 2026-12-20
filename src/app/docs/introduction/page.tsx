@@ -95,7 +95,7 @@ export default function IntroductionPage() {
           </Link>{" "}
           to add the core utilities and spring presets, or explore{" "}
           <Link
-            href="/docs/components/squash-button"
+            href="/components/squash-button"
             className="font-medium text-zinc-100 underline decoration-zinc-700 underline-offset-4 transition-colors hover:decoration-zinc-400"
           >
             SquashButton

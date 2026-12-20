@@ -34,7 +34,7 @@ const GUIDE_DESCRIPTIONS: Record<string, string> = {
 
 const ALL_ENTRIES: CommandEntry[] = (() => {
   const componentMap = new Map(
-    COMPONENTS.map((comp) => [`/docs/components/${comp.slug}`, comp])
+    COMPONENTS.map((comp) => [`/components/${comp.slug}`, comp])
   );
 
   const entries: CommandEntry[] = [];

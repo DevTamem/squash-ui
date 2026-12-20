@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 
-import { DOCS_NAVIGATION } from "@/content/navigation";
+import { COMPONENTS } from "@/content/components";
+import { DOCS_GUIDE_SECTIONS } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 import { SPRINGS } from "@/registry/lib/springs";
 
@@ -32,6 +33,10 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, onClose]);
 
+  const isComponentsActive =
+    pathname.startsWith("/components") ||
+    pathname.startsWith("/docs/components");
+
   return (
     <AnimatePresence>
       {open ? (
@@ -39,7 +44,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
           className="fixed inset-0 z-50 md:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Documentation navigation"
+          aria-label="Site navigation"
         >
           <motion.button
             type="button"
@@ -79,51 +84,59 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               </button>
             </div>
 
-            <nav className="mt-6 flex-1 overflow-y-auto">
-              {DOCS_NAVIGATION.map((section, index) => {
-                const prevSection = DOCS_NAVIGATION[index - 1];
-                const isFirstComponentGroup =
-                  section.kind === "component" && prevSection?.kind === "guide";
+            <nav className="mt-5 flex-1 space-y-6 overflow-y-auto pb-4">
+              {DOCS_GUIDE_SECTIONS.map((section) => (
+                <div key={section.title} className="space-y-1.5">
+                  <p className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                    {section.title}
+                  </p>
 
-                return (
-                  <div
-                    key={section.title}
-                    className={cn(
-                      "space-y-2",
-                      index > 0 &&
-                        (isFirstComponentGroup
-                          ? "mt-6 border-t border-zinc-800/80 pt-6"
-                          : "mt-5")
-                    )}
-                  >
-                    <p className="px-2.5 text-xs font-medium uppercase tracking-wider text-zinc-500">
-                      {section.title}
-                    </p>
-                    <ul className="space-y-1">
-                      {section.items.map((item) => {
-                        const isActive = pathname === item.href;
-                        return (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={onClose}
-                              aria-current={isActive ? "page" : undefined}
-                              className={cn(
-                                "block rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
-                                isActive
-                                  ? "bg-zinc-900 font-medium text-zinc-100"
-                                  : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100"
-                              )}
-                            >
-                              {item.title}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                );
-              })}
+                  <ul className="space-y-0.5">
+                    {section.items.map((item) => {
+                      const isActive = pathname === item.href;
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={onClose}
+                            aria-current={isActive ? "page" : undefined}
+                            className={cn(
+                              "relative block rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
+                              isActive
+                                ? "bg-zinc-900 font-medium text-zinc-100 before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-zinc-100"
+                                : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100"
+                            )}
+                          >
+                            {item.title}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+
+              <div className="space-y-1.5 border-t border-zinc-800/80 pt-6">
+                <p className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  Components
+                </p>
+                <Link
+                  href="/components"
+                  onClick={onClose}
+                  aria-current={isComponentsActive ? "page" : undefined}
+                  className={cn(
+                    "relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-100",
+                    isComponentsActive
+                      ? "bg-zinc-900 font-medium text-zinc-100 before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-zinc-100"
+                      : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100"
+                  )}
+                >
+                  <span>Browse Components</span>
+                  <span className="font-mono text-[11px] text-zinc-500">
+                    {COMPONENTS.length}
+                  </span>
+                </Link>
+              </div>
             </nav>
           </motion.aside>
         </div>

@@ -1,0 +1,910 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { motion } from "motion/react";
+import { Check, Copy, Pencil, RotateCcw, Share2 } from "lucide-react";
+
+import { SITE_WASH_COLORS } from "@/lib/site";
+import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
+import { BlobLoader } from "@/registry/components/blob-loader";
+import { BouncyText } from "@/registry/components/bouncy-text";
+import { ChaseText } from "@/registry/components/chase-text";
+import {
+  ChromaWall,
+  type ChromaWallImage,
+} from "@/registry/components/chroma-wall";
+import { DotMenu, type DotMenuItem } from "@/registry/components/dot-menu";
+import { DropBadge } from "@/registry/components/drop-badge";
+import { ElasticGrid } from "@/registry/components/elastic-grid";
+import { HoldButton } from "@/registry/components/hold-button";
+import { HopTabs, type HopTabItem } from "@/registry/components/hop-tabs";
+import {
+  MorphStepper,
+  type MorphStepperStep,
+} from "@/registry/components/morph-stepper";
+import { MorphText } from "@/registry/components/morph-text";
+import { PeelText } from "@/registry/components/peel-text";
+import { PopCopyButton } from "@/registry/components/pop-copy-button";
+import { ReactiveDotGrid } from "@/registry/components/reactive-dot-grid";
+import { ScrollPortal } from "@/registry/components/scroll-portal";
+import { SquashButton } from "@/registry/components/squash-button";
+import { SquashSwap } from "@/registry/components/squash-swap";
+import { TiltCard } from "@/registry/components/tilt-card";
+import { VelocityText } from "@/registry/components/velocity-text";
+import { WarpGrid } from "@/registry/components/warp-grid";
+import { WashText } from "@/registry/components/wash-text";
+import { WipeMenu, type WipeMenuItem } from "@/registry/components/wipe-menu";
+import { SPRINGS } from "@/registry/lib/springs";
+
+export interface BentoPreviewProps {
+  slug: string;
+  title: string;
+  isLive: boolean;
+}
+
+const MINI_CHROMA_IMAGES: ChromaWallImage[] = [
+  {
+    src: "https://picsum.photos/seed/squash-1/600/800",
+    alt: "",
+    aspectRatio: "portrait",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-2/600/600",
+    alt: "",
+    aspectRatio: "square",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-3/800/600",
+    alt: "",
+    aspectRatio: "landscape",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-4/600/800",
+    alt: "",
+    aspectRatio: "portrait",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-5/800/600",
+    alt: "",
+    aspectRatio: "landscape",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-6/600/600",
+    alt: "",
+    aspectRatio: "square",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-7/600/800",
+    alt: "",
+    aspectRatio: "portrait",
+  },
+  {
+    src: "https://picsum.photos/seed/squash-9/600/600",
+    alt: "",
+    aspectRatio: "square",
+  },
+];
+
+const HOP_DEMO_TABS: HopTabItem[] = [
+  { value: "design", label: "Design" },
+  { value: "motion", label: "Motion" },
+  { value: "code", label: "Code" },
+];
+
+const DOT_MENU_ITEMS: DotMenuItem[] = [
+  { id: "edit", label: "Edit", icon: <Pencil /> },
+  { id: "share", label: "Share", icon: <Share2 /> },
+  { id: "reset", label: "Reset", icon: <RotateCcw /> },
+];
+
+const WIPE_MENU_ITEMS: WipeMenuItem[] = [
+  { id: "overview", label: "Overview", color: "#D4AF37" },
+  { id: "physics", label: "Physics", color: "#3B82F6" },
+  { id: "tokens", label: "Tokens", color: "#F43F5E" },
+];
+
+const MINI_STEPPER_STEPS: MorphStepperStep[] = [
+  {
+    id: "setup",
+    title: "Project Setup",
+    content: (
+      <div className="flex items-center gap-2">
+        <span className="h-7 flex-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 text-xs leading-7 text-zinc-300">
+          kinetic-studio
+        </span>
+        <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-950">
+          Next.js
+        </span>
+      </div>
+    ),
+  },
+  {
+    id: "feel",
+    title: "Spring Physics",
+    content: (
+      <div className="grid grid-cols-3 gap-1.5">
+        <span className="rounded-md border border-zinc-800 bg-zinc-900/70 py-1.5 text-center font-mono text-[10px] text-zinc-400">
+          Snappy
+        </span>
+        <span className="rounded-md border border-zinc-100 bg-zinc-100 py-1.5 text-center font-mono text-[10px] font-medium text-zinc-950">
+          Playful
+        </span>
+        <span className="rounded-md border border-zinc-800 bg-zinc-900/70 py-1.5 text-center font-mono text-[10px] text-zinc-400">
+          Bouncy
+        </span>
+      </div>
+    ),
+  },
+  {
+    id: "ready",
+    title: "Ready to Ship",
+    content: (
+      <div className="flex items-center justify-between rounded-md border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 font-mono text-[11px] text-zinc-300">
+        <span>3 primitives bundled</span>
+        <span className="text-zinc-100">60fps</span>
+      </div>
+    ),
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/*  Live-on-Hover Helpers (mounted ONLY for the single active hovered card)   */
+/* -------------------------------------------------------------------------- */
+
+function LiveWarpGridPreview() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = (now - start) / 1000;
+      const maxScroll = Math.max(1, node.scrollHeight - node.clientHeight);
+      const wave = (1 - Math.cos(t * 2.1)) * 0.5;
+      node.scrollTop = wave * maxScroll;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <div ref={scrollRef} className="h-full w-full overflow-hidden">
+      <div className="relative h-[900px] w-full">
+        <div className="sticky top-0 h-[220px] w-full">
+          <WarpGrid
+            containerRef={scrollRef}
+            cellSize={32}
+            strength={22}
+            masked
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LiveScrollPortalPreview() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = Math.min((now - start) / 1100, 1);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const maxScroll = Math.max(1, node.scrollHeight - node.clientHeight);
+      node.scrollTop = eased * maxScroll * 0.82;
+      if (elapsed < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <div ref={scrollRef} className="relative h-full w-full overflow-hidden">
+      <ScrollPortal
+        containerRef={scrollRef}
+        scrollHeight="520px"
+        stickyClassName="h-[220px]"
+        initialInsetX={14}
+        initialInsetY={16}
+        initialRadius={18}
+        feel="snappy"
+        media={
+          <>
+            <Image
+              src="/showcase-bg.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover opacity-100"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15" />
+          </>
+        }
+      >
+        <p className="text-lg font-semibold tracking-tight text-white">
+          Motion with weight.
+        </p>
+      </ScrollPortal>
+    </div>
+  );
+}
+
+function LiveMorphStepperPreview() {
+  const [step, setStep] = React.useState(0);
+
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      setStep((prev) => (prev + 1) % MINI_STEPPER_STEPS.length);
+    }, 1500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="w-full max-w-[340px] px-4">
+      <MorphStepper
+        steps={MINI_STEPPER_STEPS}
+        step={step}
+        onStepChange={setStep}
+        indicator="numbers"
+        hideFooter
+        feel="snappy"
+        contentClassName="space-y-2.5 p-4"
+        className="border-zinc-800/90 bg-zinc-950/90"
+      />
+    </div>
+  );
+}
+
+function LiveAnticipationTogglePreview() {
+  const [checked, setChecked] = React.useState(false);
+
+  React.useEffect(() => {
+    const first = window.setTimeout(() => setChecked(true), 180);
+    const loop = window.setInterval(() => setChecked((prev) => !prev), 1500);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(loop);
+    };
+  }, []);
+
+  return (
+    <AnticipationToggle
+      checked={checked}
+      onCheckedChange={setChecked}
+      feel="playful"
+      size="lg"
+      aria-label="Toggle preview"
+    />
+  );
+}
+
+function LiveHopTabsPreview() {
+  const [value, setValue] = React.useState("design");
+
+  React.useEffect(() => {
+    const order = ["motion", "code", "design"];
+    let idx = 0;
+    const first = window.setTimeout(() => {
+      setValue(order[idx++ % order.length]);
+    }, 200);
+    const loop = window.setInterval(() => {
+      setValue(order[idx++ % order.length]);
+    }, 1350);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(loop);
+    };
+  }, []);
+
+  return (
+    <HopTabs
+      tabs={HOP_DEMO_TABS}
+      value={value}
+      onValueChange={setValue}
+      feel="playful"
+      size="sm"
+      aria-label="Tabs preview"
+    />
+  );
+}
+
+function LiveDotMenuPreview() {
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setOpen(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="flex h-full w-full items-start justify-center pt-5">
+      <DotMenu
+        items={DOT_MENU_ITEMS}
+        open={open}
+        onOpenChange={setOpen}
+        side="right"
+        feel="playful"
+      />
+    </div>
+  );
+}
+
+function LiveWipeMenuPreview() {
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setOpen(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+      <WipeMenu
+        contained
+        open={open}
+        onOpenChange={setOpen}
+        side="left"
+        drawerWidth="74%"
+        accentColor="#D4AF37"
+        feel="snappy"
+        items={WIPE_MENU_ITEMS}
+      />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Static Rest Thumbnails (zero canvas, zero rAF, zero running Motion loops) */
+/* -------------------------------------------------------------------------- */
+
+function StaticBackgroundDots() {
+  return (
+    <div
+      className="h-full w-full [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_80%)]"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle, rgba(255,255,255,0.22) 1.15px, transparent 1.15px)",
+        backgroundSize: "20px 20px",
+      }}
+    />
+  );
+}
+
+function StaticBackgroundElastic() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 320 200"
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full text-zinc-500/35 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_82%)]"
+    >
+      {[25, 55, 85, 115, 145, 175].map((y) => {
+        const bend = Math.abs(y - 100) < 40 ? (y < 100 ? -10 : 10) : 0;
+        return (
+          <path
+            key={`h-${y}`}
+            d={`M 0 ${y} Q 160 ${y + bend} 320 ${y}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        );
+      })}
+      {[40, 80, 120, 160, 200, 240, 280].map((x) => {
+        const bend = Math.abs(x - 160) < 50 ? (x < 160 ? -9 : x > 160 ? 9 : 0) : 0;
+        return (
+          <path
+            key={`v-${x}`}
+            d={`M ${x} 0 Q ${x + bend} 100 ${x} 200`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+function StaticBackgroundWarp() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 320 200"
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full text-zinc-500/35 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_82%)]"
+    >
+      {[28, 60, 96, 134, 172].map((y) => (
+        <path
+          key={`wh-${y}`}
+          d={`M 0 ${y} Q 160 ${y - 22} 320 ${y}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+      ))}
+      {[45, 95, 145, 195, 245, 295].map((x) => (
+        <line
+          key={`wv-${x}`}
+          x1={x}
+          y1="0"
+          x2={x}
+          y2="200"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+      ))}
+    </svg>
+  );
+}
+
+function StaticChromaWall() {
+  const columns = [
+    MINI_CHROMA_IMAGES.slice(0, 2),
+    MINI_CHROMA_IMAGES.slice(2, 4),
+    MINI_CHROMA_IMAGES.slice(4, 6),
+    MINI_CHROMA_IMAGES.slice(6, 8),
+  ];
+
+  return (
+    <div className="grid h-full w-full grid-cols-4 gap-2.5 px-4 py-2 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]">
+      {columns.map((col, colIndex) => (
+        <div
+          key={colIndex}
+          className={`flex flex-col gap-2.5 ${colIndex % 2 === 1 ? "-translate-y-4" : "translate-y-2"}`}
+        >
+          {col.map((img, idx) => (
+            <div
+              key={img.src}
+              className={`overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-inset ring-white/10 ${
+                img.aspectRatio === "portrait"
+                  ? "aspect-[3/4]"
+                  : img.aspectRatio === "landscape"
+                    ? "aspect-[4/3]"
+                    : "aspect-square"
+              }`}
+            >
+              {/* Native <img> keeps static preview lightweight without remotePatterns config. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className={`h-full w-full object-cover ${
+                  colIndex === 1 && idx === 0
+                    ? "grayscale-0"
+                    : "grayscale opacity-65"
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function StaticScrollPortal() {
+  return (
+    <div className="flex h-full w-full items-center justify-center p-6">
+      <div className="relative h-full w-full max-w-[340px] overflow-hidden rounded-2xl ring-1 ring-inset ring-white/15">
+        <Image
+          src="/showcase-bg.jpg"
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover opacity-100 scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+        <div className="relative z-10 flex h-full items-end justify-center pb-3">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-white/80">
+            Inset → Fullscreen
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StaticMorphStepper() {
+  return (
+    <div className="w-full max-w-[340px] px-4">
+      <div className="rounded-xl border border-zinc-800/90 bg-zinc-950/85 p-4">
+        <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-3">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-100 text-zinc-950">
+            <Check className="h-3 w-3" aria-hidden="true" />
+          </span>
+          <span className="h-px flex-1 bg-zinc-100" />
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-100 font-mono text-[10px] font-medium text-zinc-950">
+            2
+          </span>
+          <span className="h-px flex-1 bg-zinc-800" />
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-zinc-800 font-mono text-[10px] text-zinc-500">
+            3
+          </span>
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="h-2.5 w-24 rounded-full bg-zinc-200/90" />
+          <div className="grid grid-cols-3 gap-1.5 pt-1">
+            <span className="h-6 rounded-md border border-zinc-800 bg-zinc-900/70" />
+            <span className="h-6 rounded-md bg-zinc-100" />
+            <span className="h-6 rounded-md border border-zinc-800 bg-zinc-900/70" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StaticFallback({ title }: { title: string }) {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        }}
+      />
+      <span className="relative text-2xl font-bold tracking-tight text-zinc-200">
+        {title}
+      </span>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Main Bento Preview Switcher                                               */
+/* -------------------------------------------------------------------------- */
+
+export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
+  switch (slug) {
+    /* ----------------------------- Backgrounds ---------------------------- */
+    case "reactive-dot-grid":
+      return isLive ? (
+        <ReactiveDotGrid spacing={22} maxOffset={9} masked />
+      ) : (
+        <StaticBackgroundDots />
+      );
+
+    case "elastic-grid":
+      return isLive ? (
+        <ElasticGrid cellSize={32} strength={18} masked />
+      ) : (
+        <StaticBackgroundElastic />
+      );
+
+    case "warp-grid":
+      return isLive ? <LiveWarpGridPreview /> : <StaticBackgroundWarp />;
+
+    /* -------------------------------- Text -------------------------------- */
+    case "wash-text":
+      return isLive ? (
+        <WashText
+          as="p"
+          trigger="mount"
+          colors={SITE_WASH_COLORS}
+          duration={2}
+          className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl"
+        >
+          Diagonal
+        </WashText>
+      ) : (
+        <p className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          Dia<span className="text-[#D4AF37]">g</span>onal
+        </p>
+      );
+
+    case "chase-text":
+      return isLive ? (
+        <ChaseText
+          as="p"
+          text="Chase"
+          color="#D4AF37"
+          feel="snappy"
+          loop
+          loopDelay={850}
+          className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        />
+      ) : (
+        <p className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+          Ch<span className="text-[#D4AF37]">as</span>e
+        </p>
+      );
+
+    case "morph-text":
+      return isLive ? (
+        <MorphText
+          as="p"
+          texts={["Liquid", "Tactile", "Squash"]}
+          morphTime={0.75}
+          cooldownTime={0.85}
+          className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        />
+      ) : (
+        <p className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+          Liquid
+        </p>
+      );
+
+    case "velocity-text":
+      return isLive ? (
+        <VelocityText
+          texts={["Squash UI", "Tactile Motion"]}
+          baseVelocity={64}
+          skew={0}
+          separator=" · "
+          rowClassName="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        />
+      ) : (
+        <div className="flex w-full flex-col gap-1 overflow-hidden select-none">
+          <p className="whitespace-nowrap -translate-x-4 text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+            Squash UI <span className="opacity-30">·</span> Squash UI{" "}
+            <span className="opacity-30">·</span> Squash UI
+          </p>
+          <p className="whitespace-nowrap translate-x-6 text-4xl font-bold tracking-tight text-zinc-400 sm:text-5xl">
+            Tactile Motion <span className="opacity-30">·</span> Tactile Motion
+          </p>
+        </div>
+      );
+
+    case "peel-text":
+      return isLive ? (
+        <PeelText
+          as="p"
+          text="Unfold."
+          colors={["#D4AF37", "#3B82F6", "#F43F5E"]}
+          feel="snappy"
+          className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        />
+      ) : (
+        <p className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+          Unf<span className="text-[#3B82F6]">o</span>
+          <span className="text-[#D4AF37]">l</span>d.
+        </p>
+      );
+
+    case "bouncy-text":
+      return isLive ? (
+        <BouncyText
+          as="p"
+          text="Squash"
+          entrance="drop"
+          feel="playful"
+          washColors={SITE_WASH_COLORS}
+          className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        />
+      ) : (
+        <p className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+          Squash
+        </p>
+      );
+
+    case "squash-swap":
+      return isLive ? (
+        <p className="text-lg font-medium text-zinc-300">
+          Feels{" "}
+          <SquashSwap
+            words={["tactile", "elastic", "physical"]}
+            feel="playful"
+            interval={1100}
+            className="mx-1 text-base font-semibold"
+          />
+        </p>
+      ) : (
+        <p className="text-lg font-medium text-zinc-300">
+          Feels{" "}
+          <span className="mx-1 inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-base font-semibold text-zinc-950">
+            tactile
+          </span>
+        </p>
+      );
+
+    /* ------------------------------- Display ------------------------------ */
+    case "scroll-portal":
+      return isLive ? <LiveScrollPortalPreview /> : <StaticScrollPortal />;
+
+    case "chroma-wall":
+      return isLive ? (
+        <ChromaWall
+          images={MINI_CHROMA_IMAGES}
+          columns={4}
+          speed={32}
+          gap={10}
+          radius={10}
+          pauseOnHover={false}
+          dimOthers={false}
+          squish={false}
+          className="h-full w-full"
+        />
+      ) : (
+        <StaticChromaWall />
+      );
+
+    case "blob-loader":
+      return isLive ? (
+        <BlobLoader isLoading contained size={54} feel="playful" />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="inline-block h-12 w-12 rounded-full bg-zinc-100"
+        />
+      );
+
+    case "drop-badge":
+      return isLive ? (
+        <div className="flex items-center gap-2.5">
+          <DropBadge feel="playful" delay={0}>
+            New v1
+          </DropBadge>
+          <DropBadge feel="playful" variant="secondary" delay={0.08}>
+            60fps
+          </DropBadge>
+          <DropBadge feel="playful" dot delay={0.16} />
+        </div>
+      ) : (
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-6 items-center rounded-full bg-zinc-100 px-2.5 text-xs font-medium text-zinc-950">
+            New v1
+          </span>
+          <span className="inline-flex h-6 items-center rounded-full border border-zinc-800 bg-zinc-900 px-2.5 text-xs font-medium text-zinc-200">
+            60fps
+          </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-zinc-100" />
+        </div>
+      );
+
+    case "tilt-card":
+      return isLive ? (
+        <motion.div
+          initial={{ rotateX: 0, rotateY: 0 }}
+          animate={{ rotateX: 8, rotateY: -10 }}
+          transition={SPRINGS.playful}
+          style={{ perspective: 800 }}
+        >
+          <TiltCard
+            feel="playful"
+            className="flex h-28 w-44 flex-col justify-between border-zinc-700 bg-zinc-900/90 p-4"
+          >
+            <span className="h-2 w-10 rounded-full bg-zinc-700" />
+            <div className="space-y-1.5">
+              <span className="block h-2.5 w-20 rounded-full bg-zinc-200" />
+              <span className="block h-2 w-28 rounded-full bg-zinc-600" />
+            </div>
+          </TiltCard>
+        </motion.div>
+      ) : (
+        <div className="flex h-28 w-44 flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4">
+          <span className="h-2 w-10 rounded-full bg-zinc-800" />
+          <div className="space-y-1.5">
+            <span className="block h-2.5 w-20 rounded-full bg-zinc-300" />
+            <span className="block h-2 w-28 rounded-full bg-zinc-700" />
+          </div>
+        </div>
+      );
+
+    /* -------------------------- Buttons & Controls ------------------------ */
+    case "morph-stepper":
+      return isLive ? <LiveMorphStepperPreview /> : <StaticMorphStepper />;
+
+    case "squash-button":
+      return isLive ? (
+        <motion.div
+          initial={{ scaleX: 1.09, scaleY: 0.88 }}
+          animate={{ scaleX: 1, scaleY: 1 }}
+          transition={SPRINGS.playful}
+          className="origin-bottom"
+        >
+          <SquashButton feel="playful" variant="primary" size="md">
+            Press me
+          </SquashButton>
+        </motion.div>
+      ) : (
+        <span className="inline-flex h-10 items-center rounded-lg border border-zinc-200 bg-zinc-100 px-4 text-sm font-medium text-zinc-950">
+          Press me
+        </span>
+      );
+
+    case "hold-button":
+      return isLive ? (
+        <motion.div
+          initial={{ scaleX: 1.05, scaleY: 0.94 }}
+          animate={{ scaleX: 1, scaleY: 1 }}
+          transition={SPRINGS.snappy}
+          className="origin-bottom"
+        >
+          <HoldButton feel="playful" duration={800}>
+            Hold to confirm
+          </HoldButton>
+        </motion.div>
+      ) : (
+        <span className="relative inline-flex h-10 items-center overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 px-4 text-sm font-medium text-zinc-100">
+          <span className="absolute inset-y-0 left-0 w-1/3 bg-zinc-100/15" />
+          <span className="relative">Hold to confirm</span>
+        </span>
+      );
+
+    case "pop-copy-button":
+      return isLive ? (
+        <PopCopyButton
+          value="npx shadcn@latest add DevTamem/squash-ui/squash-button"
+          label="Copy CLI"
+          feel="playful"
+        />
+      ) : (
+        <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-200">
+          <Copy className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+          <span>Copy CLI</span>
+        </span>
+      );
+
+    case "anticipation-toggle":
+      return isLive ? (
+        <LiveAnticipationTogglePreview />
+      ) : (
+        <span className="inline-flex h-8 w-14 items-center rounded-full border border-zinc-700 bg-zinc-900 p-1">
+          <span className="h-6 w-6 rounded-full bg-zinc-200" />
+        </span>
+      );
+
+    case "hop-tabs":
+      return isLive ? (
+        <LiveHopTabsPreview />
+      ) : (
+        <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900/70 p-1 text-xs">
+          <span className="rounded-md bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950">
+            Design
+          </span>
+          <span className="px-2.5 py-1 text-zinc-400">Motion</span>
+          <span className="px-2.5 py-1 text-zinc-400">Code</span>
+        </div>
+      );
+
+    case "dot-menu":
+      return isLive ? (
+        <LiveDotMenuPreview />
+      ) : (
+        <div className="flex flex-col items-center gap-2">
+          <span className="inline-flex h-9 w-9 flex-col items-center justify-center gap-[3px] rounded-full border border-zinc-800 bg-zinc-900">
+            <span className="h-[3.5px] w-[3.5px] rounded-full bg-zinc-200" />
+            <span className="h-[3.5px] w-[3.5px] rounded-full bg-zinc-200" />
+            <span className="h-[3.5px] w-[3.5px] rounded-full bg-zinc-200" />
+          </span>
+        </div>
+      );
+
+    case "wipe-menu":
+      return isLive ? (
+        <LiveWipeMenuPreview />
+      ) : (
+        <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-100">
+          <span className="flex flex-col gap-1">
+            <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
+            <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
+          </span>
+          <span>Menu</span>
+        </span>
+      );
+
+    default:
+      return <StaticFallback title={title} />;
+  }
+}
