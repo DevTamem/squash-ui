@@ -20,7 +20,7 @@ export function ScrollPortalDemo() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+      <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         <div
           ref={scrollRef}
           className="relative h-full w-full overflow-y-auto overscroll-contain"
@@ -63,17 +63,17 @@ export function ScrollPortalDemo() {
             </div>
           </ScrollPortal>
 
-          <div className="flex h-[240px] flex-col items-center justify-center gap-2 border-t border-zinc-800/80 bg-zinc-950 px-6 text-center">
+          <div className="flex h-[240px] flex-col items-center justify-center gap-2 border-t border-zinc-200 bg-white px-6 text-center dark:border-zinc-800/80 dark:bg-zinc-950">
             <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
               Unpinned
             </span>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               You&apos;ve passed the portal — normal scrolling resumes.
             </p>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-zinc-950/70 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
+        <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-2.5 py-1 font-mono text-[10px] text-zinc-700 backdrop-blur-md dark:border-white/15 dark:bg-zinc-950/70 dark:text-zinc-200">
           <ArrowDown className="h-3 w-3" aria-hidden="true" />
           <span>Scroll inside frame</span>
         </div>

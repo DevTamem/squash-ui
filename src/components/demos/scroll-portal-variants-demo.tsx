@@ -53,7 +53,7 @@ export function ScrollPortalVariantsDemo() {
   const scrollRef = React.useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative h-[320px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+    <div className="relative h-[320px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
       <div
         ref={scrollRef}
         className="relative h-full w-full overflow-y-auto overscroll-contain"
