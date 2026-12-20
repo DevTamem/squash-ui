@@ -33,6 +33,8 @@ import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
 import { SquashSwapVariantsDemo } from "@/components/demos/squash-swap-variants-demo";
 import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
+import { WarpGridDemo } from "@/components/demos/warp-grid-demo";
+import { WarpGridVariantsDemo } from "@/components/demos/warp-grid-variants-demo";
 import { WashTextDemo } from "@/components/demos/wash-text-demo";
 import { WashTextVariantsDemo } from "@/components/demos/wash-text-variants-demo";
 import { WipeMenuDemo } from "@/components/demos/wipe-menu-demo";
@@ -228,6 +230,17 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "elastic-grid-variants-demo.tsx",
       description:
         "Denser unmasked structural mesh with increased cursor bend strength.",
+    },
+  },
+  "warp-grid": {
+    main: WarpGridDemo,
+    showFeelToggle: false,
+    example: {
+      component: WarpGridVariantsDemo,
+      filePath: "src/components/demos/warp-grid-variants-demo.tsx",
+      filename: "warp-grid-variants-demo.tsx",
+      description:
+        "Full-bleed unmasked scroll warp using containerRef (omit containerRef to track window.scrollY on full pages).",
     },
   },
 };

@@ -1332,6 +1332,66 @@ export const COMPONENTS: ComponentDoc[] = [
       "4. Preserve the 1-cell overscan perimeter, damped spring rebound, batched rest-line rendering with local cursor brightening, DPR capping at 2, ResizeObserver, `prefers-reduced-motion: reduce` static grid fallback, and idle-sleep `requestAnimationFrame` loop.",
     ].join("\n"),
   },
+  {
+    slug: "warp-grid",
+    title: "WarpGrid",
+    description:
+      "A lightweight HTML5 canvas line grid that physically bends, stretches, and bows with scroll velocity before springing smoothly back to flat straight lines.",
+    category: "Backgrounds",
+    filePath: "src/registry/components/warp-grid.tsx",
+    dependencies: ["clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable element ref. Defaults to tracking `window.scrollY`; pass a ref to track `containerRef.current.scrollTop` inside nested scrollable containers.",
+      },
+      {
+        name: "cellSize",
+        type: "number",
+        defaultValue: "44",
+        description:
+          "Spacing in pixels between horizontal and vertical grid lines at rest.",
+      },
+      {
+        name: "lineWidth",
+        type: "number",
+        defaultValue: "1",
+        description: "Stroke width in pixels for rendered grid lines.",
+      },
+      {
+        name: "strength",
+        type: "number",
+        defaultValue: "28",
+        description:
+          "Maximum vertical quadratic bow displacement in pixels during fast scrolling.",
+      },
+      {
+        name: "masked",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Applies a soft radial CSS mask that fades the line grid smoothly toward the container edges.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional utility classes merged onto the canvas element via cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate WarpGrid from Squash UI into this project:",
+      "1. Ensure `clsx` and `tailwind-merge` are installed (no `motion` required).",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/warp-grid.tsx` unchanged.",
+      "3. For full-page backgrounds tracking `window.scrollY`, mount `<WarpGrid className=\"fixed inset-0 -z-10\" />`; for nested scrollable containers, pass `containerRef={scrollRef}` inside a sticky backdrop layer.",
+      "4. Preserve DPR capping at 2, ResizeObserver, light/dark MutationObserver detection, `prefers-reduced-motion: reduce` static fallback, overscan rows, and the idle-sleep `requestAnimationFrame` loop.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentsByCategory(): ComponentCategoryGroup[] {

@@ -106,6 +106,11 @@ const COMPONENT_METADATA = {
     description:
       "A lightweight HTML5 canvas line grid that bends radially around the cursor like a taut rubber mesh and rebounds smoothly back to crisp straight lines.",
   },
+  "warp-grid": {
+    title: "WarpGrid",
+    description:
+      "A lightweight HTML5 canvas line grid that physically bends, stretches, and bows with scroll velocity before springing smoothly back to flat straight lines.",
+  },
 };
 
 function readNormalized(filePath) {
