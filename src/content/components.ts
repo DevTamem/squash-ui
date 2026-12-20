@@ -1268,6 +1268,88 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "velocity-text",
+    title: "VelocityText",
+    description:
+      "An infinite horizontal marquee that drifts calmly at rest, accelerates and skews smoothly with scroll velocity, and reverses direction when scrolling up.",
+    category: "Text",
+    filePath: "src/registry/components/velocity-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "texts",
+        type: "string[]",
+        defaultValue: "required",
+        description:
+          "Array of strings rendered as infinite scrolling rows; even and odd rows automatically drift in opposing directions.",
+      },
+      {
+        name: "baseVelocity",
+        type: "number",
+        defaultValue: "48",
+        description:
+          "Base horizontal drift speed in pixels per second at rest. Set to `0` so text moves only while scrolling.",
+      },
+      {
+        name: "velocityFactor",
+        type: "number",
+        defaultValue: "4",
+        description:
+          "Multiplier controlling how strongly scroll speed boosts marquee travel speed.",
+      },
+      {
+        name: "skew",
+        type: "number",
+        defaultValue: "6",
+        description:
+          "Maximum subtle `skewX` angle in degrees during fast scrolls. Set to `0` to disable velocity skew.",
+      },
+      {
+        name: "separator",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          'Optional subtle separator rendered between repeated copies (e.g. `" · "` or `" — "`).',
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Selects the critically damped velocity smoothing spring derived from `SPRINGS[feel]`.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Utility classes merged onto the outer wrapper containing all marquee rows.",
+      },
+      {
+        name: "rowClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography classes applied to each scrolling row (font size, weight, tracking, color).",
+      },
+    ],
+    agentPrompt: [
+      "Integrate VelocityText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/velocity-text.tsx` unchanged.",
+      "3. For full-page scroll tracking, render `<VelocityText texts={[\"Squash UI\", \"Tactile Motion\"]} separator=\" · \" rowClassName=\"text-5xl font-bold tracking-tight\" />`; pass `containerRef={scrollRef}` inside nested scrollable containers.",
+      "4. Preserve ResizeObserver dynamic copy measurement, pixel-exact modulo wrapping via `useMotionValue`/`useTransform`, critically damped scroll-velocity smoothing, `useInView` off-screen pausing, single `sr-only` text with `aria-hidden=\"true\"` marquee tracks, and `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "reactive-dot-grid",
     title: "ReactiveDotGrid",
     description:

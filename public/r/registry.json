@@ -106,6 +106,12 @@
       "description": "A 3D cursor-tracking card container driven by motion values and springs with a subtle physical press thud."
     },
     {
+      "name": "velocity-text",
+      "type": "registry:ui",
+      "title": "VelocityText",
+      "description": "An infinite horizontal marquee that drifts calmly at rest, accelerates and skews smoothly with scroll velocity, and reverses direction when scrolling up."
+    },
+    {
       "name": "warp-grid",
       "type": "registry:ui",
       "title": "WarpGrid",

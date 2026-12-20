@@ -345,6 +345,27 @@
       ]
     },
     {
+      "name": "velocity-text",
+      "type": "registry:ui",
+      "title": "VelocityText",
+      "description": "An infinite horizontal marquee that drifts calmly at rest, accelerates and skews smoothly with scroll velocity, and reverses direction when scrolling up.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/velocity-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/velocity-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "warp-grid",
       "type": "registry:ui",
       "title": "WarpGrid",

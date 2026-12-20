@@ -35,6 +35,8 @@ import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
 import { SquashSwapVariantsDemo } from "@/components/demos/squash-swap-variants-demo";
 import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { TiltCardVariantsDemo } from "@/components/demos/tilt-card-variants-demo";
+import { VelocityTextDemo } from "@/components/demos/velocity-text-demo";
+import { VelocityTextVariantsDemo } from "@/components/demos/velocity-text-variants-demo";
 import { WarpGridDemo } from "@/components/demos/warp-grid-demo";
 import { WarpGridVariantsDemo } from "@/components/demos/warp-grid-variants-demo";
 import { WashTextDemo } from "@/components/demos/wash-text-demo";
@@ -191,6 +193,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "morph-text-variants-demo.tsx",
       description:
         "Inline headline morph paired with a faster cadence subtitle—each instance gets an isolated SVG filter ID via useId().",
+    },
+  },
+  "velocity-text": {
+    main: VelocityTextDemo,
+    example: {
+      component: VelocityTextVariantsDemo,
+      filePath: "src/components/demos/velocity-text-variants-demo.tsx",
+      filename: "velocity-text-variants-demo.tsx",
+      description:
+        "Scroll-only mode (baseVelocity={0}) inside a nested containerRef—omit containerRef to track full-page window scroll.",
     },
   },
   "dot-menu": {
