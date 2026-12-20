@@ -25,6 +25,8 @@ import { MorphStepperDemo } from "@/components/demos/morph-stepper-demo";
 import { MorphStepperVariantsDemo } from "@/components/demos/morph-stepper-variants-demo";
 import { MorphTextDemo } from "@/components/demos/morph-text-demo";
 import { MorphTextVariantsDemo } from "@/components/demos/morph-text-variants-demo";
+import { PeelTextDemo } from "@/components/demos/peel-text-demo";
+import { PeelTextVariantsDemo } from "@/components/demos/peel-text-variants-demo";
 import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { ReactiveDotGridDemo } from "@/components/demos/reactive-dot-grid-demo";
@@ -203,6 +205,17 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "velocity-text-variants-demo.tsx",
       description:
         "Scroll-only mode (baseVelocity={0}) inside a nested containerRef—omit containerRef to track full-page window scroll.",
+    },
+  },
+  "peel-text": {
+    main: PeelTextDemo,
+    showFeelToggle: false,
+    example: {
+      component: PeelTextVariantsDemo,
+      filePath: "src/components/demos/peel-text-variants-demo.tsx",
+      filename: "peel-text-variants-demo.tsx",
+      description:
+        "Two-color gold-to-blue unfold from the left paired with a delayed three-color mint unfold from the right.",
     },
   },
   "dot-menu": {

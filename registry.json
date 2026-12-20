@@ -243,6 +243,27 @@
       ]
     },
     {
+      "name": "peel-text",
+      "type": "registry:ui",
+      "title": "PeelText",
+      "description": "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/peel-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/peel-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",

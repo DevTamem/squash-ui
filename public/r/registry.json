@@ -76,6 +76,12 @@
       "description": "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp."
     },
     {
+      "name": "peel-text",
+      "type": "registry:ui",
+      "title": "PeelText",
+      "description": "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text."
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",
