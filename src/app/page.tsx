@@ -87,6 +87,7 @@ export default function Home() {
                   id="philosophy-heading"
                   trigger="inView"
                   colors={SITE_WASH_COLORS}
+                  duration={3}
                   className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
                 >
                   Real animation principles, not generic ease-in-out
@@ -127,6 +128,7 @@ export default function Home() {
                   as="h2"
                   trigger="inView"
                   colors={SITE_WASH_COLORS}
+                  duration={3}
                   className="text-xl font-semibold tracking-tight text-zinc-100"
                 >
                   Copy directly or install via shadcn CLI

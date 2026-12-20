@@ -68,6 +68,7 @@ export function LandingPlayground() {
               id="playground-heading"
               trigger="inView"
               colors={SITE_WASH_COLORS}
+              duration={3}
               className="text-2xl font-semibold tracking-tight text-zinc-100"
             >
               Feel the springs right here
