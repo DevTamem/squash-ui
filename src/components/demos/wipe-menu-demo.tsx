@@ -2,13 +2,21 @@
 
 import * as React from "react";
 
-import { usePreviewFeel } from "@/components/docs/preview-context";
+import {
+  FEEL_OPTIONS,
+  PlaygroundControls,
+  PlaygroundSegmented,
+  PlaygroundStage,
+  PlaygroundSwatches,
+  PlaygroundSwitch,
+} from "@/components/docs/playground-controls";
 import { cn } from "@/lib/utils";
 import {
   WipeMenu,
   type WipeMenuItem,
   type WipeMenuSide,
 } from "@/registry/components/wipe-menu";
+import type { SpringFeel } from "@/registry/lib/springs";
 
 interface MockTab {
   id: string;
@@ -54,18 +62,38 @@ const MOCK_TABS: MockTab[] = [
     kicker: "04 · Inquiries",
     headline: "Let’s build something memorable.",
     summary:
-      "Try switching side between left and right or changing the spring feel preset in the toolbar above.",
+      "Toggle side, accent color, or contained mode below to test scoped vs full-viewport wipes.",
   },
 ];
 
-const SIDES: { label: string; value: WipeMenuSide }[] = [
-  { label: "side: left", value: "left" },
-  { label: "side: right", value: "right" },
+const SIDE_OPTIONS: readonly { value: WipeMenuSide; label: string }[] = [
+  { value: "left", label: "Left" },
+  { value: "right", label: "Right" },
 ];
 
+const ACCENT_OPTIONS = [
+  { value: "#D4AF37", label: "Gold", swatches: ["#D4AF37"] },
+  { value: "#3B82F6", label: "Blue", swatches: ["#3B82F6"] },
+  { value: "#10B981", label: "Emerald", swatches: ["#10B981"] },
+  { value: "#F43F5E", label: "Rose", swatches: ["#F43F5E"] },
+] as const;
+
+type AccentColor = (typeof ACCENT_OPTIONS)[number]["value"];
+
+const DEFAULTS = {
+  feel: "snappy" as SpringFeel,
+  side: "left" as WipeMenuSide,
+  accentColor: "#D4AF37" as AccentColor,
+  contained: true,
+};
+
 export function WipeMenuDemo() {
-  const feel = usePreviewFeel();
-  const [side, setSide] = React.useState<WipeMenuSide>("left");
+  const [feel, setFeel] = React.useState<SpringFeel>(DEFAULTS.feel);
+  const [side, setSide] = React.useState<WipeMenuSide>(DEFAULTS.side);
+  const [accentColor, setAccentColor] = React.useState<AccentColor>(
+    DEFAULTS.accentColor
+  );
+  const [contained, setContained] = React.useState(DEFAULTS.contained);
   const [activeTabId, setActiveTabId] = React.useState<string>("home");
 
   const activeTab =
@@ -82,71 +110,92 @@ export function WipeMenuDemo() {
     []
   );
 
+  const isDirty =
+    feel !== DEFAULTS.feel ||
+    side !== DEFAULTS.side ||
+    accentColor !== DEFAULTS.accentColor ||
+    contained !== DEFAULTS.contained;
+
+  function handleReset() {
+    setFeel(DEFAULTS.feel);
+    setSide(DEFAULTS.side);
+    setAccentColor(DEFAULTS.accentColor);
+    setContained(DEFAULTS.contained);
+  }
+
   return (
-    <div className="flex w-full max-w-2xl flex-col items-center gap-4">
-      <div
-        role="group"
-        aria-label="Drawer side"
-        className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900/60"
-      >
-        {SIDES.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={side === option.value}
-            onClick={() => setSide(option.value)}
+    <>
+      <PlaygroundStage>
+        <div className="relative h-[420px] w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+          <div
             className={cn(
-              "rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-              side === option.value
-                ? "bg-white text-zinc-950 dark:bg-zinc-800 dark:text-zinc-100"
-                : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+              "flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800/80",
+              side === "right" && "flex-row-reverse"
             )}
           >
-            {option.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Framed mock viewport using contained={true} */}
-      <div className="relative h-[440px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <div
-          className={cn(
-            "flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800/80",
-            side === "right" && "flex-row-reverse"
-          )}
-        >
-          <WipeMenu
-            items={items}
-            side={side}
-            feel={feel}
-            contained
-            drawerWidth={280}
-          />
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-            <span
-              className="h-2 w-2 rounded-full transition-colors"
-              style={{ backgroundColor: activeTab.color }}
-              aria-hidden="true"
+            <WipeMenu
+              items={items}
+              side={side}
+              accentColor={accentColor}
+              feel={feel}
+              contained={contained}
+              drawerWidth={contained ? 280 : 380}
             />
-            <span>{activeTab.label}</span>
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <span
+                className="h-2 w-2 rounded-full transition-colors"
+                style={{ backgroundColor: activeTab.color }}
+                aria-hidden="true"
+              />
+              <span>{activeTab.label}</span>
+            </div>
+          </div>
+
+          <div className="flex h-[calc(100%-61px)] flex-col justify-center px-6 py-8 text-left sm:px-10">
+            <p
+              className="font-mono text-xs uppercase tracking-wider"
+              style={{ color: activeTab.color }}
+            >
+              {activeTab.kicker}
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-3xl">
+              {activeTab.headline}
+            </h3>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {activeTab.summary}
+            </p>
           </div>
         </div>
+      </PlaygroundStage>
 
-        <div className="flex h-[calc(100%-61px)] flex-col justify-center px-6 py-8 text-left sm:px-10">
-          <p
-            className="font-mono text-xs uppercase tracking-wider"
-            style={{ color: activeTab.color }}
-          >
-            {activeTab.kicker}
-          </p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-3xl">
-            {activeTab.headline}
-          </h3>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {activeTab.summary}
-          </p>
-        </div>
-      </div>
-    </div>
+      <PlaygroundControls onReset={handleReset} isDirty={isDirty}>
+        <PlaygroundSegmented
+          label="feel"
+          value={feel}
+          onChange={setFeel}
+          options={FEEL_OPTIONS}
+        />
+        <PlaygroundSegmented
+          label="side"
+          value={side}
+          onChange={setSide}
+          options={SIDE_OPTIONS}
+        />
+        <PlaygroundSwitch
+          label="contained"
+          checked={contained}
+          onCheckedChange={setContained}
+          trueLabel="Frame"
+          falseLabel="Full viewport"
+        />
+        <PlaygroundSwatches
+          label="accentColor"
+          value={accentColor}
+          onChange={setAccentColor}
+          options={ACCENT_OPTIONS}
+          className="sm:col-span-2 lg:col-span-3"
+        />
+      </PlaygroundControls>
+    </>
   );
 }

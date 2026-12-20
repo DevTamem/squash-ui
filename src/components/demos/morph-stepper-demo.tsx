@@ -2,7 +2,13 @@
 
 import * as React from "react";
 
-import { usePreviewFeel } from "@/components/docs/preview-context";
+import {
+  FEEL_OPTIONS,
+  PlaygroundControls,
+  PlaygroundSegmented,
+  PlaygroundStage,
+  PlaygroundSwitch,
+} from "@/components/docs/playground-controls";
 import { cn } from "@/lib/utils";
 import {
   MorphStepper,
@@ -10,11 +16,15 @@ import {
   type MorphStepperStep,
 } from "@/registry/components/morph-stepper";
 import { SquashButton } from "@/registry/components/squash-button";
+import type { SpringFeel } from "@/registry/lib/springs";
 
-const INDICATORS: { label: string; value: MorphStepperIndicator }[] = [
-  { label: "numbers", value: "numbers" },
-  { label: "bar", value: "bar" },
-  { label: "dots", value: "dots" },
+const INDICATOR_OPTIONS: readonly {
+  value: MorphStepperIndicator;
+  label: string;
+}[] = [
+  { value: "numbers", label: "Numbers" },
+  { value: "bar", label: "Bar" },
+  { value: "dots", label: "Dots" },
 ];
 
 const ROLE_OPTIONS = [
@@ -35,10 +45,24 @@ const ROLE_OPTIONS = [
   },
 ] as const;
 
+const DEFAULTS = {
+  feel: "snappy" as SpringFeel,
+  indicator: "numbers" as MorphStepperIndicator,
+  allowStepClick: true,
+  asyncValidation: false,
+};
+
 export function MorphStepperDemo() {
-  const feel = usePreviewFeel();
-  const [indicator, setIndicator] =
-    React.useState<MorphStepperIndicator>("numbers");
+  const [feel, setFeel] = React.useState<SpringFeel>(DEFAULTS.feel);
+  const [indicator, setIndicator] = React.useState<MorphStepperIndicator>(
+    DEFAULTS.indicator
+  );
+  const [allowStepClick, setAllowStepClick] = React.useState(
+    DEFAULTS.allowStepClick
+  );
+  const [asyncValidation, setAsyncValidation] = React.useState(
+    DEFAULTS.asyncValidation
+  );
   const [step, setStep] = React.useState(0);
   const [name, setName] = React.useState("");
   const [nameError, setNameError] = React.useState<string | null>(null);
@@ -47,6 +71,12 @@ export function MorphStepperDemo() {
 
   const selectedRole =
     ROLE_OPTIONS.find((item) => item.id === role) ?? ROLE_OPTIONS[0];
+
+  const isDirty =
+    feel !== DEFAULTS.feel ||
+    indicator !== DEFAULTS.indicator ||
+    allowStepClick !== DEFAULTS.allowStepClick ||
+    asyncValidation !== DEFAULTS.asyncValidation;
 
   const steps: MorphStepperStep[] = [
     {
@@ -82,7 +112,9 @@ export function MorphStepperDemo() {
             </p>
           ) : (
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Try clicking Continue empty to see onBeforeNext block progression.
+              {asyncValidation
+                ? "Async validation simulates a 500ms check before advancing."
+                : "Try clicking Continue empty to see onBeforeNext block progression."}
             </p>
           )}
         </div>
@@ -145,7 +177,10 @@ export function MorphStepperDemo() {
     },
   ];
 
-  function handleBeforeNext(currentStep: number) {
+  async function handleBeforeNext(currentStep: number) {
+    if (asyncValidation) {
+      await new Promise((resolve) => window.setTimeout(resolve, 500));
+    }
     if (currentStep === 0 && name.trim().length === 0) {
       setNameError("Please enter your name to continue.");
       return false;
@@ -154,7 +189,7 @@ export function MorphStepperDemo() {
     return true;
   }
 
-  function handleReset() {
+  function handleReplayFlow() {
     setCompleted(false);
     setStep(0);
     setName("");
@@ -162,79 +197,99 @@ export function MorphStepperDemo() {
     setRole(ROLE_OPTIONS[0].id);
   }
 
-  return (
-    <div className="flex w-full max-w-md flex-col items-center gap-4">
-      <div
-        role="group"
-        aria-label="Step indicator style"
-        className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900/60"
-      >
-        {INDICATORS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={indicator === option.value}
-            onClick={() => setIndicator(option.value)}
-            className={cn(
-              "rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-              indicator === option.value
-                ? "bg-white text-zinc-950 dark:bg-zinc-800 dark:text-zinc-100"
-                : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
-            )}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+  function handleReset() {
+    setFeel(DEFAULTS.feel);
+    setIndicator(DEFAULTS.indicator);
+    setAllowStepClick(DEFAULTS.allowStepClick);
+    setAsyncValidation(DEFAULTS.asyncValidation);
+  }
 
-      {completed ? (
-        <div className="flex w-full flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2.5 6.25L4.85 8.5L9.5 3.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <div className="space-y-1">
-            <p className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
-              Welcome, {name.trim() || "Ada"}
-            </p>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Workspace configured for {selectedRole.title}.
-            </p>
-          </div>
-          <SquashButton
-            size="sm"
-            variant="secondary"
-            feel={feel}
-            onClick={handleReset}
-          >
-            Reset demo
-          </SquashButton>
+  return (
+    <>
+      <PlaygroundStage>
+        <div className="w-full max-w-md">
+          {completed ? (
+            <div className="flex w-full flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 6.25L4.85 8.5L9.5 3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <div className="space-y-1">
+                <p className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
+                  Welcome, {name.trim() || "Ada"}
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  Workspace configured for {selectedRole.title}.
+                </p>
+              </div>
+              <SquashButton
+                size="sm"
+                variant="secondary"
+                feel={feel}
+                onClick={handleReplayFlow}
+              >
+                Start over
+              </SquashButton>
+            </div>
+          ) : (
+            <MorphStepper
+              steps={steps}
+              step={step}
+              onStepChange={setStep}
+              onBeforeNext={handleBeforeNext}
+              onComplete={() => setCompleted(true)}
+              indicator={indicator}
+              allowStepClick={allowStepClick}
+              feel={feel}
+            />
+          )}
         </div>
-      ) : (
-        <MorphStepper
-          steps={steps}
-          step={step}
-          onStepChange={setStep}
-          onBeforeNext={handleBeforeNext}
-          onComplete={() => setCompleted(true)}
-          indicator={indicator}
-          allowStepClick
-          feel={feel}
+      </PlaygroundStage>
+
+      <PlaygroundControls
+        onReset={handleReset}
+        isDirty={isDirty}
+        onReplay={handleReplayFlow}
+        replayLabel="Restart"
+      >
+        <PlaygroundSegmented
+          label="feel"
+          value={feel}
+          onChange={setFeel}
+          options={FEEL_OPTIONS}
         />
-      )}
-    </div>
+        <PlaygroundSegmented
+          label="indicator"
+          value={indicator}
+          onChange={setIndicator}
+          options={INDICATOR_OPTIONS}
+        />
+        <PlaygroundSwitch
+          label="allowStepClick"
+          checked={allowStepClick}
+          onCheckedChange={setAllowStepClick}
+        />
+        <PlaygroundSwitch
+          label="async validation"
+          checked={asyncValidation}
+          onCheckedChange={setAsyncValidation}
+          trueLabel="500ms hook"
+          falseLabel="Sync"
+        />
+      </PlaygroundControls>
+    </>
   );
 }

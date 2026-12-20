@@ -2,7 +2,14 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import {
+  FEEL_OPTIONS,
+  PlaygroundControls,
+  PlaygroundSegmented,
+  PlaygroundSlider,
+  PlaygroundStage,
+  PlaygroundSwitch,
+} from "@/components/docs/playground-controls";
 import {
   ChromaWall,
   type ChromaWallImage,
@@ -73,139 +80,98 @@ const DEMO_IMAGES: ChromaWallImage[] = [
   },
 ];
 
-const COLUMN_OPTIONS = [3, 4, 5] as const;
-const SPEED_OPTIONS = [0, 28, 55] as const;
-const FEEL_OPTIONS: { value: SpringFeel; label: string }[] = [
-  { value: "snappy", label: "Snappy" },
-  { value: "playful", label: "Playful" },
-  { value: "bouncy", label: "Bouncy" },
+const COLUMN_OPTIONS: readonly { value: number; label: string }[] = [
+  { value: 3, label: "3" },
+  { value: 4, label: "4" },
+  { value: 5, label: "5" },
 ];
 
+const DEFAULTS = {
+  columns: 4,
+  speed: 28,
+  squish: true,
+  dimOthers: true,
+  feel: "playful" as SpringFeel,
+};
+
 export function ChromaWallDemo() {
-  const [columns, setColumns] = React.useState<number>(4);
-  const [speed, setSpeed] = React.useState<number>(28);
-  const [squish, setSquish] = React.useState<boolean>(true);
-  const [dimOthers, setDimOthers] = React.useState<boolean>(true);
-  const [feel, setFeel] = React.useState<SpringFeel>("playful");
+  const [columns, setColumns] = React.useState(DEFAULTS.columns);
+  const [speed, setSpeed] = React.useState(DEFAULTS.speed);
+  const [squish, setSquish] = React.useState(DEFAULTS.squish);
+  const [dimOthers, setDimOthers] = React.useState(DEFAULTS.dimOthers);
+  const [feel, setFeel] = React.useState<SpringFeel>(DEFAULTS.feel);
+  const [selectedLabel, setSelectedLabel] = React.useState<string | null>(null);
+
+  const isDirty =
+    columns !== DEFAULTS.columns ||
+    speed !== DEFAULTS.speed ||
+    squish !== DEFAULTS.squish ||
+    dimOthers !== DEFAULTS.dimOthers ||
+    feel !== DEFAULTS.feel;
+
+  function handleReset() {
+    setColumns(DEFAULTS.columns);
+    setSpeed(DEFAULTS.speed);
+    setSquish(DEFAULTS.squish);
+    setDimOthers(DEFAULTS.dimOthers);
+    setFeel(DEFAULTS.feel);
+  }
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <ChromaWall
-          images={DEMO_IMAGES}
-          columns={columns}
-          speed={speed}
-          squish={squish}
-          dimOthers={dimOthers}
-          feel={feel}
-          className="h-[520px] w-full"
+    <>
+      <PlaygroundStage>
+        <div className="relative w-full overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+          <ChromaWall
+            images={DEMO_IMAGES}
+            columns={columns}
+            speed={speed}
+            squish={squish}
+            dimOthers={dimOthers}
+            feel={feel}
+            onImageClick={(image) => setSelectedLabel(image.alt)}
+            className="h-[520px] w-full"
+          />
+          {selectedLabel ? (
+            <div className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-full border border-zinc-200/80 bg-white/85 px-3 py-1 font-mono text-[11px] text-zinc-700 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-200">
+              Selected: {selectedLabel}
+            </div>
+          ) : null}
+        </div>
+      </PlaygroundStage>
+
+      <PlaygroundControls onReset={handleReset} isDirty={isDirty}>
+        <PlaygroundSegmented
+          label="feel"
+          value={feel}
+          onChange={setFeel}
+          options={FEEL_OPTIONS}
         />
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-              columns
-            </span>
-            <div className="inline-flex items-center gap-1">
-              {COLUMN_OPTIONS.map((count) => (
-                <button
-                  key={count}
-                  type="button"
-                  aria-pressed={columns === count}
-                  onClick={() => setColumns(count)}
-                  className={cn(
-                    "inline-flex h-7 w-7 items-center justify-center rounded-md border font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                    columns === count
-                      ? "border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                      : "border-zinc-300 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                  )}
-                >
-                  {count}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-              speed
-            </span>
-            <div className="inline-flex items-center gap-1">
-              {SPEED_OPTIONS.map((val) => (
-                <button
-                  key={val}
-                  type="button"
-                  aria-pressed={speed === val}
-                  onClick={() => setSpeed(val)}
-                  className={cn(
-                    "inline-flex h-7 items-center rounded-md border px-2 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                    speed === val
-                      ? "border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                      : "border-zinc-300 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                  )}
-                >
-                  {val}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-pressed={squish}
-              onClick={() => setSquish((prev) => !prev)}
-              className={cn(
-                "inline-flex h-7 items-center rounded-md border px-2.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                squish
-                  ? "border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                  : "border-zinc-300 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-              )}
-            >
-              squish: {squish ? "on" : "off"}
-            </button>
-
-            <button
-              type="button"
-              aria-pressed={dimOthers}
-              onClick={() => setDimOthers((prev) => !prev)}
-              className={cn(
-                "inline-flex h-7 items-center rounded-md border px-2.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                dimOthers
-                  ? "border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                  : "border-zinc-300 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-              )}
-            >
-              dimOthers: {dimOthers ? "on" : "off"}
-            </button>
-          </div>
-        </div>
-
-        <div
-          role="group"
-          aria-label="Spring feel"
-          className="inline-flex items-center rounded-md border border-zinc-300 bg-white p-0.5 dark:border-zinc-700 dark:bg-zinc-950"
-        >
-          {FEEL_OPTIONS.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={feel === item.value}
-              onClick={() => setFeel(item.value)}
-              className={cn(
-                "rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                feel === item.value
-                  ? "bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+        <PlaygroundSegmented
+          label="columns"
+          value={columns}
+          onChange={setColumns}
+          options={COLUMN_OPTIONS}
+        />
+        <PlaygroundSlider
+          label="speed"
+          value={speed}
+          onChange={setSpeed}
+          min={0}
+          max={70}
+          step={2}
+          unit=" px/s"
+        />
+        <PlaygroundSwitch
+          label="squish"
+          checked={squish}
+          onCheckedChange={setSquish}
+        />
+        <PlaygroundSwitch
+          label="dimOthers"
+          checked={dimOthers}
+          onCheckedChange={setDimOthers}
+        />
+      </PlaygroundControls>
+    </>
   );
 }

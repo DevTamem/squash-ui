@@ -1,9 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import {
+  FEEL_OPTIONS,
+  PlaygroundControls,
+  PlaygroundSegmented,
+  PlaygroundSlider,
+  PlaygroundStage,
+  PlaygroundSwatches,
+} from "@/components/docs/playground-controls";
 import {
   PeelText,
   type PeelTextDirection,
@@ -12,159 +18,132 @@ import type { SpringFeel } from "@/registry/lib/springs";
 
 const PALETTES = [
   {
-    id: "triad",
+    value: "triad",
     label: "Triad",
-    colors: ["#D4AF37", "#3B82F6", "#F43F5E"],
+    swatches: ["#D4AF37", "#3B82F6", "#F43F5E"],
   },
   {
-    id: "gold-blue",
+    value: "gold-blue",
     label: "Gold & Blue",
-    colors: ["#D4AF37", "#3B82F6"],
+    swatches: ["#D4AF37", "#3B82F6"],
   },
   {
-    id: "mint",
+    value: "mint",
     label: "Mint",
-    colors: ["#10B981", "#06B6D4", "#3B82F6"],
+    swatches: ["#10B981", "#06B6D4", "#3B82F6"],
   },
 ] as const;
 
-type PaletteId = (typeof PALETTES)[number]["id"];
+type PaletteId = (typeof PALETTES)[number]["value"];
 
-const FEELS: { value: SpringFeel; label: string }[] = [
-  { value: "snappy", label: "Snappy" },
-  { value: "playful", label: "Playful" },
-  { value: "bouncy", label: "Bouncy" },
-];
+const DIRECTION_OPTIONS: readonly { value: PeelTextDirection; label: string }[] =
+  [
+    { value: "left", label: "Left" },
+    { value: "right", label: "Right" },
+  ];
+
+const DEFAULTS = {
+  feel: "snappy" as SpringFeel,
+  direction: "left" as PeelTextDirection,
+  paletteId: "triad" as PaletteId,
+  stagger: 0.045,
+};
 
 export function PeelTextDemo() {
-  const [paletteId, setPaletteId] = React.useState<PaletteId>("triad");
-  const [direction, setDirection] = React.useState<PeelTextDirection>("left");
-  const [feel, setFeel] = React.useState<SpringFeel>("snappy");
+  const [feel, setFeel] = React.useState<SpringFeel>(DEFAULTS.feel);
+  const [direction, setDirection] = React.useState<PeelTextDirection>(
+    DEFAULTS.direction
+  );
+  const [paletteId, setPaletteId] = React.useState<PaletteId>(
+    DEFAULTS.paletteId
+  );
+  const [stagger, setStagger] = React.useState(DEFAULTS.stagger);
   const [replayKey, setReplayKey] = React.useState(0);
 
   const activePalette =
-    PALETTES.find((item) => item.id === paletteId) ?? PALETTES[0];
+    PALETTES.find((item) => item.value === paletteId) ?? PALETTES[0];
+
+  const isDirty =
+    feel !== DEFAULTS.feel ||
+    direction !== DEFAULTS.direction ||
+    paletteId !== DEFAULTS.paletteId ||
+    stagger !== DEFAULTS.stagger;
 
   const triggerReplay = () => setReplayKey((k) => k + 1);
 
+  function handleReset() {
+    setFeel(DEFAULTS.feel);
+    setDirection(DEFAULTS.direction);
+    setPaletteId(DEFAULTS.paletteId);
+    setStagger(DEFAULTS.stagger);
+    triggerReplay();
+  }
+
   return (
-    <div className="flex w-full flex-col items-center gap-8">
-      <div className="flex min-h-[150px] w-full flex-col items-center justify-center gap-3 text-center">
-        <PeelText
-          key={replayKey}
-          as="h2"
-          text="Built to feel tactile."
-          colors={[...activePalette.colors]}
-          direction={direction}
-          feel={feel}
-          className="text-4xl font-bold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-100"
+    <>
+      <PlaygroundStage replayKey={replayKey}>
+        <div className="flex min-h-[150px] w-full flex-col items-center justify-center gap-3 text-center">
+          <PeelText
+            as="h2"
+            text="Built to feel tactile."
+            colors={[...activePalette.swatches]}
+            direction={direction}
+            stagger={stagger}
+            feel={feel}
+            className="text-4xl font-bold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-100"
+          />
+          <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+            Cards unfolding from {direction} · {activePalette.label} palette
+          </p>
+        </div>
+      </PlaygroundStage>
+
+      <PlaygroundControls
+        onReset={handleReset}
+        isDirty={isDirty}
+        onReplay={triggerReplay}
+      >
+        <PlaygroundSegmented
+          label="feel"
+          value={feel}
+          onChange={(next) => {
+            setFeel(next);
+            triggerReplay();
+          }}
+          options={FEEL_OPTIONS}
         />
-        <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          Cards unfolding from {direction} · {activePalette.label} palette
-        </p>
-      </div>
-
-      <div className="flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
-        {/* Palette swatches */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {PALETTES.map((item) => {
-            const isActive = item.id === paletteId;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => {
-                  setPaletteId(item.id);
-                  triggerReplay();
-                }}
-                className={cn(
-                  "inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                  isActive
-                    ? "border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                    : "border-zinc-300 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                )}
-              >
-                <span className="inline-flex items-center -space-x-0.5">
-                  {item.colors.map((hex) => (
-                    <span
-                      key={hex}
-                      aria-hidden="true"
-                      style={{ backgroundColor: hex }}
-                      className="h-2 w-2 rounded-full ring-1 ring-black/20"
-                    />
-                  ))}
-                </span>
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Direction, Feel, and Replay */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="group"
-            aria-label="Peel direction"
-            className="inline-flex items-center rounded-md border border-zinc-300 bg-white p-0.5 dark:border-zinc-700 dark:bg-zinc-950"
-          >
-            {(["left", "right"] as const).map((dir) => (
-              <button
-                key={dir}
-                type="button"
-                aria-pressed={direction === dir}
-                onClick={() => {
-                  setDirection(dir);
-                  triggerReplay();
-                }}
-                className={cn(
-                  "rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                  direction === dir
-                    ? "bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                )}
-              >
-                {dir}
-              </button>
-            ))}
-          </div>
-
-          <div
-            role="group"
-            aria-label="Spring feel"
-            className="inline-flex items-center rounded-md border border-zinc-300 bg-white p-0.5 dark:border-zinc-700 dark:bg-zinc-950"
-          >
-            {FEELS.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                aria-pressed={feel === item.value}
-                onClick={() => {
-                  setFeel(item.value);
-                  triggerReplay();
-                }}
-                className={cn(
-                  "rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-100",
-                  feel === item.value
-                    ? "bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                )}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={triggerReplay}
-            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 font-mono text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-zinc-100 dark:focus-visible:ring-zinc-100"
-          >
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            <span>Replay</span>
-          </button>
-        </div>
-      </div>
-    </div>
+        <PlaygroundSegmented
+          label="direction"
+          value={direction}
+          onChange={(next) => {
+            setDirection(next);
+            triggerReplay();
+          }}
+          options={DIRECTION_OPTIONS}
+        />
+        <PlaygroundSlider
+          label="stagger"
+          value={stagger}
+          onChange={(next) => {
+            setStagger(next);
+            triggerReplay();
+          }}
+          min={0.015}
+          max={0.09}
+          step={0.005}
+          formatValue={(v) => `${v.toFixed(3)}s`}
+        />
+        <PlaygroundSwatches
+          label="colors"
+          value={paletteId}
+          onChange={(next) => {
+            setPaletteId(next);
+            triggerReplay();
+          }}
+          options={PALETTES}
+          className="sm:col-span-2 lg:col-span-3"
+        />
+      </PlaygroundControls>
+    </>
   );
 }
