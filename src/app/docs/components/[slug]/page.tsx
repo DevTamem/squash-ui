@@ -23,6 +23,8 @@ import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
 import { HopTabsSizesDemo } from "@/components/demos/hop-tabs-sizes-demo";
 import { MorphStepperDemo } from "@/components/demos/morph-stepper-demo";
 import { MorphStepperVariantsDemo } from "@/components/demos/morph-stepper-variants-demo";
+import { MorphTextDemo } from "@/components/demos/morph-text-demo";
+import { MorphTextVariantsDemo } from "@/components/demos/morph-text-variants-demo";
 import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { ReactiveDotGridDemo } from "@/components/demos/reactive-dot-grid-demo";
@@ -178,6 +180,17 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "chase-text-variants-demo.tsx",
       description:
         "Single-color gold heading reveal and looping multi-color spectrum subtitle.",
+    },
+  },
+  "morph-text": {
+    main: MorphTextDemo,
+    showFeelToggle: false,
+    example: {
+      component: MorphTextVariantsDemo,
+      filePath: "src/components/demos/morph-text-variants-demo.tsx",
+      filename: "morph-text-variants-demo.tsx",
+      description:
+        "Inline headline morph paired with a faster cadence subtitle—each instance gets an isolated SVG filter ID via useId().",
     },
   },
   "dot-menu": {

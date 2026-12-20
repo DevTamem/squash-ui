@@ -1215,6 +1215,59 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "morph-text",
+    title: "MorphText",
+    description:
+      "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp.",
+    category: "Text",
+    filePath: "src/registry/components/morph-text.tsx",
+    dependencies: ["clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "texts",
+        type: "string[]",
+        defaultValue: "required",
+        description:
+          "Ordered array of words or phrases to morph between. Returns null if empty, or renders statically if length is 1.",
+      },
+      {
+        name: "morphTime",
+        type: "number",
+        defaultValue: "1",
+        description:
+          "Duration in seconds of each liquid-melt transition between consecutive words.",
+      },
+      {
+        name: "cooldownTime",
+        type: "number",
+        defaultValue: "1.8",
+        description:
+          "Pause duration in seconds between morphs while the SVG filter is stripped so settled text stays razor-sharp.",
+      },
+      {
+        name: "as",
+        type: '"span" | "p" | "h1" | "h2" | "h3" | "h4" | "div"',
+        defaultValue: '"span"',
+        description: "Semantic HTML tag rendered as the root wrapper.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography and color classes merged onto the root wrapper via cn(). Bold weights (font-bold) produce the sharpest liquid fusion.",
+      },
+    ],
+    agentPrompt: [
+      "Integrate MorphText from Squash UI into this project:",
+      "1. Ensure `clsx` and `tailwind-merge` are installed (no `motion` required).",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/morph-text.tsx` unchanged.",
+      "3. Render `<MorphText as=\"h1\" texts={[\"Tactile\", \"Liquid\", \"Seamless\", \"Squash\"]} className=\"text-5xl font-bold tracking-tight\" />` using bold typography so the SVG threshold filter fuses strokes cleanly.",
+      "4. Preserve unique `useId()` SVG filter IDs, expanded filter bounds (`x=\"-15%\" y=\"-25%\" width=\"130%\" height=\"150%\"`), filter stripping during cooldown, IntersectionObserver off-screen pausing, `aria-live=\"polite\"` sr-only text, and the `prefers-reduced-motion: reduce` fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "reactive-dot-grid",
     title: "ReactiveDotGrid",
     description:

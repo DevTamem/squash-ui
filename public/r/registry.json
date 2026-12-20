@@ -70,6 +70,12 @@
       "description": "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition."
     },
     {
+      "name": "morph-text",
+      "type": "registry:ui",
+      "title": "MorphText",
+      "description": "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp."
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",

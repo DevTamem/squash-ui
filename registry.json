@@ -226,6 +226,23 @@
       ]
     },
     {
+      "name": "morph-text",
+      "type": "registry:ui",
+      "title": "MorphText",
+      "description": "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/morph-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morph-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "pop-copy-button",
       "type": "registry:ui",
       "title": "PopCopyButton",
