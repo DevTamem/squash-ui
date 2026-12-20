@@ -146,6 +146,23 @@
       ]
     },
     {
+      "name": "elastic-grid",
+      "type": "registry:ui",
+      "title": "ElasticGrid",
+      "description": "A lightweight HTML5 canvas line grid that bends radially around the cursor like a taut rubber mesh and rebounds smoothly back to crisp straight lines.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/elastic-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/elastic-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "HoldButton",
@@ -227,6 +244,23 @@
           "path": "src/registry/components/pop-copy-button.tsx",
           "type": "registry:ui",
           "target": "components/ui/pop-copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reactive-dot-grid",
+      "type": "registry:ui",
+      "title": "ReactiveDotGrid",
+      "description": "A lightweight HTML5 canvas dot-matrix background whose dots subtly repel from the cursor with damped spring physics and automatic idle-sleep.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/reactive-dot-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reactive-dot-grid.tsx"
         }
       ]
     },

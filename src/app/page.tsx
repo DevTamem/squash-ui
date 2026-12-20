@@ -8,9 +8,9 @@ import { LandingGlassShowcase } from "@/components/landing/glass-showcase";
 import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
 import { WashHeading } from "@/components/landing/wash-heading";
-import { ReactiveDotGrid } from "@/components/reactive-dot-grid";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
+import { ReactiveDotGrid } from "@/registry/components/reactive-dot-grid";
 
 const PHILOSOPHY_ITEMS = [
   {

@@ -46,6 +46,12 @@
       "description": "A badge or status dot that drops in under gravity, squashes flat on impact, and wobbles to rest."
     },
     {
+      "name": "elastic-grid",
+      "type": "registry:ui",
+      "title": "ElasticGrid",
+      "description": "A lightweight HTML5 canvas line grid that bends radially around the cursor like a taut rubber mesh and rebounds smoothly back to crisp straight lines."
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "HoldButton",
@@ -68,6 +74,12 @@
       "type": "registry:ui",
       "title": "PopCopyButton",
       "description": "A clipboard copy button that morphs Copy into Check with a rotational spring overshoot and subtle press squash."
+    },
+    {
+      "name": "reactive-dot-grid",
+      "type": "registry:ui",
+      "title": "ReactiveDotGrid",
+      "description": "A lightweight HTML5 canvas dot-matrix background whose dots subtly repel from the cursor with damped spring physics and automatic idle-sleep."
     },
     {
       "name": "squash-button",
