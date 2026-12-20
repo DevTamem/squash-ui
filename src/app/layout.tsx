@@ -1,6 +1,8 @@
+import * as React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { ScreenWipeTransition } from "@/components/screen-wipe-transition";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -43,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-zinc-800 selection:text-zinc-100">
         {children}
+        <React.Suspense fallback={null}>
+          <ScreenWipeTransition />
+        </React.Suspense>
       </body>
     </html>
   );
