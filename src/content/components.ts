@@ -1350,6 +1350,80 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "peel-text",
+    title: "PeelText",
+    description:
+      "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text.",
+    category: "Text",
+    filePath: "src/registry/components/peel-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: "required",
+        description:
+          "Plain text string split safely by words and Unicode characters (`Array.from`) with running non-space indexing.",
+      },
+      {
+        name: "colors",
+        type: "string[]",
+        defaultValue: '["#D4AF37", "#3B82F6", "#F43F5E"]',
+        description:
+          "Array of 1–3+ hex accent colors each character shifts through during its glide before revealing base text. Empty arrays fall back to the default triad.",
+      },
+      {
+        name: "stagger",
+        type: "number",
+        defaultValue: "0.045",
+        description:
+          "Stagger interval in seconds between consecutive non-space characters.",
+      },
+      {
+        name: "delay",
+        type: "number",
+        defaultValue: "0",
+        description:
+          "Initial delay in seconds before the first character starts peeling.",
+      },
+      {
+        name: "direction",
+        type: '"left" | "right"',
+        defaultValue: '"left"',
+        description:
+          'Side each character unfolds from. `"left"` slides letters out from behind their left neighbor; `"right"` unfolds right-to-left.',
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"snappy"',
+        description:
+          "Selects the smooth damped spring preset derived from `SPRINGS[feel]` for each letter's horizontal glide.",
+      },
+      {
+        name: "as",
+        type: '"span" | "p" | "h1" | "h2" | "h3" | "h4" | "div"',
+        defaultValue: '"span"',
+        description: "Semantic HTML element rendered as the root wrapper.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography and color classes merged onto the root wrapper via cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate PeelText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/peel-text.tsx` unchanged.",
+      "3. Render `<PeelText as=\"h1\" text=\"Built to feel tactile.\" colors={[\"#D4AF37\", \"#3B82F6\", \"#F43F5E\"]} className=\"text-5xl font-bold tracking-tight\" />`, or pass a 2-color array and `direction=\"right\"`.",
+      "4. Preserve proportional `em` slide offsets, stacking `zIndex`, hex-only color interpolation on the overlay span with zero `currentColor` bleed, `useInView` triggering, `<span className=\"sr-only\">{text}</span>`, and `useReducedMotion()` plain-text fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "reactive-dot-grid",
     title: "ReactiveDotGrid",
     description:

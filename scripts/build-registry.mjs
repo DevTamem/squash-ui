@@ -121,6 +121,11 @@ const COMPONENT_METADATA = {
     description:
       "An infinite horizontal marquee that drifts calmly at rest, accelerates and skews smoothly with scroll velocity, and reverses direction when scrolling up.",
   },
+  "peel-text": {
+    title: "PeelText",
+    description:
+      "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text.",
+  },
 };
 
 function readNormalized(filePath) {
