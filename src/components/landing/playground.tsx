@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Bell, RotateCcw } from "lucide-react";
 
 import { FadeIn } from "@/components/landing/fade-in";
+import { WashHeading } from "@/components/landing/wash-heading";
 import { SITE_WASH_COLORS } from "@/lib/site";
 import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
 import { DropBadge } from "@/registry/components/drop-badge";
@@ -13,7 +14,6 @@ import { HopTabs, type HopTabItem } from "@/registry/components/hop-tabs";
 import { PopCopyButton } from "@/registry/components/pop-copy-button";
 import { SquashButton } from "@/registry/components/squash-button";
 import { TiltCard } from "@/registry/components/tilt-card";
-import { WashText } from "@/registry/components/wash-text";
 import type { SpringFeel } from "@/registry/lib/springs";
 
 const FEEL_TABS: HopTabItem[] = [
@@ -63,16 +63,15 @@ export function LandingPlayground() {
             <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
               Interactive Playground
             </p>
-            <WashText
+            <WashHeading
               as="h2"
               id="playground-heading"
-              trigger="inView"
               colors={SITE_WASH_COLORS}
               duration={3}
               className="text-2xl font-semibold tracking-tight text-zinc-100"
             >
               Feel the springs right here
-            </WashText>
+            </WashHeading>
           </div>
 
           <div className="flex items-center gap-3">

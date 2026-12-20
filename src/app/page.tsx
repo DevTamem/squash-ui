@@ -6,10 +6,10 @@ import { Header } from "@/components/docs/header";
 import { FadeIn } from "@/components/landing/fade-in";
 import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
+import { WashHeading } from "@/components/landing/wash-heading";
 import { ReactiveDotGrid } from "@/components/reactive-dot-grid";
 import { GITHUB_URL, SITE_NAME, SITE_WASH_COLORS } from "@/lib/site";
 import { BouncyText } from "@/registry/components/bouncy-text";
-import { WashText } from "@/registry/components/wash-text";
 
 const PHILOSOPHY_ITEMS = [
   {
@@ -82,16 +82,15 @@ export default function Home() {
                 <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
                   Why {SITE_NAME}
                 </p>
-                <WashText
+                <WashHeading
                   as="h2"
                   id="philosophy-heading"
-                  trigger="inView"
                   colors={SITE_WASH_COLORS}
                   duration={3}
                   className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
                 >
                   Real animation principles, not generic ease-in-out
-                </WashText>
+                </WashHeading>
               </div>
             </FadeIn>
 
@@ -124,15 +123,14 @@ export default function Home() {
           <FadeIn delay={0.05}>
             <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6">
               <div className="space-y-1">
-                <WashText
+                <WashHeading
                   as="h2"
-                  trigger="inView"
                   colors={SITE_WASH_COLORS}
                   duration={3}
                   className="text-xl font-semibold tracking-tight text-zinc-100"
                 >
                   Copy directly or install via shadcn CLI
-                </WashText>
+                </WashHeading>
                 <p className="text-sm text-zinc-400">
                   Zero lock-in. Monochrome zinc components you own in your own
                   codebase.
