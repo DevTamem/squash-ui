@@ -2,10 +2,10 @@
 
 import * as React from "react";
 
-import type { SpringFeel } from "@/registry/lib/springs";
+export type PreviewStageTheme = "dark" | "light";
 
-export const PreviewContext = React.createContext<SpringFeel>("playful");
+export const PreviewContext = React.createContext<PreviewStageTheme>("dark");
 
-export function usePreviewFeel(): SpringFeel {
+export function usePreviewStageTheme(): PreviewStageTheme {
   return React.useContext(PreviewContext);
 }
