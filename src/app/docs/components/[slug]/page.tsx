@@ -11,6 +11,8 @@ import { BouncyTextDemo } from "@/components/demos/bouncy-text-demo";
 import { BouncyTextVariantsDemo } from "@/components/demos/bouncy-text-variants-demo";
 import { ChaseTextDemo } from "@/components/demos/chase-text-demo";
 import { ChaseTextVariantsDemo } from "@/components/demos/chase-text-variants-demo";
+import { ChromaWallDemo } from "@/components/demos/chroma-wall-demo";
+import { ChromaWallVariantsDemo } from "@/components/demos/chroma-wall-variants-demo";
 import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
 import { DotMenuVariantsDemo } from "@/components/demos/dot-menu-variants-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
@@ -125,6 +127,17 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "scroll-portal-variants-demo.tsx",
       description:
         "Custom render-prop choreography reading the smoothed progress MotionValue inside a containerRef (omit containerRef for full-page window scroll).",
+    },
+  },
+  "chroma-wall": {
+    main: ChromaWallDemo,
+    showFeelToggle: false,
+    example: {
+      component: ChromaWallVariantsDemo,
+      filePath: "src/components/demos/chroma-wall-variants-demo.tsx",
+      filename: "chroma-wall-variants-demo.tsx",
+      description:
+        "Compact 3-column interactive gallery with keyboard-accessible onImageClick callbacks and slower drift.",
     },
   },
   "hold-button": {

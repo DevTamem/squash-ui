@@ -104,6 +104,27 @@
       ]
     },
     {
+      "name": "chroma-wall",
+      "type": "registry:ui",
+      "title": "ChromaWall",
+      "description": "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/chroma-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chroma-wall.tsx"
+        }
+      ]
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",
