@@ -328,6 +328,23 @@
       ]
     },
     {
+      "name": "warp-grid",
+      "type": "registry:ui",
+      "title": "WarpGrid",
+      "description": "A lightweight HTML5 canvas line grid that physically bends, stretches, and bows with scroll velocity before springing smoothly back to flat straight lines.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/warp-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/warp-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "wash-text",
       "type": "registry:ui",
       "title": "WashText",
