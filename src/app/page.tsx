@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/docs/footer";
 import { Header } from "@/components/docs/header";
 import { FadeIn } from "@/components/landing/fade-in";
+import { LandingGlassShowcase } from "@/components/landing/glass-showcase";
 import { HeroActions } from "@/components/landing/hero-actions";
 import { LandingPlayground } from "@/components/landing/playground";
 import { WashHeading } from "@/components/landing/wash-heading";
@@ -39,13 +40,13 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden border-b border-zinc-800/80">
+        <section className="relative isolate overflow-hidden">
           <ReactiveDotGrid className="-z-10" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent"
           />
-          <div className="relative z-0 mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
+          <div className="relative z-0 mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 pb-14 text-center sm:px-6 sm:pt-28 sm:pb-16">
             <BouncyText
               as="h1"
               text={SITE_NAME}
@@ -67,6 +68,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Glass & Color Interactive Showcase */}
+        <LandingGlassShowcase />
 
         {/* Live Mini-Playground */}
         <LandingPlayground />
