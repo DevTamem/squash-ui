@@ -111,6 +111,11 @@ const COMPONENT_METADATA = {
     description:
       "A lightweight HTML5 canvas line grid that physically bends, stretches, and bows with scroll velocity before springing smoothly back to flat straight lines.",
   },
+  "morph-text": {
+    title: "MorphText",
+    description:
+      "Smooth liquid-melt typography that morphs between words using an SVG alpha-threshold filter and inverse blur curves while keeping settled text razor-sharp.",
+  },
 };
 
 function readNormalized(filePath) {
