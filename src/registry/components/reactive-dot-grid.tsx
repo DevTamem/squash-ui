@@ -5,14 +5,18 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface ReactiveDotGridProps {
-  className?: string;
+  /** Distance in pixels between dot centers. */
   spacing?: number;
-  baseRadius?: number;
-  maxRadiusBoost?: number;
+  /** Base dot radius in pixels at rest. */
+  radius?: number;
+  /** Cursor influence radius in pixels. */
   interactionRadius?: number;
-  maxDisplacement?: number;
-  stiffness?: number;
-  damping?: number;
+  /** Maximum radial displacement in pixels when pushed by the cursor. */
+  maxOffset?: number;
+  /** Applies a soft radial fade mask around the edges of the grid. */
+  masked?: boolean;
+  /** Additional classes merged onto the outer wrapper. */
+  className?: string;
 }
 
 interface Dot {
@@ -24,11 +28,17 @@ interface Dot {
   vy: number;
 }
 
+const MAX_RADIUS_BOOST = 0.6;
+const STIFFNESS = 0.12;
+const DAMPING = 0.78;
 const SETTLE_EPSILON = 0.01;
 const TWO_PI = Math.PI * 2;
 
 function resolveIsDark(element: HTMLElement | null): boolean {
-  if (element?.closest(".light")) return false;
+  const nearestThemed = element?.closest(".light, .dark");
+  if (nearestThemed) {
+    return nearestThemed.classList.contains("dark");
+  }
   const root = document.documentElement;
   if (root.classList.contains("dark")) return true;
   if (root.classList.contains("light")) return false;
@@ -36,14 +46,12 @@ function resolveIsDark(element: HTMLElement | null): boolean {
 }
 
 export function ReactiveDotGrid({
-  className,
   spacing = 26,
-  baseRadius = 1.15,
-  maxRadiusBoost = 0.6,
+  radius = 1.15,
   interactionRadius = 150,
-  maxDisplacement = 7,
-  stiffness = 0.12,
-  damping = 0.78,
+  maxOffset = 7,
+  masked = true,
+  className,
 }: ReactiveDotGridProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -55,6 +63,11 @@ export function ReactiveDotGrid({
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const safeSpacing = Math.max(8, spacing);
+    const safeRadius = Math.max(0.4, radius);
+    const safeInteractionRadius = Math.max(1, interactionRadius);
+    const radiusSq = safeInteractionRadius * safeInteractionRadius;
 
     const reducedMotionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -75,8 +88,6 @@ export function ReactiveDotGrid({
       y: 0,
     };
 
-    const radiusSq = interactionRadius * interactionRadius;
-
     function buildGrid() {
       const rect = container!.getBoundingClientRect();
       width = rect.width;
@@ -91,16 +102,16 @@ export function ReactiveDotGrid({
       canvas!.height = Math.max(1, Math.floor(height * dpr));
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const cols = Math.ceil(width / spacing) + 1;
-      const rows = Math.ceil(height / spacing) + 1;
-      const offsetX = (width - (cols - 1) * spacing) / 2;
-      const offsetY = (height - (rows - 1) * spacing) / 2;
+      const cols = Math.ceil(width / safeSpacing) + 1;
+      const rows = Math.ceil(height / safeSpacing) + 1;
+      const offsetX = (width - (cols - 1) * safeSpacing) / 2;
+      const offsetY = (height - (rows - 1) * safeSpacing) / 2;
 
       const nextDots: Dot[] = [];
       for (let row = 0; row < rows; row++) {
-        const baseY = offsetY + row * spacing;
+        const baseY = offsetY + row * safeSpacing;
         for (let col = 0; col < cols; col++) {
-          const baseX = offsetX + col * spacing;
+          const baseX = offsetX + col * safeSpacing;
           nextDots.push({ baseX, baseY, x: 0, y: 0, vx: 0, vy: 0 });
         }
       }
@@ -122,8 +133,8 @@ export function ReactiveDotGrid({
         dot.y = 0;
         dot.vx = 0;
         dot.vy = 0;
-        ctx!.moveTo(dot.baseX + baseRadius, dot.baseY);
-        ctx!.arc(dot.baseX, dot.baseY, baseRadius, 0, TWO_PI);
+        ctx!.moveTo(dot.baseX + safeRadius, dot.baseY);
+        ctx!.arc(dot.baseX, dot.baseY, safeRadius, 0, TWO_PI);
       }
 
       ctx!.fill();
@@ -167,19 +178,19 @@ export function ReactiveDotGrid({
 
           if (distSq < radiusSq) {
             const dist = Math.sqrt(distSq);
-            const t = 1 - dist / interactionRadius;
+            const t = 1 - dist / safeInteractionRadius;
             influence = t * t;
 
             if (dist > 0.001) {
-              const push = influence * maxDisplacement;
+              const push = influence * maxOffset;
               targetX = (dx / dist) * push;
               targetY = (dy / dist) * push;
             }
           }
         }
 
-        dot.vx = (dot.vx + (targetX - dot.x) * stiffness) * damping;
-        dot.vy = (dot.vy + (targetY - dot.y) * stiffness) * damping;
+        dot.vx = (dot.vx + (targetX - dot.x) * STIFFNESS) * DAMPING;
+        dot.vy = (dot.vy + (targetY - dot.y) * STIFFNESS) * DAMPING;
         dot.x += dot.vx;
         dot.y += dot.vy;
 
@@ -203,8 +214,8 @@ export function ReactiveDotGrid({
         } else {
           const drawX = dot.baseX + dot.x;
           const drawY = dot.baseY + dot.y;
-          ctx!.moveTo(drawX + baseRadius, drawY);
-          ctx!.arc(drawX, drawY, baseRadius, 0, TWO_PI);
+          ctx!.moveTo(drawX + safeRadius, drawY);
+          ctx!.arc(drawX, drawY, safeRadius, 0, TWO_PI);
         }
       }
 
@@ -215,12 +226,12 @@ export function ReactiveDotGrid({
         const influence = activeInfluences[i];
         const drawX = dot.baseX + dot.x;
         const drawY = dot.baseY + dot.y;
-        const radius = baseRadius + maxRadiusBoost * influence;
+        const nextRadius = safeRadius + MAX_RADIUS_BOOST * influence;
         const alpha = baseAlpha + alphaDelta * influence;
 
         ctx!.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
         ctx!.beginPath();
-        ctx!.arc(drawX, drawY, radius, 0, TWO_PI);
+        ctx!.arc(drawX, drawY, nextRadius, 0, TWO_PI);
         ctx!.fill();
       }
 
@@ -242,10 +253,10 @@ export function ReactiveDotGrid({
       const py = event.clientY - rect.top;
 
       const withinZone =
-        px >= -interactionRadius &&
-        px <= rect.width + interactionRadius &&
-        py >= -interactionRadius &&
-        py <= rect.height + interactionRadius;
+        px >= -safeInteractionRadius &&
+        px <= rect.width + safeInteractionRadius &&
+        py >= -safeInteractionRadius &&
+        py <= rect.height + safeInteractionRadius;
 
       if (withinZone) {
         pointer.active = true;
@@ -336,6 +347,13 @@ export function ReactiveDotGrid({
       attributes: true,
       attributeFilter: ["class"],
     });
+    const nearestThemed = container.closest(".light, .dark");
+    if (nearestThemed && nearestThemed !== document.documentElement) {
+      themeObserver.observe(nearestThemed, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
 
     colorSchemeQuery.addEventListener("change", handleThemeUpdate);
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
@@ -351,22 +369,16 @@ export function ReactiveDotGrid({
         handleReducedMotionChange
       );
     };
-  }, [
-    spacing,
-    baseRadius,
-    maxRadiusBoost,
-    interactionRadius,
-    maxDisplacement,
-    stiffness,
-    damping,
-  ]);
+  }, [spacing, radius, interactionRadius, maxOffset]);
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden select-none [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]",
+        "pointer-events-none absolute inset-0 overflow-hidden select-none",
+        masked &&
+          "[mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]",
         className
       )}
     >

@@ -96,6 +96,16 @@ const COMPONENT_METADATA = {
     description:
       "A multi-step flow container with smooth ResizeObserver height transitions, three indicator styles, async validation hooks, and an optical blur-morph step transition.",
   },
+  "reactive-dot-grid": {
+    title: "ReactiveDotGrid",
+    description:
+      "A lightweight HTML5 canvas dot-matrix background whose dots subtly repel from the cursor with damped spring physics and automatic idle-sleep.",
+  },
+  "elastic-grid": {
+    title: "ElasticGrid",
+    description:
+      "A lightweight HTML5 canvas line grid that bends radially around the cursor like a taut rubber mesh and rebounds smoothly back to crisp straight lines.",
+  },
 };
 
 function readNormalized(filePath) {

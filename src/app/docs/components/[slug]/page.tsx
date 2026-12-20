@@ -15,6 +15,8 @@ import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
 import { DotMenuVariantsDemo } from "@/components/demos/dot-menu-variants-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { DropBadgeVariantsDemo } from "@/components/demos/drop-badge-variants-demo";
+import { ElasticGridDemo } from "@/components/demos/elastic-grid-demo";
+import { ElasticGridVariantsDemo } from "@/components/demos/elastic-grid-variants-demo";
 import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
 import { HoldButtonVariantsDemo } from "@/components/demos/hold-button-variants-demo";
 import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
@@ -23,6 +25,8 @@ import { MorphStepperDemo } from "@/components/demos/morph-stepper-demo";
 import { MorphStepperVariantsDemo } from "@/components/demos/morph-stepper-variants-demo";
 import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
+import { ReactiveDotGridDemo } from "@/components/demos/reactive-dot-grid-demo";
+import { ReactiveDotGridVariantsDemo } from "@/components/demos/reactive-dot-grid-variants-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
 import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
@@ -202,6 +206,28 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "morph-stepper-variants-demo.tsx",
       description:
         "Async onBeforeNext validation hook with progress bar indicator and pending spinner state.",
+    },
+  },
+  "reactive-dot-grid": {
+    main: ReactiveDotGridDemo,
+    showFeelToggle: false,
+    example: {
+      component: ReactiveDotGridVariantsDemo,
+      filePath: "src/components/demos/reactive-dot-grid-variants-demo.tsx",
+      filename: "reactive-dot-grid-variants-demo.tsx",
+      description:
+        "Full-bleed unmasked dot matrix with tighter spacing and stronger cursor deflection.",
+    },
+  },
+  "elastic-grid": {
+    main: ElasticGridDemo,
+    showFeelToggle: false,
+    example: {
+      component: ElasticGridVariantsDemo,
+      filePath: "src/components/demos/elastic-grid-variants-demo.tsx",
+      filename: "elastic-grid-variants-demo.tsx",
+      description:
+        "Denser unmasked structural mesh with increased cursor bend strength.",
     },
   },
 };

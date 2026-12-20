@@ -3,6 +3,7 @@ export const COMPONENT_CATEGORIES = [
   "Controls",
   "Display",
   "Text",
+  "Backgrounds",
 ] as const;
 
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number];
@@ -1211,6 +1212,124 @@ export const COMPONENTS: ComponentDoc[] = [
       "3. Render `<ChaseText as=\"h1\" text=\"Squash UI\" color=\"#D4AF37\" />` for a single-color gold chase, or pass a `string[]` palette (e.g. `color={[\"#EAB308\", \"#3B82F6\", \"#10B981\", \"#F43F5E\"]}`) with optional `loop` and `feel`.",
       "4. Preserve base text color inheritance via `currentColor` and the overlaid highlight span (zero `currentColor` interpolation glitches).",
       "5. Keep `<span className=\"sr-only\">{text}</span>`, `aria-hidden=\"true\"` on animated characters, word-safe wrapping, `useInView` triggering, and `useReducedMotion()` plain-text fallback.",
+    ].join("\n"),
+  },
+  {
+    slug: "reactive-dot-grid",
+    title: "ReactiveDotGrid",
+    description:
+      "A lightweight HTML5 canvas dot-matrix background whose dots subtly repel from the cursor with damped spring physics and automatic idle-sleep.",
+    category: "Backgrounds",
+    filePath: "src/registry/components/reactive-dot-grid.tsx",
+    dependencies: ["clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "spacing",
+        type: "number",
+        defaultValue: "26",
+        description: "Distance in pixels between adjacent dot centers.",
+      },
+      {
+        name: "radius",
+        type: "number",
+        defaultValue: "1.15",
+        description: "Base radius in pixels of each dot at rest.",
+      },
+      {
+        name: "interactionRadius",
+        type: "number",
+        defaultValue: "150",
+        description:
+          "Cursor influence radius in pixels within which dots repel and brighten.",
+      },
+      {
+        name: "maxOffset",
+        type: "number",
+        defaultValue: "7",
+        description:
+          "Maximum radial displacement in pixels when pushed away from the cursor.",
+      },
+      {
+        name: "masked",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Applies a soft radial CSS mask that fades the dot grid smoothly toward the container edges.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional utility classes merged onto the outer wrapper via cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate ReactiveDotGrid from Squash UI into this project:",
+      "1. Ensure `clsx` and `tailwind-merge` are installed (no `motion` required).",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/reactive-dot-grid.tsx` unchanged.",
+      "3. Place `<ReactiveDotGrid className=\"-z-10\" />` inside a `relative isolate overflow-hidden` container (such as a hero section or feature card).",
+      "4. Preserve DPR capping at 2, ResizeObserver, light/dark MutationObserver detection, `pointer-events-none`, `aria-hidden=\"true\"`, `prefers-reduced-motion: reduce` static fallback, and the idle-sleep `requestAnimationFrame` loop.",
+    ].join("\n"),
+  },
+  {
+    slug: "elastic-grid",
+    title: "ElasticGrid",
+    description:
+      "A lightweight HTML5 canvas line grid that bends radially around the cursor like a taut rubber mesh and rebounds smoothly back to crisp straight lines.",
+    category: "Backgrounds",
+    filePath: "src/registry/components/elastic-grid.tsx",
+    dependencies: ["clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "cellSize",
+        type: "number",
+        defaultValue: "40",
+        description: "Spacing in pixels between horizontal and vertical grid lines.",
+      },
+      {
+        name: "lineWidth",
+        type: "number",
+        defaultValue: "1",
+        description: "Stroke width in pixels for rendered grid lines.",
+      },
+      {
+        name: "interactionRadius",
+        type: "number",
+        defaultValue: "170",
+        description:
+          "Cursor influence radius in pixels within which mesh vertices bend and segments brighten.",
+      },
+      {
+        name: "strength",
+        type: "number",
+        defaultValue: "16",
+        description:
+          "Maximum radial vertex displacement in pixels around the cursor.",
+      },
+      {
+        name: "masked",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Applies a soft radial CSS mask that fades the line grid smoothly toward the container edges.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional utility classes merged onto the canvas element via cn().",
+      },
+    ],
+    agentPrompt: [
+      "Integrate ElasticGrid from Squash UI into this project:",
+      "1. Ensure `clsx` and `tailwind-merge` are installed (no `motion` required).",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/elastic-grid.tsx` unchanged.",
+      "3. Place `<ElasticGrid className=\"-z-10\" />` inside a `relative isolate overflow-hidden` container so the mesh stretches behind your content.",
+      "4. Preserve the 1-cell overscan perimeter, damped spring rebound, batched rest-line rendering with local cursor brightening, DPR capping at 2, ResizeObserver, `prefers-reduced-motion: reduce` static grid fallback, and idle-sleep `requestAnimationFrame` loop.",
     ].join("\n"),
   },
 ];
