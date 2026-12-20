@@ -31,6 +31,8 @@ import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { PopCopyButtonVariantsDemo } from "@/components/demos/pop-copy-button-variants-demo";
 import { ReactiveDotGridDemo } from "@/components/demos/reactive-dot-grid-demo";
 import { ReactiveDotGridVariantsDemo } from "@/components/demos/reactive-dot-grid-variants-demo";
+import { ScrollPortalDemo } from "@/components/demos/scroll-portal-demo";
+import { ScrollPortalVariantsDemo } from "@/components/demos/scroll-portal-variants-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashButtonSizesDemo } from "@/components/demos/squash-button-sizes-demo";
 import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
@@ -113,6 +115,16 @@ const DEMO_REGISTRY: Record<string, DemoEntry> = {
       filename: "blob-loader-variants-demo.tsx",
       description:
         "Dynamic single-string label driven by live fetch stages with minDuration and onComplete callback (omit contained for full-screen fixed preloading).",
+    },
+  },
+  "scroll-portal": {
+    main: ScrollPortalDemo,
+    example: {
+      component: ScrollPortalVariantsDemo,
+      filePath: "src/components/demos/scroll-portal-variants-demo.tsx",
+      filename: "scroll-portal-variants-demo.tsx",
+      description:
+        "Custom render-prop choreography reading the smoothed progress MotionValue inside a containerRef (omit containerRef for full-page window scroll).",
     },
   },
   "hold-button": {

@@ -126,6 +126,11 @@ const COMPONENT_METADATA = {
     description:
       "Deck-of-cards kinetic typography where each letter unfolds from behind its neighbor while shifting through accent colors and settling seamlessly into base text.",
   },
+  "scroll-portal": {
+    title: "ScrollPortal",
+    description:
+      "A pinned scroll-driven media portal that expands seamlessly from an inset rounded frame to edge-to-edge full screen using GPU-composited clip-path and inverse zoom.",
+  },
 };
 
 function readNormalized(filePath) {

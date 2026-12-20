@@ -94,6 +94,12 @@
       "description": "A lightweight HTML5 canvas dot-matrix background whose dots subtly repel from the cursor with damped spring physics and automatic idle-sleep."
     },
     {
+      "name": "scroll-portal",
+      "type": "registry:ui",
+      "title": "ScrollPortal",
+      "description": "A pinned scroll-driven media portal that expands seamlessly from an inset rounded frame to edge-to-edge full screen using GPU-composited clip-path and inverse zoom."
+    },
+    {
       "name": "squash-button",
       "type": "registry:ui",
       "title": "SquashButton",

@@ -883,6 +883,110 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "scroll-portal",
+    title: "ScrollPortal",
+    description:
+      "A pinned scroll-driven media portal that expands seamlessly from an inset rounded frame to edge-to-edge full screen using GPU-composited clip-path and inverse zoom.",
+    category: "Display",
+    filePath: "src/registry/components/scroll-portal.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "media",
+        type: "React.ReactNode",
+        defaultValue: "required",
+        description:
+          "Background media element expanded by the portal (e.g. `next/image` with `fill`, `<video>`, canvas, or gradient).",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode | ((progress: MotionValue<number>) => React.ReactNode)",
+        defaultValue: "undefined",
+        description:
+          "Overlay content. A plain `ReactNode` automatically fades, rises, and sharpens in near full-screen; pass a render function to choreograph custom elements from the smoothed `0..1` progress `MotionValue`.",
+      },
+      {
+        name: "scrollHeight",
+        type: "string",
+        defaultValue: '"240vh"',
+        description:
+          "Total height of the outer scroll track controlling how long the sticky pin and expansion last.",
+      },
+      {
+        name: "stickyClassName",
+        type: "string",
+        defaultValue: '"h-[100dvh]"',
+        description:
+          "Height classes for the pinned sticky frame; override (e.g. `h-[420px]`) when embedding inside a fixed-height `containerRef`.",
+      },
+      {
+        name: "initialInsetX",
+        type: "number",
+        defaultValue: "10",
+        description:
+          "Horizontal percentage inset on left and right edges at rest before scrolling.",
+      },
+      {
+        name: "initialInsetY",
+        type: "number",
+        defaultValue: "14",
+        description:
+          "Vertical percentage inset on top and bottom edges at rest before scrolling.",
+      },
+      {
+        name: "initialRadius",
+        type: "number",
+        defaultValue: "28",
+        description:
+          "Initial corner radius in pixels at rest; animates smoothly to `0` at full-screen.",
+      },
+      {
+        name: "mediaScale",
+        type: "number",
+        defaultValue: "1.12",
+        description:
+          "Initial inverse zoom scale applied to `media`; eases smoothly down to `1` during expansion for subtle depth.",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the high-damping scroll-smoothing spring derived from `SPRINGS[feel]` so mouse-wheel scrolling glides without bounce.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Classes merged onto the outer scroll track `<section>` via cn().",
+      },
+      {
+        name: "contentClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Classes merged onto the centered overlay wrapper when `children` is a plain `ReactNode`.",
+      },
+    ],
+    agentPrompt: [
+      "Integrate ScrollPortal from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/scroll-portal.tsx` unchanged.",
+      "3. Mount `<ScrollPortal>` at full width (`w-full`) without any ancestor `overflow-hidden` or `overflow-x-hidden` (use `overflow-x-clip` if horizontal clipping is needed) so `position: sticky` pins cleanly.",
+      "4. Pass an image/video via `media`, and either plain JSX `children` (auto-reveals across progress 0.48–0.78) or a render prop `children={(progress) => ...}` (putting `useTransform` hooks inside a child component).",
+      "5. Preserve GPU-composited `clip-path: inset(...)` expansion over `[0, 0.72]`, full-screen hold `[0.72, 1]`, inverse `mediaScale`, `pointerEvents` gating while hidden, and the `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:
