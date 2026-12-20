@@ -131,6 +131,11 @@ const COMPONENT_METADATA = {
     description:
       "A pinned scroll-driven media portal that expands seamlessly from an inset rounded frame to edge-to-edge full screen using GPU-composited clip-path and inverse zoom.",
   },
+  "chroma-wall": {
+    title: "ChromaWall",
+    description:
+      "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles.",
+  },
 };
 
 function readNormalized(filePath) {

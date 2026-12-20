@@ -987,6 +987,107 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "chroma-wall",
+    title: "ChromaWall",
+    description:
+      "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles.",
+    category: "Display",
+    filePath: "src/registry/components/chroma-wall.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "images",
+        type: "ChromaWallImage[]",
+        defaultValue: "required",
+        description:
+          "Array of `{ src, alt, aspectRatio? }` image items distributed round-robin across columns. Returns `null` if empty.",
+      },
+      {
+        name: "columns",
+        type: "number",
+        defaultValue: "4",
+        description:
+          "Desktop column count (clamped `2`–`6`). Automatically scales down to `2` on mobile and `3` on `sm` screens.",
+      },
+      {
+        name: "speed",
+        type: "number",
+        defaultValue: "28",
+        description:
+          "Vertical drift speed in pixels per second with alternating column directions. Set to `0` to disable drifting.",
+      },
+      {
+        name: "gap",
+        type: "number",
+        defaultValue: "14",
+        description: "Pixel gap between columns and stacked tiles.",
+      },
+      {
+        name: "radius",
+        type: "number",
+        defaultValue: "16",
+        description: "Border radius in pixels applied to each image tile.",
+      },
+      {
+        name: "pauseOnHover",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Smoothly brakes the hovered column's drift speed to `0` using exponential damping and resumes on leave.",
+      },
+      {
+        name: "dimOthers",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Softly dims all non-hovered tiles to `opacity: 0.45` while one tile is focused or hovered.",
+      },
+      {
+        name: "squish",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables neighbor cushion-squish above and below the hovered tile plus volume-preserving press micro-squash.",
+      },
+      {
+        name: "masked",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Applies a vertical top/bottom linear gradient mask so drifting columns fade cleanly into the page.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Spring preset from `SPRINGS[feel]` controlling hover bloom and neighbor cushion-squish physics.",
+      },
+      {
+        name: "onImageClick",
+        type: "(image: ChromaWallImage, index: number) => void",
+        defaultValue: "undefined",
+        description:
+          "Optional callback invoked when a tile is clicked or activated via keyboard (`Enter` / `Space`), passing the image and its original index.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Utility classes merged onto the outer wall container via cn() (set height here, e.g. `h-[520px]`).",
+      },
+    ],
+    agentPrompt: [
+      "Integrate ChromaWall from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/chroma-wall.tsx` unchanged.",
+      "3. Render `<ChromaWall images={images} className=\"h-[520px] w-full\" />` with an explicit container height; replace placeholder URLs with your own local WebP assets or CDN URLs.",
+      "4. Preserve native `<img>` rendering (no Next.js `remotePatterns` required), ResizeObserver stride wrapping, exponential pulley braking on hover, seam-safe neighbor squish, `aria-hidden=\"true\"` on duplicate loop copies, and `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:

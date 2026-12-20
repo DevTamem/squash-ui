@@ -34,6 +34,12 @@
       "description": "A staggered letter-by-letter text reveal with a traveling two-letter color highlight trail and a restrained physical pop that settles back to the base text color."
     },
     {
+      "name": "chroma-wall",
+      "type": "registry:ui",
+      "title": "ChromaWall",
+      "description": "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles."
+    },
+    {
       "name": "dot-menu",
       "type": "registry:ui",
       "title": "DotMenu",
