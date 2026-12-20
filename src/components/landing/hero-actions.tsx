@@ -13,7 +13,7 @@ export function HeroActions() {
         feel="playful"
         variant="primary"
         size="lg"
-        onClick={() => router.push("/docs/components/squash-button")}
+        onClick={() => router.push("/components")}
       >
         Browse Components
       </SquashButton>

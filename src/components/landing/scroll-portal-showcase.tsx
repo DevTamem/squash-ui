@@ -58,7 +58,7 @@ function LandingPortalOverlay({ progress }: { progress: MotionValue<number> }) {
         </p>
 
         <Link
-          href="/docs/components/squash-button"
+          href="/components"
           className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         >
           <span>Browse components</span>

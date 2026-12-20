@@ -94,7 +94,7 @@ export function LandingPlayground() {
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <TileHeader
             title="SquashButton"
-            href="/docs/components/squash-button"
+            href="/components/squash-button"
           />
           <div className="flex flex-1 flex-wrap items-center justify-center gap-3 py-6">
             <SquashButton feel={feel} variant="primary">
@@ -113,7 +113,7 @@ export function LandingPlayground() {
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <TileHeader
             title="AnticipationToggle"
-            href="/docs/components/anticipation-toggle"
+            href="/components/anticipation-toggle"
           />
           <div className="flex flex-1 items-center justify-center gap-3.5 py-6">
             <AnticipationToggle
@@ -140,7 +140,7 @@ export function LandingPlayground() {
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <TileHeader
             title="DropBadge"
-            href="/docs/components/drop-badge"
+            href="/components/drop-badge"
             action={
               <button
                 type="button"
@@ -183,7 +183,7 @@ export function LandingPlayground() {
 
         {/* HoldButton */}
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
-          <TileHeader title="HoldButton" href="/docs/components/hold-button" />
+          <TileHeader title="HoldButton" href="/components/hold-button" />
           <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6">
             <HoldButton
               feel={feel}
@@ -208,7 +208,7 @@ export function LandingPlayground() {
         <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <TileHeader
             title="PopCopyButton"
-            href="/docs/components/pop-copy-button"
+            href="/components/pop-copy-button"
           />
           <div className="flex flex-1 flex-wrap items-center justify-center gap-3 py-6">
             <PopCopyButton
@@ -232,7 +232,7 @@ export function LandingPlayground() {
           feel={feel}
           className="flex min-h-[220px] flex-col justify-between bg-zinc-950 p-5 dark:bg-zinc-950"
         >
-          <TileHeader title="TiltCard" href="/docs/components/tilt-card" />
+          <TileHeader title="TiltCard" href="/components/tilt-card" />
           <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
             <p className="text-sm font-medium text-zinc-100">
               Move cursor across &amp; press

@@ -11,7 +11,7 @@ export interface NavSection {
   items: NavItem[];
 }
 
-export const DOCS_NAVIGATION: NavSection[] = [
+export const DOCS_GUIDE_SECTIONS: NavSection[] = [
   {
     title: "Getting Started",
     kind: "guide",
@@ -22,31 +22,55 @@ export const DOCS_NAVIGATION: NavSection[] = [
       { title: "Accessibility", href: "/docs/accessibility" },
     ],
   },
-  ...getComponentsByCategory().map(({ category, components }) => ({
+];
+
+export const COMPONENT_NAV_SECTIONS: NavSection[] =
+  getComponentsByCategory().map(({ category, components }) => ({
     title: category,
     kind: "component" as const,
     items: components.map((component) => ({
       title: component.title,
-      href: `/docs/components/${component.slug}`,
+      href: `/components/${component.slug}`,
     })),
-  })),
+  }));
+
+export const DOCS_NAVIGATION: NavSection[] = [
+  ...DOCS_GUIDE_SECTIONS,
+  ...COMPONENT_NAV_SECTIONS,
 ];
 
-const FLATTENED_NAV: NavItem[] = DOCS_NAVIGATION.flatMap(
+const FLATTENED_GUIDES: NavItem[] = DOCS_GUIDE_SECTIONS.flatMap(
   (section) => section.items
 );
+
+const FLATTENED_COMPONENTS: NavItem[] = COMPONENT_NAV_SECTIONS.flatMap(
+  (section) => section.items
+);
+
+function getPagerFromList(
+  list: NavItem[],
+  href: string
+): { prev: NavItem | null; next: NavItem | null } | null {
+  const index = list.findIndex((item) => item.href === href);
+  if (index === -1) {
+    return null;
+  }
+
+  return {
+    prev: index > 0 ? list[index - 1] : null,
+    next: index < list.length - 1 ? list[index + 1] : null,
+  };
+}
 
 export function getPagerForHref(href: string): {
   prev: NavItem | null;
   next: NavItem | null;
 } {
-  const index = FLATTENED_NAV.findIndex((item) => item.href === href);
-  if (index === -1) {
-    return { prev: null, next: null };
-  }
-
-  return {
-    prev: index > 0 ? FLATTENED_NAV[index - 1] : null,
-    next: index < FLATTENED_NAV.length - 1 ? FLATTENED_NAV[index + 1] : null,
-  };
+  return (
+    getPagerFromList(FLATTENED_GUIDES, href) ??
+    getPagerFromList(FLATTENED_COMPONENTS, href) ?? {
+      prev: null,
+      next: null,
+    }
+  );
 }

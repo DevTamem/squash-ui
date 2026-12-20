@@ -1,9 +1,9 @@
 export const COMPONENT_CATEGORIES = [
+  "Backgrounds",
   "Buttons",
   "Controls",
   "Display",
   "Text",
-  "Backgrounds",
 ] as const;
 
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number];
@@ -1813,7 +1813,7 @@ export function getComponentsByCategory(): ComponentCategoryGroup[] {
     category,
     components: COMPONENTS.filter(
       (component) => component.category === category
-    ),
+    ).sort((a, b) => a.title.localeCompare(b.title)),
   })).filter((group) => group.components.length > 0);
 }
 
