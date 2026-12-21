@@ -14,6 +14,7 @@ import {
   ChromaWall,
   type ChromaWallImage,
 } from "@/registry/components/chroma-wall";
+import { DepthText } from "@/registry/components/depth-text";
 import {
   DominoText,
   type DominoFont,
@@ -528,6 +529,79 @@ function StaticChromaWall() {
   );
 }
 
+function LiveDepthTextPreview() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = (now - start) / 1000;
+      const maxScroll = Math.max(1, node.scrollHeight - node.clientHeight);
+      const wave = (1 - Math.cos(t * 1.15)) * 0.5;
+      node.scrollTop = wave * maxScroll;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <div ref={scrollRef} className="relative h-full w-full overflow-hidden">
+      <DepthText
+        containerRef={scrollRef}
+        scrollHeight="640px"
+        stickyClassName="h-[220px]"
+        words={["Lightweight", "Spring-Driven", "Zero Lock-In"]}
+        spread={64}
+        maxBlur={8}
+        perspective={750}
+        feel="snappy"
+        wordClassName="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
+      />
+    </div>
+  );
+}
+
+function StaticDepthText() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center px-6">
+      <div className="flex flex-col items-center justify-center gap-1 select-none">
+        <span className="scale-75 text-lg font-semibold tracking-tight text-zinc-400 opacity-35 blur-[2.5px]">
+          Lightweight
+        </span>
+        <span className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
+          Spring-Driven
+        </span>
+        <span className="scale-75 text-lg font-semibold tracking-tight text-zinc-400 opacity-35 blur-[2.5px]">
+          Zero Lock-In
+        </span>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-4 flex h-[44%] w-3 -translate-y-1/2 justify-center text-white"
+      >
+        <div className="h-full w-[1.5px] rounded-full bg-current/15" />
+        <div
+          style={{
+            height: "54%",
+            clipPath: "polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%)",
+            background:
+              "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, currentColor 25%, transparent) 45%, currentColor 100%)",
+          }}
+          className="absolute top-0 w-[5px]"
+        />
+        <span className="absolute top-[54%] left-1/2 h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current shadow-[0_0_8px_currentColor]" />
+      </div>
+    </div>
+  );
+}
+
 function LiveShiftCardPreview() {
   return (
     <div className="relative flex h-full w-full items-center justify-center px-6">
@@ -694,6 +768,9 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
       return isLive ? <LiveWarpGridPreview /> : <StaticBackgroundWarp />;
 
     /* -------------------------------- Text -------------------------------- */
+    case "depth-text":
+      return isLive ? <LiveDepthTextPreview /> : <StaticDepthText />;
+
     case "domino-text":
       return isLive ? (
         <DominoText

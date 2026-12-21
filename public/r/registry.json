@@ -40,6 +40,12 @@
       "description": "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles."
     },
     {
+      "name": "depth-text",
+      "type": "registry:ui",
+      "title": "DepthText",
+      "description": "A sticky scroll-driven 3D rack-focus word sequence that cycles floating words along a vertical depth arc with subtle velocity squish and a tapered comet-tail progress bar."
+    },
+    {
       "name": "domino-text",
       "type": "registry:ui",
       "title": "DominoText",

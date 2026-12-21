@@ -146,6 +146,11 @@ const COMPONENT_METADATA = {
     description:
       "A sticky scroll-driven split-reveal card that pins dead-center, glides smoothly left or right with subtle velocity-driven stretch and lean, reveals secondary content beside it, and unpins back to normal scroll.",
   },
+  "depth-text": {
+    title: "DepthText",
+    description:
+      "A sticky scroll-driven 3D rack-focus word sequence that cycles floating words along a vertical depth arc with subtle velocity squish and a tapered comet-tail progress bar.",
+  },
 };
 
 function readNormalized(filePath) {
