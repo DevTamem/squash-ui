@@ -528,6 +528,76 @@ function StaticChromaWall() {
   );
 }
 
+function LiveShiftCardPreview() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center px-6">
+      <div className="relative grid w-full max-w-[270px] grid-cols-2 items-center gap-4">
+        <motion.div
+          initial={{ x: "calc(50% + 8px)", scaleX: 1, scaleY: 1, rotate: 0 }}
+          animate={{
+            x: 0,
+            scaleX: [1, 1.05, 1],
+            scaleY: [1, 0.96, 1],
+            rotate: [0, -1.6, 0],
+          }}
+          transition={{
+            x: { ...SPRINGS.snappy, stiffness: 260, damping: 28 },
+            scaleX: { duration: 0.45, ease: "easeOut" },
+            scaleY: { duration: 0.45, ease: "easeOut" },
+            rotate: { duration: 0.45, ease: "easeOut" },
+          }}
+          className="flex h-24 flex-col justify-between rounded-xl border border-zinc-700 bg-zinc-900/95 p-3 will-change-transform"
+        >
+          <span className="h-1.5 w-8 rounded-full bg-[#D4AF37]" />
+          <div className="space-y-1.5">
+            <span className="block h-2 w-14 rounded-full bg-zinc-200" />
+            <span className="block h-1.5 w-20 rounded-full bg-zinc-600" />
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0.15, x: 10, y: 6 }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          transition={{
+            delay: 0.12,
+            duration: 0.42,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="space-y-2"
+        >
+          <span className="block h-1.5 w-10 rounded-full bg-zinc-500" />
+          <span className="block h-2.5 w-24 rounded-full bg-zinc-100" />
+          <span className="block h-1.5 w-full rounded-full bg-zinc-600" />
+          <span className="block h-1.5 w-4/5 rounded-full bg-zinc-700" />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function StaticShiftCard() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center px-6">
+      <div className="relative grid w-full max-w-[270px] grid-cols-2 items-center gap-4">
+        <div className="col-start-1 row-start-1 translate-x-[calc(50%+8px)] flex h-24 flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/80 p-3">
+          <span className="h-1.5 w-8 rounded-full bg-zinc-700" />
+          <div className="space-y-1.5">
+            <span className="block h-2 w-14 rounded-full bg-zinc-300" />
+            <span className="block h-1.5 w-20 rounded-full bg-zinc-700" />
+          </div>
+        </div>
+
+        <div className="col-start-2 row-start-1 space-y-2 opacity-20">
+          <span className="block h-1.5 w-10 rounded-full bg-zinc-600" />
+          <span className="block h-2.5 w-24 rounded-full bg-zinc-400" />
+          <span className="block h-1.5 w-full rounded-full bg-zinc-600" />
+          <span className="block h-1.5 w-4/5 rounded-full bg-zinc-700" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function StaticScrollPortal() {
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
@@ -788,6 +858,9 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
     /* ------------------------------- Display ------------------------------ */
     case "scroll-portal":
       return isLive ? <LiveScrollPortalPreview /> : <StaticScrollPortal />;
+
+    case "shift-card":
+      return isLive ? <LiveShiftCardPreview /> : <StaticShiftCard />;
 
     case "chroma-wall":
       return isLive ? (

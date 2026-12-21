@@ -1089,6 +1089,151 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "shift-card",
+    title: "ShiftCard",
+    description:
+      "A sticky scroll-driven split-reveal card that pins dead-center, glides smoothly left or right with subtle velocity-driven stretch and lean, reveals secondary content beside it, and unpins back to normal scroll.",
+    category: "Display",
+    filePath: "src/registry/components/shift-card.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: "required",
+        description:
+          "The card's main content. Stays visible throughout the entire scroll when `intro` is omitted, or crossfades in as the card shifts.",
+      },
+      {
+        name: "intro",
+        type: "React.ReactNode",
+        defaultValue: "undefined",
+        description:
+          "Optional initial content displayed centered inside the card while pinned; crossfades smoothly into `children` with subtle vertical rise and blur during the shift.",
+      },
+      {
+        name: "aside",
+        type: "React.ReactNode",
+        defaultValue: "required",
+        description:
+          "Secondary text or content that fades and sharpens in beside the card on desktop, or underneath on mobile.",
+      },
+      {
+        name: "direction",
+        type: '"left" | "right"',
+        defaultValue: '"left"',
+        description:
+          "Side the card shifts toward on desktop; `aside` automatically reveals in the opposite column.",
+      },
+      {
+        name: "scrollHeight",
+        type: "string",
+        defaultValue: '"240vh"',
+        description:
+          "Total height of the outer scroll track controlling how long the sticky pin, shift, and hold phases last.",
+      },
+      {
+        name: "stickyClassName",
+        type: "string",
+        defaultValue: '"h-[100dvh]"',
+        description:
+          "Height classes for the pinned viewport frame; override (e.g. `h-[440px]`) when embedding inside a fixed-height `containerRef`.",
+      },
+      {
+        name: "squish",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables subtle velocity-driven horizontal stretch and lean while the card glides on desktop.",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the high-damping scroll-smoothing spring derived from `SPRINGS[feel]` (`damping >= 36`) so mouse-wheel scrolling glides cleanly without bounce.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional classes merged onto the outer scroll track `<section>` via cn(). Avoid `overflow-hidden` here so `position: sticky` pins reliably.",
+      },
+      {
+        name: "cardClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged into the monochrome zinc card surface.",
+      },
+      {
+        name: "asideClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged into the `aside` reveal container.",
+      },
+    ],
+    usage: `import { ShiftCard } from "@/components/ui/shift-card";
+
+export function FeatureStory() {
+  return (
+    <ShiftCard
+      direction="left"
+      intro={
+        <div className="py-6 text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            Pinned Stage
+          </p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+            Start dead center.
+          </h3>
+        </div>
+      }
+      aside={
+        <div className="space-y-3">
+          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            Split Reveal
+          </p>
+          <h3 className="text-3xl font-semibold tracking-tight">
+            Reveal the story in motion.
+          </h3>
+          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Scroll-driven choreography pins the card at center, glides it aside
+            with subtle velocity stretch, and holds a balanced layout before
+            releasing back to normal scroll.
+          </p>
+        </div>
+      }
+    >
+      <div className="space-y-2">
+        <p className="text-3xl font-semibold tracking-tight">60 fps</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Zero layout reflow with ResizeObserver centering and GPU transforms.
+        </p>
+      </div>
+    </ShiftCard>
+  );
+}`,
+    agentPrompt: [
+      "Integrate ShiftCard from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/shift-card.tsx` unchanged.",
+      "3. Mount `<ShiftCard>` without any ancestor `overflow-hidden` or `overflow-x-hidden` (use `overflow-x-clip` if horizontal clipping is needed) so `position: sticky` pins cleanly. Omit `containerRef` to track `window` scroll, or pass `containerRef` with matching `stickyClassName` inside a scrollable frame.",
+      "4. Pass required `children` and `aside`, plus optional `intro` (crossfades cleanly into `children` during the shift), `direction` (`left` | `right`), `squish`, and `feel`.",
+      "5. Preserve pixel-exact `ResizeObserver` + `matchMedia(\"(min-width: 768px)\")` dead-center offsets, high-damping `useSpring` scroll smoothing, clamped `useVelocity` stretch/lean, `pointerEvents` gating, and the `useReducedMotion()` static 2-column split fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:
