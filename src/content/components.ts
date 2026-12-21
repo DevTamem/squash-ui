@@ -1234,6 +1234,154 @@ export function FeatureStory() {
     ].join("\n"),
   },
   {
+    slug: "scroll-ribbon",
+    title: "ScrollRibbon",
+    description:
+      "A scroll-driven variable-width calligraphy ribbon that draws itself naturally as you scroll past it, with flat-nib thickness modulation, velocity-driven nib pressure, and optional editorial overlay.",
+    category: "Display",
+    filePath: "src/registry/components/scroll-ribbon.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "preset",
+        type: '"loop" | "wave" | "arc"',
+        defaultValue: '"loop"',
+        description:
+          "Built-in right-to-left centerline curve (`loop` loop-de-loop, `wave` double S-curve, or `arc` sweeping diagonal). Overridden when `path` is supplied.",
+      },
+      {
+        name: "path",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Optional custom SVG centerline `d` attribute string overriding `preset`.",
+      },
+      {
+        name: "viewBox",
+        type: "string",
+        defaultValue: '"0 0 1200 320" (by preset)',
+        description:
+          "Optional custom SVG `viewBox`; defaults to `" +
+          "0 0 1200 320" +
+          "` for `loop`, `" +
+          "0 0 1200 260" +
+          "` for `wave`, and `" +
+          "0 0 1200 220" +
+          "` for `arc`.",
+      },
+      {
+        name: "reverse",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Reverses the sampled centerline points so the ribbon draws from left to right instead of right to left.",
+      },
+      {
+        name: "minWidth",
+        type: "number",
+        defaultValue: "4",
+        description:
+          "Minimum ribbon stroke thickness on sharp vertical twists, in SVG units.",
+      },
+      {
+        name: "maxWidth",
+        type: "number",
+        defaultValue: "28",
+        description:
+          "Maximum ribbon stroke thickness on broad horizontal sweeps, in SVG units.",
+      },
+      {
+        name: "nibAngle",
+        type: "number",
+        defaultValue: "28",
+        description:
+          "Virtual flat calligraphy nib angle in degrees controlling where the ribbon pinches thin versus flares thick.",
+      },
+      {
+        name: "tone",
+        type: '"mono" | "accent"',
+        defaultValue: '"mono"',
+        description:
+          "`mono` uses `currentColor` for crisp black-on-light / white-on-dark ink; `accent` uses a scoped warm gold (`#D4AF37`) to deep cobalt (`#3B82F6`) SVG gradient.",
+      },
+      {
+        name: "squish",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables subtle velocity-driven nib pressure that swells ribbon thickness during fast scrolls and relaxes smoothly at rest.",
+      },
+      {
+        name: "offset",
+        type: 'NonNullable<Parameters<typeof useScroll>[0]>["offset"]',
+        defaultValue: '["start 85%", "end 35%"]',
+        description:
+          "`useScroll` target/viewport intersection offsets controlling when the ribbon begins and completes drawing.",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the high-damping scroll-smoothing spring derived from `SPRINGS[feel]` (`damping >= 36`) so mouse-wheel scrolling glides cleanly.",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode | ((progress: MotionValue<number>) => React.ReactNode)",
+        defaultValue: "undefined",
+        description:
+          "Optional overlay layered over the ribbon. Plain JSX gently fades and rises in across progress `0.22–0.60`; a render function receives `smoothProgress`.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the outer wrapper `<div>` via cn().",
+      },
+      {
+        name: "svgClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the `<svg>` element.",
+      },
+    ],
+    usage: `import { ScrollRibbon } from "@/components/ui/scroll-ribbon";
+
+// 1. Standalone section divider
+export function RibbonDivider() {
+  return <ScrollRibbon preset="loop" tone="mono" />;
+}
+
+// 2. Woven behind an editorial headline
+export function EditorialRibbon() {
+  return (
+    <ScrollRibbon preset="loop" tone="accent" maxWidth={32}>
+      <h2 className="text-3xl font-semibold tracking-tight">
+        Built to flow between sections.
+      </h2>
+    </ScrollRibbon>
+  );
+}`,
+    agentPrompt: [
+      "Integrate ScrollRibbon from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/scroll-ribbon.tsx` unchanged.",
+      "3. Render `<ScrollRibbon />` directly in normal document flow (not sticky/pinned) as a divider, or pass `children` to layer an editorial overlay that fades and rises in as the ribbon draws.",
+      "4. Use `preset` (`loop` | `wave` | `arc`) or a custom `path` + `viewBox`, plus `tone` (`mono` | `accent`), `reverse`, `minWidth`, `maxWidth`, `nibAngle`, and `squish`.",
+      "5. Preserve pre-sampled flat-nib polygon ribbon construction from `0` to `progress` (zero self-intersection bleed, zero per-frame React re-renders), `useId()`-scoped accent gradient, high-damping `useSpring`, and `useReducedMotion()` static completed ribbon fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:

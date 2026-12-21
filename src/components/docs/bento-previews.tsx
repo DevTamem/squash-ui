@@ -33,6 +33,7 @@ import { PeelText } from "@/registry/components/peel-text";
 import { PopCopyButton } from "@/registry/components/pop-copy-button";
 import { ReactiveDotGrid } from "@/registry/components/reactive-dot-grid";
 import { ScrollPortal } from "@/registry/components/scroll-portal";
+import { ScrollRibbon } from "@/registry/components/scroll-ribbon";
 import { SquashButton } from "@/registry/components/squash-button";
 import { SquashSwap } from "@/registry/components/squash-swap";
 import { TiltCard } from "@/registry/components/tilt-card";
@@ -672,6 +673,70 @@ function StaticShiftCard() {
   );
 }
 
+function LiveScrollRibbonPreview() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = Math.min((now - start) / 1400, 1);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const maxScroll = Math.max(1, node.scrollHeight - node.clientHeight);
+      node.scrollTop = eased * maxScroll;
+      if (elapsed < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <div ref={scrollRef} className="relative h-full w-full overflow-hidden">
+      <div className="h-[170px]" />
+      <div className="px-3">
+        <ScrollRibbon
+          containerRef={scrollRef}
+          offset={["start 85%", "end 68%"]}
+          preset="loop"
+          tone="mono"
+          minWidth={6}
+          maxWidth={34}
+          feel="snappy"
+          svgClassName="text-zinc-100"
+        />
+      </div>
+      <div className="h-[70px]" />
+    </div>
+  );
+}
+
+function StaticScrollRibbon() {
+  return (
+    <div className="flex h-full w-full items-center justify-center px-3">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 320"
+        preserveAspectRatio="xMidYMid meet"
+        className="block h-auto w-full text-zinc-200/85"
+      >
+        <path
+          d="M 1220 150 C 1105 170, 1010 228, 920 225 C 830 222, 715 210, 715 165 C 715 120, 755 90, 800 90 C 845 90, 885 165, 830 225 C 775 285, 700 268, 620 255 C 520 238, 465 145, 390 145 C 275 145, 135 235, -20 225"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="22"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 function StaticScrollPortal() {
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
@@ -935,6 +1000,9 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
     /* ------------------------------- Display ------------------------------ */
     case "scroll-portal":
       return isLive ? <LiveScrollPortalPreview /> : <StaticScrollPortal />;
+
+    case "scroll-ribbon":
+      return isLive ? <LiveScrollRibbonPreview /> : <StaticScrollRibbon />;
 
     case "shift-card":
       return isLive ? <LiveShiftCardPreview /> : <StaticShiftCard />;

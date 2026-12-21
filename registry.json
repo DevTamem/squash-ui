@@ -387,6 +387,27 @@
       ]
     },
     {
+      "name": "scroll-ribbon",
+      "type": "registry:ui",
+      "title": "ScrollRibbon",
+      "description": "A scroll-driven variable-width calligraphy ribbon that draws itself naturally as you scroll past it, with flat-nib thickness modulation, velocity-driven nib pressure, and optional editorial overlay.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/scroll-ribbon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-ribbon.tsx"
+        }
+      ]
+    },
+    {
       "name": "shift-card",
       "type": "registry:ui",
       "title": "ShiftCard",
