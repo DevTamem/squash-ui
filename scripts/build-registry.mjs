@@ -151,6 +151,11 @@ const COMPONENT_METADATA = {
     description:
       "A sticky scroll-driven 3D rack-focus word sequence that cycles floating words along a vertical depth arc with subtle velocity squish and a tapered comet-tail progress bar.",
   },
+  "scroll-ribbon": {
+    title: "ScrollRibbon",
+    description:
+      "A scroll-driven variable-width calligraphy ribbon that draws itself naturally as you scroll past it, with flat-nib thickness modulation, velocity-driven nib pressure, and optional editorial overlay.",
+  },
 };
 
 function readNormalized(filePath) {
