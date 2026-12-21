@@ -366,6 +366,27 @@
       ]
     },
     {
+      "name": "shift-card",
+      "type": "registry:ui",
+      "title": "ShiftCard",
+      "description": "A sticky scroll-driven split-reveal card that pins dead-center, glides smoothly left or right with subtle velocity-driven stretch and lean, reveals secondary content beside it, and unpins back to normal scroll.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/shift-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shift-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "squash-button",
       "type": "registry:ui",
       "title": "SquashButton",

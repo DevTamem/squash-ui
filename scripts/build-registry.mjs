@@ -141,6 +141,11 @@ const COMPONENT_METADATA = {
     description:
       "Packed, infinitely drifting vertical columns of monochrome images that bloom into color on hover, softly dim surroundings, brake the column's drift, and cushion-squish neighboring tiles.",
   },
+  "shift-card": {
+    title: "ShiftCard",
+    description:
+      "A sticky scroll-driven split-reveal card that pins dead-center, glides smoothly left or right with subtle velocity-driven stretch and lean, reveals secondary content beside it, and unpins back to normal scroll.",
+  },
 };
 
 function readNormalized(filePath) {

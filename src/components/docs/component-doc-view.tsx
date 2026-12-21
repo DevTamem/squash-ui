@@ -20,6 +20,7 @@ import { PeelTextDemo } from "@/components/demos/peel-text-demo";
 import { PopCopyButtonDemo } from "@/components/demos/pop-copy-button-demo";
 import { ReactiveDotGridDemo } from "@/components/demos/reactive-dot-grid-demo";
 import { ScrollPortalDemo } from "@/components/demos/scroll-portal-demo";
+import { ShiftCardDemo } from "@/components/demos/shift-card-demo";
 import { SquashButtonDemo } from "@/components/demos/squash-button-demo";
 import { SquashSwapDemo } from "@/components/demos/squash-swap-demo";
 import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
@@ -43,6 +44,7 @@ const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "blob-loader": BlobLoaderDemo,
   "scroll-portal": ScrollPortalDemo,
   "chroma-wall": ChromaWallDemo,
+  "shift-card": ShiftCardDemo,
   "hold-button": HoldButtonDemo,
   "bouncy-text": BouncyTextDemo,
   "tilt-card": TiltCardDemo,
