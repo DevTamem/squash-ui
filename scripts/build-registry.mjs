@@ -156,6 +156,11 @@ const COMPONENT_METADATA = {
     description:
       "A scroll-driven variable-width calligraphy ribbon that draws itself naturally as you scroll past it, with flat-nib thickness modulation, velocity-driven nib pressure, and optional editorial overlay.",
   },
+  "wave-out-button": {
+    title: "WaveOutButton",
+    description:
+      "A sign-out button that compresses with motion blur into a staggered farewell text wave (default \"cya\"), holds briefly, and dissolves away cleanly before triggering sign-out.",
+  },
 };
 
 function readNormalized(filePath) {

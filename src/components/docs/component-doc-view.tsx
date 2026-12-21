@@ -29,6 +29,7 @@ import { TiltCardDemo } from "@/components/demos/tilt-card-demo";
 import { VelocityTextDemo } from "@/components/demos/velocity-text-demo";
 import { WarpGridDemo } from "@/components/demos/warp-grid-demo";
 import { WashTextDemo } from "@/components/demos/wash-text-demo";
+import { WaveOutButtonDemo } from "@/components/demos/wave-out-button-demo";
 import { WipeMenuDemo } from "@/components/demos/wipe-menu-demo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { ComponentPreview } from "@/components/docs/component-preview";
@@ -52,6 +53,7 @@ const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "bouncy-text": BouncyTextDemo,
   "tilt-card": TiltCardDemo,
   "pop-copy-button": PopCopyButtonDemo,
+  "wave-out-button": WaveOutButtonDemo,
   "wash-text": WashTextDemo,
   "squash-swap": SquashSwapDemo,
   "chase-text": ChaseTextDemo,
