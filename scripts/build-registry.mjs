@@ -161,6 +161,11 @@ const COMPONENT_METADATA = {
     description:
       "A sign-out button that compresses with motion blur into a staggered farewell text wave (default \"cya\"), holds briefly, and dissolves away cleanly before triggering sign-out.",
   },
+  "invert-walls": {
+    title: "InvertWalls",
+    description:
+      "A sticky scroll-driven reveal where two opposing walls sweep inward horizontally or vertically to invert the colors of whatever content sits inside them at 60fps with zero DOM duplication.",
+  },
 };
 
 function readNormalized(filePath) {

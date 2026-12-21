@@ -82,6 +82,12 @@
       "description": "A segmented tab bar whose active pill hops in a subtle parabolic arc with takeoff and landing squash-and-stretch."
     },
     {
+      "name": "invert-walls",
+      "type": "registry:ui",
+      "title": "InvertWalls",
+      "description": "A sticky scroll-driven reveal where two opposing walls sweep inward horizontally or vertically to invert the colors of whatever content sits inside them at 60fps with zero DOM duplication."
+    },
+    {
       "name": "morph-stepper",
       "type": "registry:ui",
       "title": "MorphStepper",

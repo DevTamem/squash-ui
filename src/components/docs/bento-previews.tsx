@@ -791,6 +791,65 @@ function StaticScrollRibbon() {
   );
 }
 
+function LiveInvertWallsPreview() {
+  return (
+    <div className="relative isolate flex h-28 w-48 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+      <div className="relative z-10 flex w-36 flex-col items-center gap-2 rounded-lg border border-zinc-200/90 bg-zinc-950 p-3">
+        <span className="h-1.5 w-10 rounded-full bg-zinc-500" />
+        <span className="h-2.5 w-24 rounded-full bg-white" />
+        <span className="mt-1 h-4 w-16 rounded-full bg-white" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 mix-blend-difference"
+      >
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: [0, 1, 1, 0] }}
+          transition={{
+            duration: 2.2,
+            times: [0, 0.42, 0.68, 1],
+            repeat: Infinity,
+            ease: [0.4, 0, 0.2, 1],
+          }}
+          className="absolute top-0 bottom-0 left-0 w-[calc(50%+1px)] origin-left bg-white"
+        />
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: [0, 1, 1, 0] }}
+          transition={{
+            duration: 2.2,
+            times: [0, 0.42, 0.68, 1],
+            repeat: Infinity,
+            ease: [0.4, 0, 0.2, 1],
+          }}
+          className="absolute top-0 right-0 bottom-0 w-[calc(50%+1px)] origin-right bg-white"
+        />
+      </div>
+    </div>
+  );
+}
+
+function StaticInvertWalls() {
+  return (
+    <div className="relative isolate flex h-28 w-48 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+      <div className="relative z-10 flex w-36 flex-col items-center gap-2 rounded-lg border border-zinc-200/90 bg-zinc-950 p-3">
+        <span className="h-1.5 w-10 rounded-full bg-zinc-500" />
+        <span className="h-2.5 w-24 rounded-full bg-white" />
+        <span className="mt-1 h-4 w-16 rounded-full bg-white" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 mix-blend-difference"
+      >
+        <div className="absolute top-0 bottom-0 left-0 w-1/2 bg-white" />
+      </div>
+    </div>
+  );
+}
+
 function StaticScrollPortal() {
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
@@ -1057,6 +1116,9 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
 
     case "scroll-ribbon":
       return isLive ? <LiveScrollRibbonPreview /> : <StaticScrollRibbon />;
+
+    case "invert-walls":
+      return isLive ? <LiveInvertWallsPreview /> : <StaticInvertWalls />;
 
     case "shift-card":
       return isLive ? <LiveShiftCardPreview /> : <StaticShiftCard />;
