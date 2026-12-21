@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Check, Copy, Pencil, RotateCcw, Share2 } from "lucide-react";
+import { Check, Copy, LogOut, Pencil, RotateCcw, Share2 } from "lucide-react";
 
 import { SITE_WASH_COLORS } from "@/lib/site";
 import { AnticipationToggle } from "@/registry/components/anticipation-toggle";
@@ -369,6 +369,60 @@ function LiveDotMenuPreview() {
         side="right"
         feel="playful"
       />
+    </div>
+  );
+}
+
+function LiveWaveOutButtonPreview() {
+  const chars = ["c", "y", "a"];
+
+  return (
+    <div className="relative flex h-11 items-center justify-center">
+      <motion.span
+        initial={{ scaleX: 1, scaleY: 1, opacity: 1, filter: "blur(0px)" }}
+        animate={{
+          scaleX: [1, 1.1, 0.45],
+          scaleY: [1, 0.88, 0.7],
+          opacity: [1, 0.85, 0],
+          filter: ["blur(0px)", "blur(2px)", "blur(8px)"],
+        }}
+        transition={{ duration: 0.24, ease: [0.4, 0, 0.2, 1] }}
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-red-700/20 bg-red-600 px-5 text-sm font-medium text-white shadow-sm"
+      >
+        <span>Sign out</span>
+        <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+      </motion.span>
+
+      <span className="pointer-events-none absolute inline-flex items-baseline text-lg font-semibold tracking-tight text-red-400">
+        {chars.map((char, index) => (
+          <motion.span
+            key={`${index}-${char}`}
+            initial={{
+              opacity: 0,
+              y: 10,
+              scaleX: 1.2,
+              scaleY: 0.65,
+              filter: "blur(8px)",
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scaleX: 1,
+              scaleY: 1,
+              filter: "blur(0px)",
+            }}
+            transition={{
+              ...SPRINGS.playful,
+              delay: 0.14 + index * 0.05,
+              opacity: { duration: 0.2, delay: 0.14 + index * 0.05 },
+              filter: { duration: 0.22, delay: 0.14 + index * 0.05 },
+            }}
+            className="inline-block origin-bottom"
+          >
+            {char}
+          </motion.span>
+        ))}
+      </span>
     </div>
   );
 }
@@ -1138,6 +1192,16 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
         <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-200">
           <Copy className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           <span>Copy CLI</span>
+        </span>
+      );
+
+    case "wave-out-button":
+      return isLive ? (
+        <LiveWaveOutButtonPreview />
+      ) : (
+        <span className="inline-flex h-10 items-center gap-2 rounded-full border border-red-700/20 bg-red-600 px-5 text-sm font-medium text-white shadow-sm">
+          <span>Sign out</span>
+          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       );
 

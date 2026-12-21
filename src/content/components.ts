@@ -257,6 +257,96 @@ export const COMPONENTS: ComponentDoc[] = [
     ].join("\n"),
   },
   {
+    slug: "wave-out-button",
+    title: "WaveOutButton",
+    description:
+      "A sign-out button that compresses with motion blur into a staggered farewell text wave (default \"cya\"), holds briefly, and dissolves away cleanly before triggering sign-out.",
+    category: "Buttons",
+    filePath: "src/registry/components/wave-out-button.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        defaultValue: '"Sign out"',
+        description: "Text label displayed on the button in its idle state.",
+      },
+      {
+        name: "farewellLabel",
+        type: "string",
+        defaultValue: '"cya"',
+        description:
+          "Customizable farewell text the button morphs into with a staggered blur-unblur character wave.",
+      },
+      {
+        name: "onSignOut",
+        type: "() => void",
+        defaultValue: "undefined",
+        description:
+          "Callback invoked right after the farewell text dissolves away (or after 200ms under reduced motion).",
+      },
+      {
+        name: "holdDuration",
+        type: "number",
+        defaultValue: "900",
+        description:
+          "Duration in milliseconds the farewell text remains visible before blurring and drifting out.",
+      },
+      {
+        name: "variant",
+        type: '"red" | "dark"',
+        defaultValue: '"red"',
+        description:
+          "`red` uses a red pill button and red farewell ink; `dark` uses a monochrome zinc pill and zinc farewell ink.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Shared spring preset controlling button hover/press feel and staggered character squash-hop settle.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Disables clicks, lowers opacity, and turns off hover and tap motion transforms.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged onto the idle button surface with cn().",
+      },
+    ],
+    usage: `import { WaveOutButton } from "@/components/ui/wave-out-button";
+
+export function AccountMenu() {
+  return (
+    <WaveOutButton
+      label="Sign out"
+      farewellLabel="cya"
+      holdDuration={900}
+      variant="red"
+      feel="playful"
+      onSignOut={() => {
+        // Clear session or redirect
+      }}
+    />
+  );
+}`,
+    agentPrompt: [
+      "Integrate WaveOutButton from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, `tailwind-merge`, and `lucide-react` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/wave-out-button.tsx` unchanged.",
+      "3. Render `<WaveOutButton onSignOut={handleSignOut} />` with optional `label`, `farewellLabel` (default `\"cya\"`), `holdDuration`, `variant` (`red` | `dark`), and `feel` (`snappy` | `playful` | `bouncy`).",
+      "4. Preserve the fixed-height centered anchor (`h-11`), blur-bridged button collapse into staggered character squash-hop wave, `sr-only` + `aria-hidden` character spans, timer cleanup on unmount, and `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "anticipation-toggle",
     title: "AnticipationToggle",
     description:

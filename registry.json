@@ -548,6 +548,28 @@
       ]
     },
     {
+      "name": "wave-out-button",
+      "type": "registry:ui",
+      "title": "WaveOutButton",
+      "description": "A sign-out button that compresses with motion blur into a staggered farewell text wave (default \"cya\"), holds briefly, and dissolves away cleanly before triggering sign-out.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/wave-out-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wave-out-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "wipe-menu",
       "type": "registry:ui",
       "title": "WipeMenu",

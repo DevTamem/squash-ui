@@ -166,6 +166,12 @@
       "description": "Smooth diagonal color-wave text animation clipped directly to typography that glides across once and settles into crisp solid text."
     },
     {
+      "name": "wave-out-button",
+      "type": "registry:ui",
+      "title": "WaveOutButton",
+      "description": "A sign-out button that compresses with motion blur into a staggered farewell text wave (default \"cya\"), holds briefly, and dissolves away cleanly before triggering sign-out."
+    },
+    {
       "name": "wipe-menu",
       "type": "registry:ui",
       "title": "WipeMenu",
