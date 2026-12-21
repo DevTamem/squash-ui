@@ -2055,6 +2055,151 @@ export function DisplayHeadline() {
       "4. Preserve per-character invisible ghost spans (for zero layout jitter), `ResizeObserver` + `document.fonts.ready` center measurement, `AnimatePresence` `custom` wave vectors, `sr-only` text for screen readers, and `useReducedMotion()` static fallback.",
     ].join("\n"),
   },
+  {
+    slug: "depth-text",
+    title: "DepthText",
+    description:
+      "A sticky scroll-driven 3D rack-focus word sequence that cycles floating words along a vertical depth arc with subtle velocity squish and a tapered comet-tail progress bar.",
+    category: "Text",
+    filePath: "src/registry/components/depth-text.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "words",
+        type: "string[]",
+        defaultValue: "required",
+        description:
+          "Ordered words that cycle through the 3D rack-focus depth arc as you scroll. Returns `null` if empty.",
+      },
+      {
+        name: "scrollHeight",
+        type: "string",
+        defaultValue: "`${Math.max(180, words.length * 90)}vh`",
+        description:
+          "Total height of the outer scroll track controlling scroll room per word; override (e.g. `1450px`) inside fixed-height `containerRef` frames.",
+      },
+      {
+        name: "stickyClassName",
+        type: "string",
+        defaultValue: '"h-[100dvh]"',
+        description:
+          "Height classes for the pinned viewport frame; match the container height when using `containerRef`.",
+      },
+      {
+        name: "spread",
+        type: "number",
+        defaultValue: "150",
+        description:
+          "Vertical pixel spacing per word step along the 3D wheel arc.",
+      },
+      {
+        name: "maxBlur",
+        type: "number",
+        defaultValue: "12",
+        description:
+          "Maximum Gaussian blur in pixels applied to off-focus words before they fade out.",
+      },
+      {
+        name: "perspective",
+        type: "number",
+        defaultValue: "1000",
+        description:
+          "CSS 3D perspective distance in pixels applied to the word stage.",
+      },
+      {
+        name: "squish",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Enables subtle velocity-driven vertical stretch and horizontal squeeze during fast scroll flicks.",
+      },
+      {
+        name: "showProgress",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Displays the tapered comet-tail progress bar with word anchor ticks along the side of the pinned frame.",
+      },
+      {
+        name: "progressPosition",
+        type: '"left" | "right"',
+        defaultValue: '"right"',
+        description:
+          "Side edge where the vertical comet-tail progress bar is anchored.",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the high-damping scroll-smoothing spring derived from `SPRINGS[feel]` (`damping >= 36`) so mouse-wheel scrolling glides cleanly without bounce.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Classes merged onto the outer scroll track `<section>` via cn(). Avoid `overflow-hidden` here so `position: sticky` pins reliably.",
+      },
+      {
+        name: "wordClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography classes applied to each floating word (font size, weight, tracking, color).",
+      },
+    ],
+    usage: `import * as React from "react";
+import { DepthText } from "@/components/ui/depth-text";
+
+const WORDS = ["Lightweight", "Copy-Paste", "Spring-Driven", "Zero Lock-In"];
+
+// 1. Default window scroll
+export function WindowDepthSequence() {
+  return (
+    <DepthText
+      words={WORDS}
+      wordClassName="text-5xl sm:text-7xl font-semibold tracking-tight"
+    />
+  );
+}
+
+// 2. Scoped inside a scrollable containerRef
+export function FramedDepthSequence() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  return (
+    <div
+      ref={scrollRef}
+      className="h-[440px] w-full overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <DepthText
+        containerRef={scrollRef}
+        scrollHeight="1450px"
+        stickyClassName="h-[440px]"
+        words={WORDS}
+        wordClassName="text-4xl sm:text-6xl font-semibold tracking-tight"
+      />
+    </div>
+  );
+}`,
+    agentPrompt: [
+      "Integrate DepthText from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/depth-text.tsx` unchanged.",
+      "3. Mount `<DepthText words={...} />` without any ancestor `overflow-hidden` or `overflow-x-hidden` (use `overflow-x-clip` if horizontal clipping is needed) so `position: sticky` pins cleanly. Omit `containerRef` to track `window` scroll, or pass `containerRef` with matching `stickyClassName` inside a scrollable box.",
+      "4. Customize `spread`, `maxBlur`, `perspective`, `squish`, `showProgress`, `progressPosition`, `feel`, and `wordClassName` while preserving the minimalist monochrome zinc aesthetic.",
+      "5. Keep the internal `DepthWord` subcomponent (no hooks in loops), clamped `[0.08, 0.92]` scroll-to-index mapping, high-damping `useSpring`, tapered comet-tail `DepthProgress`, and `useReducedMotion()` static vertical stack fallback.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentsByCategory(): ComponentCategoryGroup[] {

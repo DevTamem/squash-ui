@@ -125,6 +125,27 @@
       ]
     },
     {
+      "name": "depth-text",
+      "type": "registry:ui",
+      "title": "DepthText",
+      "description": "A sticky scroll-driven 3D rack-focus word sequence that cycles floating words along a vertical depth arc with subtle velocity squish and a tapered comet-tail progress bar.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://squash-ui.vercel.app/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/depth-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/depth-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "domino-text",
       "type": "registry:ui",
       "title": "DominoText",
