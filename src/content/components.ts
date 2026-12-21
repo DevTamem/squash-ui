@@ -1472,6 +1472,113 @@ export function EditorialRibbon() {
     ].join("\n"),
   },
   {
+    slug: "invert-walls",
+    title: "InvertWalls",
+    description:
+      "A sticky scroll-driven reveal where two opposing walls sweep inward horizontally or vertically to invert the colors of whatever content sits inside them at 60fps with zero DOM duplication.",
+    category: "Display",
+    filePath: "src/registry/components/invert-walls.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: ["springs"],
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: "required",
+        description:
+          "Centered stage content that gets cleanly inverted as the two walls sweep across it. Stays fully interactive with zero DOM duplication.",
+      },
+      {
+        name: "axis",
+        type: '"horizontal" | "vertical"',
+        defaultValue: '"horizontal"',
+        description:
+          "Direction the opposing walls slide: `horizontal` sweeps in from left and right; `vertical` sweeps in from top and bottom.",
+      },
+      {
+        name: "reverse",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Starts fully inverted/closed and pulls the two walls apart as you scroll instead of closing them.",
+      },
+      {
+        name: "scrollHeight",
+        type: "string",
+        defaultValue: '"220vh"',
+        description:
+          "Total height of the outer scroll track controlling how long the sticky pin and sweep last.",
+      },
+      {
+        name: "stickyClassName",
+        type: "string",
+        defaultValue: '"h-[100dvh]"',
+        description:
+          "Height classes for the pinned viewport frame; override (e.g. `h-[440px]`) when embedding inside a fixed-height `containerRef`.",
+      },
+      {
+        name: "squish",
+        type: "boolean",
+        defaultValue: "true",
+        description:
+          "Applies subtle velocity-driven compression along the active axis plus a tactile settle pulse as the walls meet at center.",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        defaultValue: "undefined",
+        description:
+          "Optional scrollable container ref passed to `useScroll({ container })`. Defaults to tracking `window` scroll.",
+      },
+      {
+        name: "feel",
+        type: '"snappy" | "playful" | "bouncy"',
+        defaultValue: '"playful"',
+        description:
+          "Selects the high-damping scroll-smoothing spring derived from `SPRINGS[feel]` (`damping >= 36`) so discrete wheel scrolling glides cleanly without seam jitter.",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional classes merged onto the outer scroll track `<section>` via cn(). Avoid `overflow-hidden` here so `position: sticky` pins reliably.",
+      },
+      {
+        name: "contentClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional Tailwind classes merged into the centered content wrapper.",
+      },
+    ],
+    usage: `import { InvertWalls } from "@/components/ui/invert-walls";
+
+// Zero DOM duplication — children stay fully interactive under mix-blend-mode: difference.
+export function ContrastSection() {
+  return (
+    <InvertWalls axis="horizontal" scrollHeight="220vh">
+      <div className="max-w-lg rounded-2xl border-2 border-zinc-950 bg-white p-10 text-center dark:border-white dark:bg-zinc-950">
+        <h2 className="text-4xl font-bold tracking-tight">
+          Flip the entire canvas.
+        </h2>
+        <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          Walls sweep inward to invert borders, text, and buttons at 60fps.
+        </p>
+      </div>
+    </InvertWalls>
+  );
+}`,
+    agentPrompt: [
+      "Integrate InvertWalls from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts`, `src/registry/lib/springs.ts`, and `src/registry/components/invert-walls.tsx` unchanged.",
+      "3. Mount `<InvertWalls>` without any ancestor `overflow-hidden` or `overflow-x-hidden` (use `overflow-x-clip` if needed) so `position: sticky` pins cleanly. Omit `containerRef` to track `window` scroll, or pass `containerRef` with matching `stickyClassName` inside a scrollable frame.",
+      "4. Keep high-contrast monochrome surfaces inside `children` so `mix-blend-difference` produces crisp inversion; children remain fully clickable (`pointer-events-none` on the wall overlay).",
+      "5. Preserve `isolate` on the opaque sticky stage, the unified `mix-blend-difference` wall wrapper (prevents double-inversion on the 1px overlap seam), high-damping `useSpring`, velocity/impact `squish`, `aria-hidden=\"true\"` on decorative walls, and `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
+  {
     slug: "bouncy-text",
     title: "BouncyText",
     description:

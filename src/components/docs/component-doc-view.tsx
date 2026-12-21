@@ -15,6 +15,7 @@ import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { ElasticGridDemo } from "@/components/demos/elastic-grid-demo";
 import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
 import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
+import { InvertWallsDemo } from "@/components/demos/invert-walls-demo";
 import { MorphStepperDemo } from "@/components/demos/morph-stepper-demo";
 import { MorphTextDemo } from "@/components/demos/morph-text-demo";
 import { PeelTextDemo } from "@/components/demos/peel-text-demo";
@@ -47,6 +48,7 @@ const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "blob-loader": BlobLoaderDemo,
   "scroll-portal": ScrollPortalDemo,
   "scroll-ribbon": ScrollRibbonDemo,
+  "invert-walls": InvertWallsDemo,
   "chroma-wall": ChromaWallDemo,
   "shift-card": ShiftCardDemo,
   "hold-button": HoldButtonDemo,
