@@ -5,7 +5,7 @@
 Copy-paste React components with tactile, physics-based motion — built with Tailwind CSS and Motion.
 
 [![Live Site](https://img.shields.io/badge/site-squash--ui.vercel.app-27272a?style=flat-square&labelColor=18181b)](https://squash-ui.vercel.app)
-[![Components](https://img.shields.io/badge/components-24_primitives-D4AF37?style=flat-square&labelColor=18181b)](https://squash-ui.vercel.app/components)
+[![Components](https://img.shields.io/badge/components-29_primitives-D4AF37?style=flat-square&labelColor=18181b)](https://squash-ui.vercel.app/components)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-27272a?style=flat-square&labelColor=18181b)](./tsconfig.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-27272a?style=flat-square&labelColor=18181b)](./LICENSE)
 
@@ -44,7 +44,7 @@ export function Example() {
 
 Explore every component interactively — with live prop controls and source code — in the [Components browser](https://squash-ui.vercel.app/components).
 
-## Components (24 Primitives)
+## Components (29 Primitives)
 
 Install any component below with `npx shadcn@latest add DevTamem/squash-ui/<slug>`.
 
@@ -63,6 +63,7 @@ Install any component below with `npx shadcn@latest add DevTamem/squash-ui/<slug
 | [HoldButton](https://squash-ui.vercel.app/components/hold-button) | Hold-to-confirm button with monochrome progress fill, press squash, and completion pop. | `hold-button` |
 | [PopCopyButton](https://squash-ui.vercel.app/components/pop-copy-button) | Clipboard copy button morphing Copy to Check with rotational spring overshoot. | `pop-copy-button` |
 | [SquashButton](https://squash-ui.vercel.app/components/squash-button) | Bottom-anchored button with volume-preserving squash-and-stretch spring physics. | `squash-button` |
+| [WaveOutButton](https://squash-ui.vercel.app/components/wave-out-button) | Sign-out button that blur-morphs into a staggered farewell text wave before dissolving away. | `wave-out-button` |
 
 ### Controls
 
@@ -81,7 +82,10 @@ Install any component below with `npx shadcn@latest add DevTamem/squash-ui/<slug
 | [BlobLoader](https://squash-ui.vercel.app/components/blob-loader) | State-driven liquid blob preloader that morphs, pinches inward, and expands to reveal content. | `blob-loader` |
 | [ChromaWall](https://squash-ui.vercel.app/components/chroma-wall) | Drifting monochrome photo columns that bloom into color on hover and cushion-squish neighbors. | `chroma-wall` |
 | [DropBadge](https://squash-ui.vercel.app/components/drop-badge) | Gravity drop-in badge or status dot with baseline impact squash and wobble settle. | `drop-badge` |
+| [InvertWalls](https://squash-ui.vercel.app/components/invert-walls) | Sticky scroll-driven opposing walls that sweep inward to invert content colors at 60fps. | `invert-walls` |
 | [ScrollPortal](https://squash-ui.vercel.app/components/scroll-portal) | Pinned scroll-driven portal expanding from an inset frame to full-bleed via GPU clip-path. | `scroll-portal` |
+| [ScrollRibbon](https://squash-ui.vercel.app/components/scroll-ribbon) | Scroll-driven variable-width calligraphy ribbon with flat-nib modulation and velocity pressure. | `scroll-ribbon` |
+| [ShiftCard](https://squash-ui.vercel.app/components/shift-card) | Sticky scroll-driven split-reveal card that glides aside with velocity lean to reveal content. | `shift-card` |
 | [TiltCard](https://squash-ui.vercel.app/components/tilt-card) | Spring-tracked 3D cursor-tilting card container with a subtle physical press thud. | `tilt-card` |
 
 ### Text
@@ -90,6 +94,7 @@ Install any component below with `npx shadcn@latest add DevTamem/squash-ui/<slug
 | --- | --- | --- |
 | [BouncyText](https://squash-ui.vercel.app/components/bouncy-text) | Per-character kinetic typography with drop/pop entrances and interactive letter squash-and-hop. | `bouncy-text` |
 | [ChaseText](https://squash-ui.vercel.app/components/chase-text) | Staggered letter-by-letter reveal with a traveling color highlight trail and restrained pop. | `chase-text` |
+| [DepthText](https://squash-ui.vercel.app/components/depth-text) | Sticky scroll-driven 3D rack-focus word sequence with velocity squish and comet-tail progress bar. | `depth-text` |
 | [DominoText](https://squash-ui.vercel.app/components/domino-text) | 3D domino font-topple typography cycling across 2D directions with zero layout jitter. | `domino-text` |
 | [MorphText](https://squash-ui.vercel.app/components/morph-text) | Liquid-melt word morphing via an SVG alpha-threshold filter that strips cleanly at rest. | `morph-text` |
 | [PeelText](https://squash-ui.vercel.app/components/peel-text) | Deck-of-cards kinetic typography unfolding from behind neighbors through accent color shifts. | `peel-text` |
