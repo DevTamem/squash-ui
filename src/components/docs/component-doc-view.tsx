@@ -172,7 +172,7 @@ export async function ComponentDocView({
           cliNode={
             <div className="space-y-3">
               <CodeBlock
-                code={`npx shadcn@latest add DevTamem/squash-ui/${component.slug}`}
+                code={`npx shadcn@latest add @squash/${component.slug}`}
                 lang="bash"
                 filename="Terminal"
               />
@@ -182,7 +182,7 @@ export async function ComponentDocView({
                   <code className="font-mono text-zinc-300">lib/springs.ts</code>{" "}
                   (
                   <code className="font-mono text-zinc-300">
-                    DevTamem/squash-ui/springs
+                    @squash/springs
                   </code>
                   ) and required npm dependencies.
                 </p>

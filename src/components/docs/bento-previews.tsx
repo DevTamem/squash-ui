@@ -1246,7 +1246,7 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
     case "pop-copy-button":
       return isLive ? (
         <PopCopyButton
-          value="npx shadcn@latest add DevTamem/squash-ui/squash-button"
+          value="npx shadcn@latest add @squash/squash-button"
           label="Copy CLI"
           feel="playful"
         />
