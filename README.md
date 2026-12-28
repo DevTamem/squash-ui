@@ -26,10 +26,10 @@ Copy-paste React components with tactile, physics-based motion — built with Ta
 
 Requires React, Tailwind CSS, and `shadcn/ui` initialized in your project.
 
-Install any primitive via the `shadcn` CLI. Shared spring presets (`lib/springs.ts`) and required npm dependencies are resolved automatically:
+Install any primitive directly from the official `shadcn/ui` registry directory under the `@squash` namespace. Shared spring presets (`lib/springs.ts`) and required npm dependencies are resolved automatically:
 
 ```bash
-npx shadcn@latest add DevTamem/squash-ui/squash-button
+npx shadcn@latest add @squash/squash-button
 ```
 
 Import and render it directly from your local components directory:
@@ -46,7 +46,7 @@ Explore every component interactively — with live prop controls and source cod
 
 ## Components (29 Primitives)
 
-Install any component below with `npx shadcn@latest add DevTamem/squash-ui/<slug>`.
+Install any component below with `npx shadcn@latest add @squash/<slug>`.
 
 ### Backgrounds
 

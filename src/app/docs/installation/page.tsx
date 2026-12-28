@@ -39,14 +39,20 @@ export default function InstallationPage() {
                 1. Add any component
               </h2>
               <p className="text-sm leading-7 text-zinc-400">
-                Install directly with the GitHub shorthand—shared{" "}
+                {SITE_NAME} is available in the official{" "}
+                <code className="font-mono text-xs text-zinc-200">
+                  shadcn/ui
+                </code>{" "}
+                registry directory under the{" "}
+                <code className="font-mono text-xs text-zinc-200">@squash</code>{" "}
+                namespace—shared{" "}
                 <code className="font-mono text-xs text-zinc-200">
                   lib/springs.ts
                 </code>{" "}
                 presets and npm dependencies are added automatically:
               </p>
               <CodeBlock
-                code="npx shadcn@latest add DevTamem/squash-ui/squash-button"
+                code="npx shadcn@latest add @squash/squash-button"
                 lang="bash"
                 filename="Terminal"
               />
@@ -62,7 +68,7 @@ export default function InstallationPage() {
                 presets first:
               </p>
               <CodeBlock
-                code="npx shadcn@latest add DevTamem/squash-ui/springs"
+                code="npx shadcn@latest add @squash/springs"
                 lang="bash"
                 filename="Terminal"
               />
