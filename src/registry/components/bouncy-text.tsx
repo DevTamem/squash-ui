@@ -35,6 +35,48 @@ export interface BouncyTextProps
   washBaseColor?: string;
 }
 
+const MOTION_COLOR_RE = /^(#|rgba?\(|hsla?\()/i;
+
+let colorCanvasCtx: CanvasRenderingContext2D | null | undefined;
+
+/**
+ * Motion's color interpolator only accepts hex, rgb(a), and hsl(a) strings.
+ * Tailwind v4 colors resolve to `lab(...)` / `oklch(...)` via `getComputedStyle`,
+ * so we rasterize unsupported CSS color spaces to sRGB on a 1x1 canvas.
+ */
+function toAnimatableColor(color: string): string {
+  const trimmed = color.trim();
+  if (!trimmed || MOTION_COLOR_RE.test(trimmed)) {
+    return trimmed;
+  }
+
+  if (typeof document === "undefined") {
+    return trimmed;
+  }
+
+  if (colorCanvasCtx === undefined) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    colorCanvasCtx = canvas.getContext("2d", { willReadFrequently: true });
+  }
+
+  if (!colorCanvasCtx) {
+    return trimmed;
+  }
+
+  colorCanvasCtx.clearRect(0, 0, 1, 1);
+  colorCanvasCtx.fillStyle = "#000000";
+  colorCanvasCtx.fillStyle = trimmed;
+  colorCanvasCtx.fillRect(0, 0, 1, 1);
+
+  const [r, g, b, a] = colorCanvasCtx.getImageData(0, 0, 1, 1).data;
+  const alpha = Number((a / 255).toFixed(3));
+  return alpha < 1
+    ? `rgba(${r}, ${g}, ${b}, ${alpha})`
+    : `rgb(${r}, ${g}, ${b})`;
+}
+
 interface BouncyPhysics {
   dropHeight: number;
   dropDuration: number;
@@ -187,17 +229,19 @@ function BouncyLetter({
 
     let cancelled = false;
     const computedColor = getComputedStyle(el).color;
-    const base =
+    const base = toAnimatableColor(
       washBaseColor && !washBaseColor.startsWith("var(")
         ? washBaseColor
-        : computedColor;
+        : computedColor
+    );
+    const normalizedWashColors = washColors.map(toAnimatableColor);
 
     async function runColorWash() {
-      if (!el || !washColors) return;
+      if (!el) return;
 
       await animateColor(
         el,
-        { color: [base, ...washColors, base] },
+        { color: [base, ...normalizedWashColors, base] },
         {
           duration: washDuration,
           delay: washCharDelay,
