@@ -427,6 +427,20 @@ function LiveWaveOutButtonPreview() {
   );
 }
 
+const WIPE_PREVIEW_SCALE = 0.6;
+
+function StaticWipeMenuTrigger() {
+  return (
+    <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-100">
+      <span className="flex flex-col gap-1">
+        <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
+        <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
+      </span>
+      <span>Menu</span>
+    </span>
+  );
+}
+
 function LiveWipeMenuPreview() {
   const [open, setOpen] = React.useState(false);
 
@@ -437,16 +451,30 @@ function LiveWipeMenuPreview() {
 
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-      <WipeMenu
-        contained
-        open={open}
-        onOpenChange={setOpen}
-        side="left"
-        drawerWidth="74%"
-        accentColor="#D4AF37"
-        feel="snappy"
-        items={WIPE_MENU_ITEMS}
-      />
+      <StaticWipeMenuTrigger />
+
+      {/* Scaled virtual viewport keeps WipeMenu's editorial typography and
+          padding proportional inside the shorter bento stage without clipping. */}
+      <div
+        style={{
+          width: `${100 / WIPE_PREVIEW_SCALE}%`,
+          height: `${100 / WIPE_PREVIEW_SCALE}%`,
+          transform: `scale(${WIPE_PREVIEW_SCALE})`,
+        }}
+        className="absolute top-0 left-0 origin-top-left"
+      >
+        <WipeMenu
+          contained
+          open={open}
+          onOpenChange={setOpen}
+          side="left"
+          drawerWidth="100%"
+          accentColor="#D4AF37"
+          feel="snappy"
+          trigger={null}
+          items={WIPE_MENU_ITEMS}
+        />
+      </div>
     </div>
   );
 }
@@ -1303,17 +1331,7 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
       );
 
     case "wipe-menu":
-      return isLive ? (
-        <LiveWipeMenuPreview />
-      ) : (
-        <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-100">
-          <span className="flex flex-col gap-1">
-            <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
-            <span className="h-[1.5px] w-3 rounded-full bg-zinc-200" />
-          </span>
-          <span>Menu</span>
-        </span>
-      );
+      return isLive ? <LiveWipeMenuPreview /> : <StaticWipeMenuTrigger />;
 
     default:
       return <StaticFallback title={title} />;
