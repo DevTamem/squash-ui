@@ -166,6 +166,11 @@ const COMPONENT_METADATA = {
     description:
       "A sticky scroll-driven reveal where two opposing walls sweep inward horizontally or vertically to invert the colors of whatever content sits inside them at 60fps with zero DOM duplication.",
   },
+  "focal-stack": {
+    title: "FocalStack",
+    description:
+      "An infinite vertical kinetic typography background with container-query scaling and a 60fps optical center blur band that keeps foreground content legible.",
+  },
 };
 
 function readNormalized(filePath) {

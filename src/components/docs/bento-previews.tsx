@@ -22,6 +22,7 @@ import {
 import { DotMenu, type DotMenuItem } from "@/registry/components/dot-menu";
 import { DropBadge } from "@/registry/components/drop-badge";
 import { ElasticGrid } from "@/registry/components/elastic-grid";
+import { FocalStack } from "@/registry/components/focal-stack";
 import { HoldButton } from "@/registry/components/hold-button";
 import { HopTabs, type HopTabItem } from "@/registry/components/hop-tabs";
 import {
@@ -930,6 +931,98 @@ function StaticMorphStepper() {
   );
 }
 
+const FOCAL_STACK_WORDS = [
+  "Clarity",
+  "Layout",
+  "Motion",
+  "Speed",
+  "Story",
+  "Search",
+  "Booking",
+  "Photos",
+  "Launch",
+  "Care",
+  "Design",
+];
+
+const STATIC_FOCAL_BLUR_LAYERS = [
+  {
+    blur: "0.45px",
+    mask: "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4%, rgba(0,0,0,0.03) 8%, rgba(0,0,0,0.16) 13%, rgba(0,0,0,0.41) 18%, rgba(0,0,0,0.68) 23%, rgba(0,0,0,0.9) 27%, rgba(0,0,0,1) 31%, rgba(0,0,0,1) 69%, rgba(0,0,0,0.9) 73%, rgba(0,0,0,0.68) 77%, rgba(0,0,0,0.41) 82%, rgba(0,0,0,0.16) 87%, rgba(0,0,0,0.03) 92%, rgba(0,0,0,0) 96%, rgba(0,0,0,0) 100%)",
+  },
+  {
+    blur: "1px",
+    mask: "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 12%, rgba(0,0,0,0.03) 16%, rgba(0,0,0,0.16) 20%, rgba(0,0,0,0.41) 24%, rgba(0,0,0,0.68) 28%, rgba(0,0,0,0.9) 31%, rgba(0,0,0,1) 34%, rgba(0,0,0,1) 66%, rgba(0,0,0,0.9) 69%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.41) 76%, rgba(0,0,0,0.16) 80%, rgba(0,0,0,0.03) 84%, rgba(0,0,0,0) 88%, rgba(0,0,0,0) 100%)",
+  },
+  {
+    blur: "2px",
+    mask: "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 19%, rgba(0,0,0,0.03) 22%, rgba(0,0,0,0.16) 26%, rgba(0,0,0,0.41) 29%, rgba(0,0,0,0.68) 32%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,1) 37%, rgba(0,0,0,1) 63%, rgba(0,0,0,0.9) 65%, rgba(0,0,0,0.68) 68%, rgba(0,0,0,0.41) 71%, rgba(0,0,0,0.16) 74%, rgba(0,0,0,0.03) 78%, rgba(0,0,0,0) 81%, rgba(0,0,0,0) 100%)",
+  },
+  {
+    blur: "3.5px",
+    mask: "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0.03) 29%, rgba(0,0,0,0.16) 31%, rgba(0,0,0,0.41) 34%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.9) 38%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 60%, rgba(0,0,0,0.9) 62%, rgba(0,0,0,0.68) 64%, rgba(0,0,0,0.41) 66%, rgba(0,0,0,0.16) 69%, rgba(0,0,0,0.03) 71%, rgba(0,0,0,0) 74%, rgba(0,0,0,0) 100%)",
+  },
+  {
+    blur: "5.75px",
+    mask: "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0.03) 34%, rgba(0,0,0,0.16) 36%, rgba(0,0,0,0.41) 38%, rgba(0,0,0,0.68) 40%, rgba(0,0,0,0.9) 41%, rgba(0,0,0,1) 42%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.9) 59%, rgba(0,0,0,0.68) 60%, rgba(0,0,0,0.41) 62%, rgba(0,0,0,0.16) 64%, rgba(0,0,0,0.03) 66%, rgba(0,0,0,0) 68%, rgba(0,0,0,0) 100%)",
+  },
+] as const;
+
+const STATIC_FOCAL_TEXT_MASK =
+  "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 16%, rgba(0,0,0,0.98) 20%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0.8) 28%, rgba(0,0,0,0.67) 32%, rgba(0,0,0,0.57) 35%, rgba(0,0,0,0.52) 38%, rgba(0,0,0,0.52) 62%, rgba(0,0,0,0.57) 65%, rgba(0,0,0,0.67) 68%, rgba(0,0,0,0.8) 72%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.98) 80%, rgba(0,0,0,1) 84%, rgba(0,0,0,1) 100%)";
+
+function StaticFocalStack() {
+  const previewWords = FOCAL_STACK_WORDS.slice(0, 5);
+
+  return (
+    <div className="@container relative h-full w-full overflow-hidden bg-[#0047FF] select-none">
+      <div
+        aria-hidden="true"
+        style={{
+          maskImage: STATIC_FOCAL_TEXT_MASK,
+          WebkitMaskImage: STATIC_FOCAL_TEXT_MASK,
+        }}
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="flex flex-col items-start pl-[26%]">
+          {previewWords.map((word) => (
+            <span
+              key={word}
+              className="block whitespace-nowrap font-bold leading-[0.83] tracking-[-0.045em] text-[#050505] text-[clamp(2rem,17cqw,4.75rem)]"
+            >
+              {word}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {STATIC_FOCAL_BLUR_LAYERS.map((layer, index) => (
+        <div
+          key={index}
+          aria-hidden="true"
+          style={{
+            backdropFilter: `blur(${layer.blur})`,
+            WebkitBackdropFilter: `blur(${layer.blur})`,
+            maskImage: layer.mask,
+            WebkitMaskImage: layer.mask,
+          }}
+          className="pointer-events-none absolute inset-0"
+        />
+      ))}
+
+      <div className="pointer-events-none absolute top-3 left-3.5 z-10 font-mono text-[9px] uppercase tracking-[0.18em] text-[#050505]/80">
+        01 / Editorial
+      </div>
+
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+        <span className="text-base font-semibold tracking-[-0.03em] text-white sm:text-lg">
+          Squash UI
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function StaticFallback({ title }: { title: string }) {
   return (
     <div className="relative flex h-full w-full items-center justify-center">
@@ -972,6 +1065,30 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
 
     case "warp-grid":
       return isLive ? <LiveWarpGridPreview /> : <StaticBackgroundWarp />;
+
+    case "focal-stack":
+      return isLive ? (
+        <div className="relative h-full w-full overflow-hidden">
+          <FocalStack
+            words={FOCAL_STACK_WORDS}
+            speed={14}
+            blurAmount={7}
+            bandHeight={28}
+            offsetX="26%"
+            className="h-full w-full bg-[#0047FF]"
+            textClassName="text-[#050505] text-[clamp(2rem,17cqw,4.75rem)]"
+          >
+            <span className="text-base font-semibold tracking-[-0.03em] text-white sm:text-lg">
+              Squash UI
+            </span>
+          </FocalStack>
+          <div className="pointer-events-none absolute top-3 left-3.5 z-10 font-mono text-[9px] uppercase tracking-[0.18em] text-[#050505]/80">
+            01 / Editorial
+          </div>
+        </div>
+      ) : (
+        <StaticFocalStack />
+      );
 
     /* -------------------------------- Text -------------------------------- */
     case "depth-text":

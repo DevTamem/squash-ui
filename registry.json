@@ -226,6 +226,24 @@
       ]
     },
     {
+      "name": "focal-stack",
+      "type": "registry:ui",
+      "title": "FocalStack",
+      "description": "An infinite vertical kinetic typography background with container-query scaling and a 60fps optical center blur band that keeps foreground content legible.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/focal-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/focal-stack.tsx"
+        }
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "HoldButton",
