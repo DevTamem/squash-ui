@@ -2545,6 +2545,135 @@ export function FramedDepthSequence() {
       "5. Keep the internal `DepthWord` subcomponent (no hooks in loops), clamped `[0.08, 0.92]` scroll-to-index mapping, high-damping `useSpring`, tapered comet-tail `DepthProgress`, and `useReducedMotion()` static vertical stack fallback.",
     ].join("\n"),
   },
+  {
+    slug: "focal-stack",
+    title: "FocalStack",
+    description:
+      "An infinite vertical kinetic typography background with container-query scaling and a 60fps optical center blur band that keeps foreground content legible.",
+    category: "Backgrounds",
+    filePath: "src/registry/components/focal-stack.tsx",
+    dependencies: ["motion", "clsx", "tailwind-merge"],
+    registryDependencies: [],
+    props: [
+      {
+        name: "words",
+        type: "string[]",
+        defaultValue: "required",
+        description:
+          "Ordered list of words stacked vertically into a continuous, seamlessly looping editorial column.",
+      },
+      {
+        name: "speed",
+        type: "number",
+        defaultValue: "18",
+        description:
+          "Seconds per full vertical loop of the word list (lower is faster; 0 pauses scrolling). Scales naturally with container size.",
+      },
+      {
+        name: "direction",
+        type: '"up" | "down"',
+        defaultValue: '"up"',
+        description: "Vertical scroll direction of the stacked typography.",
+      },
+      {
+        name: "align",
+        type: '"left" | "center"',
+        defaultValue: '"left"',
+        description:
+          "Inner text alignment within the centered intrinsic-width word column. Defaults to left-aligned for a sharp vertical Swiss edge.",
+      },
+      {
+        name: "blurAmount",
+        type: "number",
+        defaultValue: "10",
+        description:
+          "Gaussian blur radius in pixels applied to the typography as it passes through the center optical band (0 disables blur).",
+      },
+      {
+        name: "bandHeight",
+        type: "number",
+        defaultValue: "24",
+        description:
+          "Height of the center blur/dissolve band as a percentage of the container height (0 disables the band).",
+      },
+      {
+        name: "offsetX",
+        type: "string | number",
+        defaultValue: "undefined",
+        description:
+          'Optional horizontal left offset override. When omitted, the intrinsic-width column is centered horizontally. Numbers are treated as percentages (e.g. `28` -> `"28%"`); strings accept any CSS length.',
+      },
+      {
+        name: "pauseOnHover",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "Smoothly brakes the vertical scroll to a stop while the pointer hovers over the container.",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: "undefined",
+        description:
+          "Optional centered foreground overlay rendered above the optical blur band (for example, a brand wordmark or focal headline).",
+      },
+      {
+        name: "className",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Additional classes merged onto the outer `@container` wrapper via cn(). Pass background color and height here.",
+      },
+      {
+        name: "textClassName",
+        type: "string",
+        defaultValue: "undefined",
+        description:
+          "Typography classes merged onto each stacked word (color, font size, weight, tracking, or leading).",
+      },
+    ],
+    usage: `import { FocalStack } from "@/components/ui/focal-stack";
+
+const WORDS = [
+  "Clarity",
+  "Layout",
+  "Motion",
+  "Speed",
+  "Story",
+  "Search",
+  "Booking",
+  "Photos",
+  "Launch",
+  "Care",
+  "Design",
+];
+
+export function EditorialHero() {
+  return (
+    <FocalStack
+      words={WORDS}
+      speed={18}
+      blurAmount={10}
+      bandHeight={24}
+      pauseOnHover
+      className="h-[520px] w-full rounded-xl bg-[#0047FF]"
+      textClassName="text-[#050505]"
+    >
+      <span className="text-3xl font-semibold tracking-tight text-white">
+        Squash UI
+      </span>
+    </FocalStack>
+  );
+}`,
+    agentPrompt: [
+      "Integrate FocalStack from Squash UI into this project:",
+      "1. Ensure `motion`, `clsx`, and `tailwind-merge` are installed.",
+      "2. Add `src/lib/utils.ts` and `src/registry/components/focal-stack.tsx` unchanged.",
+      "3. Mount `<FocalStack words={[...]} className=\"h-[520px] w-full bg-[#0047FF]\" textClassName=\"text-[#050505]\">...</FocalStack>` — keep the primitive theme-agnostic by supplying background and text colors via `className` and `textClassName`.",
+      "4. Keep the `@container` wrapper with `cqw`-based `clamp(...)` typography scaling so the stacked column stays architectural across 9:16, 16:9, and preview card containers.",
+      "5. Preserve the full-bleed progressive multi-step `backdrop-filter` blur stack with smootherstep-eased `mask-image` gradients, `useInView` offscreen pause, and `useReducedMotion()` static fallback.",
+    ].join("\n"),
+  },
 ];
 
 export function getComponentsByCategory(): ComponentCategoryGroup[] {

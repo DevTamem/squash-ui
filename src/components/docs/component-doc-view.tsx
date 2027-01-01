@@ -13,6 +13,7 @@ import { DominoTextDemo } from "@/components/demos/domino-text-demo";
 import { DotMenuDemo } from "@/components/demos/dot-menu-demo";
 import { DropBadgeDemo } from "@/components/demos/drop-badge-demo";
 import { ElasticGridDemo } from "@/components/demos/elastic-grid-demo";
+import { FocalStackDemo } from "@/components/demos/focal-stack-demo";
 import { HoldButtonDemo } from "@/components/demos/hold-button-demo";
 import { HopTabsDemo } from "@/components/demos/hop-tabs-demo";
 import { InvertWallsDemo } from "@/components/demos/invert-walls-demo";
@@ -70,6 +71,7 @@ const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "reactive-dot-grid": ReactiveDotGridDemo,
   "elastic-grid": ElasticGridDemo,
   "warp-grid": WarpGridDemo,
+  "focal-stack": FocalStackDemo,
 };
 
 export function ComponentDocSkeleton() {
