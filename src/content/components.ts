@@ -2576,6 +2576,13 @@ export function FramedDepthSequence() {
         description: "Vertical scroll direction of the stacked typography.",
       },
       {
+        name: "align",
+        type: '"left" | "center"',
+        defaultValue: '"left"',
+        description:
+          "Inner text alignment within the centered intrinsic-width word column. Defaults to left-aligned for a sharp vertical Swiss edge.",
+      },
+      {
         name: "blurAmount",
         type: "number",
         defaultValue: "10",
@@ -2592,9 +2599,9 @@ export function FramedDepthSequence() {
       {
         name: "offsetX",
         type: "string | number",
-        defaultValue: '"28%"',
+        defaultValue: "undefined",
         description:
-          'Horizontal left offset of the word column. Numbers are treated as percentages (e.g. `28` -> `"28%"`); strings accept any CSS length.',
+          'Optional horizontal left offset override. When omitted, the intrinsic-width column is centered horizontally. Numbers are treated as percentages (e.g. `28` -> `"28%"`); strings accept any CSS length.',
       },
       {
         name: "pauseOnHover",
@@ -2648,7 +2655,6 @@ export function EditorialHero() {
       speed={18}
       blurAmount={10}
       bandHeight={24}
-      offsetX="28%"
       pauseOnHover
       className="h-[520px] w-full rounded-xl bg-[#0047FF]"
       textClassName="text-[#050505]"

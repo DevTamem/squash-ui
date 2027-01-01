@@ -11,6 +11,7 @@ import {
 } from "@/components/docs/playground-controls";
 import {
   FocalStack,
+  type FocalStackAlign,
   type FocalStackDirection,
 } from "@/registry/components/focal-stack";
 
@@ -36,8 +37,17 @@ const DIRECTION_OPTIONS: readonly {
   { value: "down", label: "Down" },
 ];
 
+const ALIGN_OPTIONS: readonly {
+  value: FocalStackAlign;
+  label: string;
+}[] = [
+  { value: "left", label: "Left" },
+  { value: "center", label: "Center" },
+];
+
 const DEFAULTS = {
   direction: "up" as FocalStackDirection,
+  align: "left" as FocalStackAlign,
   speed: 18,
   blurAmount: 10,
   bandHeight: 24,
@@ -48,6 +58,7 @@ export function FocalStackDemo() {
   const [direction, setDirection] = React.useState<FocalStackDirection>(
     DEFAULTS.direction
   );
+  const [align, setAlign] = React.useState<FocalStackAlign>(DEFAULTS.align);
   const [speed, setSpeed] = React.useState(DEFAULTS.speed);
   const [blurAmount, setBlurAmount] = React.useState(DEFAULTS.blurAmount);
   const [bandHeight, setBandHeight] = React.useState(DEFAULTS.bandHeight);
@@ -55,6 +66,7 @@ export function FocalStackDemo() {
 
   const isDirty =
     direction !== DEFAULTS.direction ||
+    align !== DEFAULTS.align ||
     speed !== DEFAULTS.speed ||
     blurAmount !== DEFAULTS.blurAmount ||
     bandHeight !== DEFAULTS.bandHeight ||
@@ -62,6 +74,7 @@ export function FocalStackDemo() {
 
   function handleReset() {
     setDirection(DEFAULTS.direction);
+    setAlign(DEFAULTS.align);
     setSpeed(DEFAULTS.speed);
     setBlurAmount(DEFAULTS.blurAmount);
     setBandHeight(DEFAULTS.bandHeight);
@@ -75,10 +88,10 @@ export function FocalStackDemo() {
           <FocalStack
             words={EDITORIAL_WORDS}
             direction={direction}
+            align={align}
             speed={speed}
             blurAmount={blurAmount}
             bandHeight={bandHeight}
-            offsetX="28%"
             pauseOnHover={pauseOnHover}
             className="h-full w-full bg-[#0047FF]"
             textClassName="text-[#050505]"
@@ -108,6 +121,12 @@ export function FocalStackDemo() {
           value={direction}
           onChange={setDirection}
           options={DIRECTION_OPTIONS}
+        />
+        <PlaygroundSegmented
+          label="align"
+          value={align}
+          onChange={setAlign}
+          options={ALIGN_OPTIONS}
         />
         <PlaygroundSlider
           label="speed"

@@ -982,9 +982,9 @@ function StaticFocalStack() {
           maskImage: STATIC_FOCAL_TEXT_MASK,
           WebkitMaskImage: STATIC_FOCAL_TEXT_MASK,
         }}
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden"
       >
-        <div className="flex flex-col items-start pl-[26%]">
+        <div className="flex w-max shrink-0 flex-col items-start text-left">
           {previewWords.map((word) => (
             <span
               key={word}
@@ -1074,7 +1074,6 @@ export function BentoPreview({ slug, title, isLive }: BentoPreviewProps) {
             speed={14}
             blurAmount={7}
             bandHeight={28}
-            offsetX="26%"
             className="h-full w-full bg-[#0047FF]"
             textClassName="text-[#050505] text-[clamp(2rem,17cqw,4.75rem)]"
           >

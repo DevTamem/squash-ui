@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export type FocalStackDirection = "up" | "down";
+export type FocalStackAlign = "left" | "center";
 
 export interface FocalStackProps {
   /** Words stacked vertically into a continuous editorial column. */
@@ -21,11 +22,13 @@ export interface FocalStackProps {
   speed?: number;
   /** Vertical scroll direction of the kinetic column. */
   direction?: FocalStackDirection;
+  /** Inner text alignment of words within the stacked column. */
+  align?: FocalStackAlign;
   /** Peak Gaussian blur radius in pixels applied across the center optical band. */
   blurAmount?: number;
   /** Height of the center blur/dissolve core as a percentage of container height. */
   bandHeight?: number;
-  /** Horizontal left offset of the word column. Numbers are treated as percentages (e.g. 28 -> "28%"). */
+  /** Optional horizontal left offset override. When omitted, the intrinsic-width column is centered horizontally. Numbers are treated as percentages (e.g. 28 -> "28%"). */
   offsetX?: string | number;
   /** Smoothly brakes the vertical scroll to a stop while the pointer hovers the container. */
   pauseOnHover?: boolean;
@@ -71,7 +74,10 @@ function smootherstep(t: number): number {
   return x * x * x * (x * (x * 6 - 15) + 10);
 }
 
-function resolveOffsetX(offsetX: string | number): string {
+function resolveOffsetX(offsetX?: string | number): string | undefined {
+  if (offsetX === undefined) {
+    return undefined;
+  }
   if (typeof offsetX === "number") {
     return `${offsetX}%`;
   }
@@ -188,7 +194,8 @@ interface WordColumnCopiesProps {
   words: string[];
   copies: number[];
   firstCopyRef?: React.RefObject<HTMLDivElement | null>;
-  columnStyle: React.CSSProperties;
+  columnStyle?: React.CSSProperties;
+  align: FocalStackAlign;
   textClassName?: string;
 }
 
@@ -197,6 +204,7 @@ function WordColumnCopies({
   copies,
   firstCopyRef,
   columnStyle,
+  align,
   textClassName,
 }: WordColumnCopiesProps) {
   return (
@@ -206,7 +214,12 @@ function WordColumnCopies({
           key={copyIndex}
           ref={copyIndex === 0 ? firstCopyRef : undefined}
           style={columnStyle}
-          className="flex flex-col items-start"
+          className={cn(
+            "flex flex-col",
+            align === "center"
+              ? "items-center text-center"
+              : "items-start text-left"
+          )}
         >
           {words.map((word, wordIndex) => (
             <span
@@ -229,9 +242,10 @@ export function FocalStack({
   words,
   speed = 18,
   direction = "up",
+  align = "left",
   blurAmount = 10,
   bandHeight = 24,
-  offsetX = "28%",
+  offsetX,
   pauseOnHover = false,
   children,
   className,
@@ -259,9 +273,11 @@ export function FocalStack({
     [offsetX]
   );
 
-  const columnStyle = React.useMemo<React.CSSProperties>(
-    () => ({ paddingLeft: resolvedOffsetX }),
-    [resolvedOffsetX]
+  const hasCustomOffset = resolvedOffsetX !== undefined;
+
+  const columnStyle = React.useMemo<React.CSSProperties | undefined>(
+    () => (hasCustomOffset ? { paddingLeft: resolvedOffsetX } : undefined),
+    [hasCustomOffset, resolvedOffsetX]
   );
 
   const hasBlurBand = blurAmount > 0 && bandHeight > 0;
@@ -370,17 +386,24 @@ export function FocalStack({
       <div
         aria-hidden="true"
         style={textLayerStyle}
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className={cn(
+          "pointer-events-none absolute inset-0 overflow-hidden",
+          !hasCustomOffset && "flex items-start justify-center"
+        )}
       >
         <motion.div
           style={prefersReducedMotion ? undefined : { y }}
-          className="flex flex-col will-change-transform"
+          className={cn(
+            "flex flex-col will-change-transform",
+            hasCustomOffset ? "w-full" : "w-max shrink-0"
+          )}
         >
           <WordColumnCopies
             words={words}
             copies={copies}
             firstCopyRef={firstCopyRef}
             columnStyle={columnStyle}
+            align={align}
             textClassName={textClassName}
           />
         </motion.div>
